@@ -1,155 +1,164 @@
-# SEMAN Backend API Specification (`api.md`)
+# SEMAN API Specification
 
-This document defines the exact HTTP/JSON contract that the **SEMAN** Flutter mobile app (`mobile/`) expects from the backend service. All endpoints, field names, enum values, validation constraints, and response structures are aligned with the UI and models in `mobile/lib/core/`.
+> Backend integration contract for the SEMAN Women's Personal Safety mobile app.  
+> Base URL: `https://api.seman.app/api/v1`  
+> All responses wrap data in `{ "data": ... }` unless noted. Auth: Bearer JWT in `Authorization` header.
 
 ---
 
-## 1. Base URL, Versioning & Headers
+## Table of Contents
 
-- **Base URL:** `https://<your-domain>/api/v1` (configured in `SemanApiEndpoints.baseUrl`)
-- **Content-Type:** `application/json; charset=utf-8`
-- **Authentication:** `Authorization: Bearer <access_token>`
-- **Recommended Client Headers:**
-  - `X-Client-Platform: android | ios`
-  - `X-App-Version: 1.0.0+1`
-  - `Idempotency-Key: <uuid>` (required on `POST /reports` and `POST /sos/trigger` for safe offline queue retries)
+1. [Authentication](#1-authentication)
+2. [Map Layers — Safety Zones, Corridors & Havens](#2-map-layers)
+3. [Safe Route Calculation](#3-safe-route-calculation)
+4. [Place / Destination Search](#4-place--destination-search)
+5. [Safety Reports](#5-safety-reports)
+6. [Server Alerts — Push & Poll](#6-server-alerts)
+7. [SOS Trigger](#7-sos-trigger)
+8. [Reverse Geocoding](#8-reverse-geocoding)
+9. [Error Format](#9-error-format)
 
-### Standard Response Envelope
+---
 
-**Success:**
+## 1. Authentication
+
+### `POST /auth/token`
+Exchange Firebase ID token for a SEMAN JWT.
+
+**Request**
 ```json
-{
-  "data": {},
-  "meta": {
-    "request_id": "req_01J...",
-    "timestamp": "2026-11-28T14:30:00Z"
-  }
-}
+{ "firebase_id_token": "eyJhb..." }
 ```
-
-**Error:**
-```json
-{
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "Human-readable error description",
-    "details": {
-      "field": "reason"
-    }
-  }
-}
-```
-
-Common HTTP Status Codes: `200 OK`, `201 Created`, `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, `409 Conflict`, `422 Unprocessable Entity`, `429 Too Many Requests`, `500 Internal Server Error`.
-
----
-
-## 2. Authentication & Session
-
-### `POST /auth/register`
-Creates a user account (or promotes an anonymous device session).
-- **Request:** `{ "email": "string", "password": "string", "display_name": "string" }`
-- **Response (`201`):** `{ "data": { "user": { "id": "uuid", "display_name": "string" }, "access_token": "jwt", "refresh_token": "jwt", "expires_in": 3600 } }`
-
-### `POST /auth/login`
-- **Request:** `{ "email": "string", "password": "string" }`
-- **Response (`200`):** Same token payload as `/auth/register`.
-
-### `POST /auth/refresh`
-- **Request:** `{ "refresh_token": "jwt" }`
-- **Response (`200`):** `{ "data": { "access_token": "jwt", "refresh_token": "jwt", "expires_in": 3600 } }`
-
-### `GET /auth/me`
-- **Response (`200`):** `{ "data": { "id": "uuid", "display_name": "string", "active_shield": true } }`
-
----
-
-## 3. Map, Safe Routes & Spatial Safety Layers (`MapScreen`)
-
-### `GET /map/layers`
-Fetches nearby verified Safe Havens, street illumination corridors (`well_lit` vs `dim_path`), and active caution/hazard alerts for the visible map viewport.
-
-- **Query Parameters:**
-  - `lat` (double, required)
-  - `lng` (double, required)
-  - `radius_m` (int, optional, default `1500`)
-  - `include_lighting` (bool, optional, default `true`)
-  - `include_havens` (bool, optional, default `true`)
-
-- **Response (`200`):**
+**Response**
 ```json
 {
   "data": {
-    "havens": [
+    "access_token": "eyJhb...",
+    "expires_in": 3600,
+    "user_id": "usr_8f3a"
+  }
+}
+```
+
+---
+
+## 2. Map Layers
+
+### `GET /map/layers`
+
+Returns safety zones (polygons), corridor lighting data (polylines), and verified safe havens (points) for the visible map region.
+
+**Query params**
+
+| Param | Type | Description |
+|---|---|---|
+| `lat` | float | Center latitude |
+| `lng` | float | Center longitude |
+| `radius_km` | float | Radius in km (default: 2.5) |
+
+**Response** — consumed by `MapNotifier.applyBackendMapLayers(json)`
+
+```json
+{
+  "data": {
+    "zones": [
       {
-        "id": "haven_04",
-        "code": "Haven 04",
-        "name": "Oak St Pharmacy",
-        "latitude": 9.0119,
-        "longitude": 38.7624,
-        "is_open_24_7": true,
-        "verified": true,
-        "distance_m": 180
+        "id": "zone_001",
+        "zone_type": "safe",
+        "label": "University District",
+        "polygon_points": [
+          { "lat": 9.0210, "lng": 38.7650 },
+          { "lat": 9.0230, "lng": 38.7680 },
+          { "lat": 9.0200, "lng": 38.7700 },
+          { "lat": 9.0185, "lng": 38.7660 }
+        ]
+      },
+      {
+        "id": "zone_002",
+        "zone_type": "caution",
+        "label": "South Market Alley",
+        "polygon_points": [
+          { "lat": 9.0100, "lng": 38.7580 },
+          { "lat": 9.0115, "lng": 38.7610 },
+          { "lat": 9.0095, "lng": 38.7620 }
+        ]
+      },
+      {
+        "id": "zone_003",
+        "zone_type": "danger",
+        "label": "East Rail Underpass",
+        "polygon_points": [
+          { "lat": 9.0050, "lng": 38.7720 },
+          { "lat": 9.0065, "lng": 38.7745 },
+          { "lat": 9.0045, "lng": 38.7755 }
+        ]
       }
     ],
     "corridors": [
       {
-        "id": "corr_well_lit_1",
+        "id": "corr_001",
         "lighting_status": "well_lit",
-        "safety_score": 95,
-        "label": "Well-Lit",
+        "safety_score": 92,
+        "label": "Bole Road Main",
+        "warning_reason": null,
         "polyline": [
-          { "lat": 9.0108, "lng": 38.7613 },
-          { "lat": 9.0124, "lng": 38.7631 }
+          { "lat": 9.0155, "lng": 38.7658 },
+          { "lat": 9.0165, "lng": 38.7670 },
+          { "lat": 9.0180, "lng": 38.7680 }
         ]
       },
       {
-        "id": "corr_dim_1",
+        "id": "corr_002",
         "lighting_status": "dim_path",
-        "safety_score": 42,
-        "label": "Dim Path",
-        "warning_reason": "Low streetlamp coverage reported",
+        "safety_score": 41,
+        "label": "Kebena Alley Side Street",
+        "warning_reason": "Broken streetlamps reported — 3 incidents last 7 days",
         "polyline": [
-          { "lat": 9.0121, "lng": 38.7634 },
-          { "lat": 9.0135, "lng": 38.7641 }
+          { "lat": 9.0130, "lng": 38.7620 },
+          { "lat": 9.0140, "lng": 38.7635 }
         ]
       }
     ],
-    "radar_status": "ACTIVE"
+    "havens": [
+      {
+        "id": "haven_001",
+        "code": "MKT-H1",
+        "name": "Merkato Haven Hub",
+        "latitude": 9.0130,
+        "longitude": 38.7500,
+        "is_open_24_7": true,
+        "verified": true
+      },
+      {
+        "id": "haven_002",
+        "code": "BOLE-PS",
+        "name": "Bole Road Police Station",
+        "latitude": 9.0050,
+        "longitude": 38.7800,
+        "is_open_24_7": true,
+        "verified": true
+      }
+    ]
   }
 }
 ```
 
-### `GET /places/search`
-Powers the floating pill search bar on `MapScreen` (`"Search destination, havens, or addresses..."`).
+**Zone `zone_type` values:** `"safe"` | `"caution"` | `"danger"`  
+**Corridor `lighting_status` values:** `"well_lit"` | `"dim_path"` | `"unverified"`
 
-- **Query Parameters:** `q` (string, required), `lat` (double, required), `lng` (double, required), `limit` (int, optional, default `8`)
-- **Response (`200`):**
-```json
-{
-  "data": [
-    {
-      "id": "dest_central_station",
-      "name": "Central Station",
-      "subtitle": "Transit Hub • Well-Lit Corridor",
-      "latitude": 9.0155,
-      "longitude": 38.7662,
-      "is_haven": false,
-      "estimated_safety_percent": 94,
-      "estimated_eta_minutes": 28
-    }
-  ]
-}
-```
+---
+
+## 3. Safe Route Calculation
 
 ### `POST /routes/safe`
-Computes the safest walking corridor between origin and destination using user preferences (`RoutePreferences`).
 
-- **Request:**
+Calculates the safest walking route between two coordinates, honoring user preferences.
+
+**Request**
 ```json
 {
-  "origin": { "lat": 9.0108, "lng": 38.7613 },
-  "destination": { "place_id": "dest_central_station", "lat": 9.0155, "lng": 38.7662 },
+  "origin": { "lat": 9.0155, "lng": 38.7658 },
+  "destination": { "lat": 9.0208, "lng": 38.7678 },
   "preferences": {
     "prefer_well_lit": true,
     "avoid_dim_corridors": true,
@@ -158,196 +167,251 @@ Computes the safest walking corridor between origin and destination using user p
   }
 }
 ```
-- **Response (`200`):**
+
+**Response** — consumed by `MapNotifier.applyBackendRoute(json)`
+
 ```json
 {
   "data": {
-    "route_id": "route_central_station",
+    "route_id": "route_a93f",
     "destination_name": "Central Station",
     "safety_score_percent": 94,
-    "eta_minutes": 28,
-    "distance_meters": 2100,
+    "eta_minutes": 11,
+    "distance_meters": 820,
     "is_live_corridor_healthy": true,
     "polyline": [
-      { "lat": 9.0108, "lng": 38.7613 },
-      { "lat": 9.0121, "lng": 38.7622 },
-      { "lat": 9.0155, "lng": 38.7662 }
-    ],
-    "waypoints": [
-      {
-        "type": "haven",
-        "label": "Haven 04",
-        "lat": 9.0121,
-        "lng": 38.7622
-      },
-      {
-        "type": "well_lit",
-        "label": "Well-Lit",
-        "lat": 9.0132,
-        "lng": 38.7635
-      }
-    ],
-    "caution_corridors": [
-      {
-        "label": "Dim Path",
-        "lat": 9.0138,
-        "lng": 38.7646,
-        "note": "Bypassed by active route"
-      }
+      { "lat": 9.0155, "lng": 38.7658 },
+      { "lat": 9.0170, "lng": 38.7662 },
+      { "lat": 9.0185, "lng": 38.7668 },
+      { "lat": 9.0208, "lng": 38.7678 }
     ]
   }
 }
 ```
 
+> **Note:** `polyline` is an ordered list of `{lat, lng}` waypoints. The last point is treated as the destination marker on the map. The app renders a 10px chocolate base stroke + 4px dashed overlay on the `FlutterMap` `PolylineLayer`.
+
 ---
 
-## 4. Community Safety Reports (`ReportScreen`)
+## 4. Place / Destination Search
 
-### `GET /geocoding/reverse`
-Resolves the user's current GPS coordinates into the short intersection label displayed in the **Detected Area** card (e.g. `"4th St & Oak Ave • Current Location"`).
+### `GET /places/search`
 
-- **Query Parameters:** `lat` (double, required), `lng` (double, required)
-- **Response (`200`):**
+**Query params**
+
+| Param | Type | Description |
+|---|---|---|
+| `q` | string | Search query |
+| `lat` | float | User's current latitude |
+| `lng` | float | User's current longitude |
+| `limit` | int | Max results (default: 5) |
+
+**Response**
 ```json
 {
-  "data": {
-    "area_label": "4th St & Oak Ave",
-    "neighborhood": "Downtown",
-    "city": "Springfield"
-  }
+  "data": [
+    {
+      "id": "place_001",
+      "name": "Central Station",
+      "subtitle": "0.8 km • 94% Safe Corridor",
+      "safety_percent": 94,
+      "eta_minutes": 11,
+      "is_haven": false,
+      "location": { "lat": 9.0208, "lng": 38.7678 }
+    },
+    {
+      "id": "place_002",
+      "name": "Merkato Haven Hub",
+      "subtitle": "24/7 Verified Safe Point",
+      "safety_percent": 98,
+      "eta_minutes": 7,
+      "is_haven": true,
+      "location": { "lat": 9.0130, "lng": 38.7500 }
+    }
+  ]
 }
 ```
+
+---
+
+## 5. Safety Reports
 
 ### `POST /reports`
-Submits an area safety status report. Supports offline-first idempotency via `client_report_id` so queued `sqflite` reports are never duplicated on retry.
 
-- **Validation Rules:**
-  - `status`: required, one of `"safe" | "caution" | "unsafe"`
-  - `hazard_tags`: optional array of `"poor_lighting" | "isolated_area" | "suspicious_activity" | "road_hazard" | "high_foot_traffic"`
-  - `note`: optional string, max **200 characters**
-  - `client_report_id`: required string (unique per client report)
+Submit a community safety report from the Report screen.
 
-- **Request:**
+**Request**
 ```json
 {
-  "client_report_id": "cli_1764341400123",
-  "area_label": "4th St & Oak Ave • Current Location",
   "latitude": 9.0108,
   "longitude": 38.7613,
-  "status": "caution",
+  "area_label": "4th St & Oak Ave • Current Location",
+  "status": "unsafe",
   "hazard_tags": ["poor_lighting", "isolated_area"],
-  "note": "Streetlamp near the corner is out.",
-  "created_at": "2026-11-28T14:30:00Z"
+  "note": "Broken lamp post at corner. Very dark.",
+  "submitted_at": "2026-11-28T18:00:00Z"
 }
 ```
 
-- **Response (`201`):**
+**`status` values:** `"safe"` | `"caution"` | `"unsafe"`  
+**`hazard_tags` values:** `"poor_lighting"` | `"isolated_area"` | `"suspicious_activity"` | `"road_hazard"` | `"high_foot_traffic"`
+
+**Response**
 ```json
 {
   "data": {
-    "id": "rep_98123",
-    "client_report_id": "cli_1764341400123",
-    "status": "caution",
-    "synced": true,
-    "created_at": "2026-11-28T14:30:01Z"
+    "report_id": "rep_7a2b",
+    "accepted": true,
+    "community_impact": "Your report has been validated and will update the safety map within 15 minutes."
   }
 }
 ```
 
 ### `GET /reports/nearby`
-Fetches recent community reports to display on the map and inform corridor scores.
-- **Query Parameters:** `lat`, `lng`, `radius_m` (default `1500`), `since` (ISO-8601 UTC timestamp, optional)
-- **Response (`200`):** `{ "data": [ ...SafetyReport[] ] }`
+
+**Query params:** `lat`, `lng`, `radius_km` (default 1.0), `limit` (default 10)
 
 ---
 
-## 5. Emergency Contacts & SOS Protocol Config (`ConfigScreen`)
+## 6. Server Alerts
 
-### `GET /config`
-Fetches the user's priority emergency contacts, custom SOS payload template, and Active Shield status.
+The app supports two delivery modes for server alerts:
 
-- **Response (`200`):**
+### Mode A — Firebase Cloud Messaging (FCM / APNs) Push
+
+Backend sends a data-only FCM message. The app's `ServerAlertsNotifier.receiveServerAlert(alert)` processes it and shows a `flutter_local_notifications` local notification + in-app `ServerAlertBanner`.
+
+**FCM data payload** (all string values):
+```json
+{
+  "type": "seman_alert",
+  "id": "srv_alert_001",
+  "title": "Safety Alert — High-Risk Area",
+  "body": "High-risk corridor reported near Kebena Alley. Avoid if possible.",
+  "severity": "critical",
+  "area_label": "Kebena Alley Side Street",
+  "received_at": "2026-11-28T18:05:00Z",
+  "latitude": "9.0135",
+  "longitude": "38.7625"
+}
+```
+
+**`severity` values:** `"info"` | `"warning"` | `"critical"`
+
+### Mode B — HTTP Polling (fallback)
+
+### `GET /alerts/active`
+
+Returns the latest unacknowledged alert for the user, if any.
+
+**Response**
 ```json
 {
   "data": {
-    "active_shield": true,
-    "sos_template": "EMERGENCY: I need immediate assistance! Here is my live SEMAN GPS location: {Current_Address} | Battery: {Battery_Level}",
-    "contacts": [
-      {
-        "id": "contact_1",
-        "name": "Mom",
-        "phone": "+1 (555) 914-2201",
-        "priority_rank": 1,
-        "role_label": "Primary"
-      },
-      {
-        "id": "contact_2",
-        "name": "Mark (Brother)",
-        "phone": "+1 (555) 438-7719",
-        "priority_rank": 2,
-        "role_label": "Secondary"
-      }
-    ]
+    "id": "srv_alert_001",
+    "title": "Safety Alert — High-Risk Area",
+    "body": "High-risk corridor reported near Kebena Alley. Avoid if possible.",
+    "severity": "critical",
+    "area_label": "Kebena Alley Side Street",
+    "received_at": "2026-11-28T18:05:00Z",
+    "latitude": 9.0135,
+    "longitude": 38.7625
   }
 }
 ```
 
-### `PUT /config/sos-template`
-Saves the custom SOS payload template.
-- **Validation Rules:**
-  - `sos_template`: non-empty string, max **320 characters**
-  - Supported dynamic telemetry tokens: `{Current_Address}`, `{Battery_Level}`, `{Map_Link}`
-- **Request:** `{ "sos_template": "string", "active_shield": true }`
-- **Response (`200`):** `{ "data": { "sos_template": "string", "valid_beacon_format": true, "updated_at": "2026-11-28T14:35:00Z" } }`
+Returns `{ "data": null }` if no active alert.
 
-### Emergency Contacts CRUD
-- **`GET /contacts`** → returns `{ "data": [ ...EmergencyContact[] ] }` ordered by `priority_rank` ascending.
-- **`POST /contacts`** → Request: `{ "name": "string", "phone": "string", "role_label": "string" }` → `201` with created contact and assigned `priority_rank`.
-- **`PATCH /contacts/{id}`** → Request: `{ "name"?: "string", "phone"?: "string", "role_label"?: "string" }` → `200`.
-- **`DELETE /contacts/{id}`** → `200` (backend re-normalizes remaining `priority_rank` values `1, 2, 3...`).
-- **`PUT /contacts/reorder`** → Request: `{ "ordered_ids": ["contact_2", "contact_1"] }` → `200`.
+### `POST /alerts/{id}/ack`
+
+Acknowledge (dismiss) an alert.
+
+**Request:** empty body or `{}`  
+**Response:** `{ "data": { "acknowledged": true } }`
 
 ---
 
-## 6. Level 4 SOS Dispatch & Live Telemetry (`SOS` Action)
+## 7. SOS Trigger
 
 ### `POST /sos/trigger`
-Triggered from the floating Route Summary Card `SOS` button. Generates a shareable live tracking URL (`{Map_Link}`), resolves the payload, and dispatches alerts (SMS / Push / Automated Call) to all configured emergency contacts in priority order.
 
-- **Request:**
+Notifies the backend that an SOS has been dispatched. Backend may store the event and stream GPS.
+
+**Request**
 ```json
 {
-  "client_sos_id": "sos_cli_1764341600",
+  "user_id": "usr_8f3a",
   "latitude": 9.0108,
   "longitude": 38.7613,
-  "address": "4th St & Oak Ave",
-  "battery_level": 84,
-  "route_id": "route_central_station",
-  "message_override": "EMERGENCY: I need immediate assistance! Here is my live SEMAN GPS location: 4th St & Oak Ave | Battery: 84%"
+  "area_label": "4th St & Oak Ave • Current Location",
+  "battery_level": "84%",
+  "contacts_notified": [
+    { "name": "Mom", "phone": "+1 (555) 914-2201" }
+  ],
+  "triggered_at": "2026-11-28T18:10:00Z"
 }
 ```
-- **Response (`201`):**
+
+**Response**
 ```json
 {
   "data": {
-    "sos_id": "sos_live_8492",
-    "status": "dispatched",
+    "sos_id": "sos_x91c",
     "tracking_url": "https://seman.live/loc/8492",
-    "dispatched_at": "2026-11-28T14:40:00Z",
-    "dispatches": [
-      { "contact_id": "contact_1", "name": "Mom", "channel": "sms", "status": "sent" },
-      { "contact_id": "contact_2", "name": "Mark (Brother)", "channel": "sms", "status": "sent" }
-    ]
+    "acknowledged": true
   }
 }
 ```
 
-### `POST /sos/{sos_id}/telemetry`
-Streams periodic GPS + battery breadcrumbs while an SOS alert is active.
-- **Request:** `{ "latitude": 9.0112, "longitude": 38.7618, "battery_level": 83, "speed_mps": 1.4, "recorded_at": "2026-11-28T14:40:15Z" }`
-- **Response (`202`):** `{ "data": { "accepted": true } }`
+> **Important:** SMS dispatch is handled natively on-device (Android: `SmsManager` direct send; iOS: `MFMessageComposeViewController` pre-fill). The backend SOS trigger is an async audit log — it does **not** send the SMS.
 
-### `POST /sos/{sos_id}/resolve`
-Ends the active SOS beacon when the user taps **"I Am Safe — End SOS Beacon"**.
-- **Request:** `{ "resolution": "user_safe", "resolved_at": "2026-11-28T14:45:00Z" }`
-- **Response (`200`):** `{ "data": { "sos_id": "sos_live_8492", "status": "resolved" } }`
+---
+
+## 8. Reverse Geocoding
+
+### `GET /geocoding/reverse`
+
+**Query params:** `lat`, `lng`
+
+**Response**
+```json
+{
+  "data": {
+    "area_label": "4th St & Oak Ave • Central District",
+    "city": "Addis Ababa",
+    "country": "Ethiopia"
+  }
+}
+```
+
+---
+
+## 9. Error Format
+
+All errors follow:
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "JWT token expired or invalid.",
+    "status": 401
+  }
+}
+```
+
+**Common error codes:** `UNAUTHORIZED` · `FORBIDDEN` · `NOT_FOUND` · `VALIDATION_ERROR` · `SERVER_ERROR`
+
+---
+
+## App-Side Integration Notes
+
+| Feature | App Call | Trigger |
+|---|---|---|
+| Map layers | `mapNotifier.applyBackendMapLayers(json)` | On map load, every 5 min |
+| Safe route | `mapNotifier.applyBackendRoute(json)` | After destination selected |
+| Place search | Replaces static `_suggestions` list | On search query change (debounced 400ms) |
+| Server alert push | `serverAlertsNotifier.receiveServerAlert(ServerAlert.fromJson(fcmData))` | FCM `onMessage` / `onBackgroundMessage` |
+| Server alert poll | `GET /alerts/active` → same call | Every 60s fallback |
+| Alert ack | `POST /alerts/{id}/ack` | On "I'm Safe" or "Send SOS" tap |
+| SOS audit | `POST /sos/trigger` | After SMS dispatch completes |
+| GPS sync | `mapNotifier.syncUserGpsLocation()` | On recenter button tap |

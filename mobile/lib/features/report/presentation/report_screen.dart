@@ -208,8 +208,6 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
         const AppHeader(
           subtitle: 'Safety Radar',
           uppercaseSubtitle: true,
-          statusLabel: 'ACTIVE',
-          statusStyle: AppHeaderStatusStyle.safeActive,
         ),
         Expanded(
           child: SingleChildScrollView(

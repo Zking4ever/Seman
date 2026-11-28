@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_theme.dart';
+import '../../../../core/services/sms_service.dart';
 import '../../../../core/state/seman_providers.dart';
 
 class SosDispatchSheet extends ConsumerStatefulWidget {
@@ -17,6 +18,8 @@ class SosDispatchSheet extends ConsumerStatefulWidget {
 class _SosDispatchSheetState extends ConsumerState<SosDispatchSheet> {
   int _countdown = 3;
   bool _dispatched = false;
+  bool _sending = false;
+  String? _resultMessage;
   Timer? _timer;
 
   @override
@@ -42,12 +45,33 @@ class _SosDispatchSheetState extends ConsumerState<SosDispatchSheet> {
     super.dispose();
   }
 
-  void _triggerSosNow() {
+  Future<void> _triggerSosNow() async {
     _timer?.cancel();
+    if (_sending) return;
+
+    final config = ref.read(configProvider);
+    final reportsState = ref.read(reportsProvider);
+    final message = config.renderPreview(
+      address: reportsState.detectedArea,
+      battery: '84%',
+      mapLink: 'https://seman.live/loc/8492',
+    );
+
+    setState(() => _sending = true);
+
+    final result = await SmsService.instance.sendEmergencySms(
+      contacts: config.contacts,
+      message: message,
+    );
+
+    if (!mounted) return;
+
     ref.read(mapProvider.notifier).setSosActive(true);
     setState(() {
+      _sending = false;
       _countdown = 0;
       _dispatched = true;
+      _resultMessage = result.message;
     });
   }
 
@@ -234,7 +258,7 @@ class _SosDispatchSheetState extends ConsumerState<SosDispatchSheet> {
           const SizedBox(height: 18),
           if (!_dispatched) ...[
             ElevatedButton(
-              onPressed: _triggerSosNow,
+              onPressed: _sending ? null : _triggerSosNow,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.sosRed,
                 foregroundColor: Colors.white,
@@ -243,15 +267,45 @@ class _SosDispatchSheetState extends ConsumerState<SosDispatchSheet> {
                   borderRadius: BorderRadius.circular(14),
                 ),
               ),
-              child: const Text(
-                'Send SOS Immediately',
-                style: TextStyle(
-                  fontFamily: AppTheme.headingFont,
-                  fontWeight: FontWeight.w700,
+              child: _sending
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: Colors.white,
+                      ),
+                    )
+                  : const Text(
+                      'Send SOS Immediately',
+                      style: TextStyle(
+                        fontFamily: AppTheme.headingFont,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (_resultMessage != null) ...[
+            Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: AppColors.safeGreen.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: AppColors.safeGreen.withValues(alpha: 0.3),
+                ),
+              ),
+              child: Text(
+                _resultMessage!,
+                style: const TextStyle(
+                  fontFamily: AppTheme.bodyFont,
+                  fontSize: 12,
+                  color: AppColors.safeGreen,
                 ),
               ),
             ),
-            const SizedBox(height: 8),
           ],
           OutlinedButton(
             onPressed: _resolveSos,

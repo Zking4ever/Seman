@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart' show LatLng;
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_theme.dart';
@@ -8,7 +10,6 @@ import '../../../core/models/seman_state_models.dart';
 import '../../../core/state/seman_providers.dart';
 import '../../../shared/widgets/app_header.dart';
 import 'widgets/sos_dispatch_sheet.dart';
-import 'widgets/tactical_map_canvas.dart';
 
 class MapScreen extends ConsumerStatefulWidget {
   const MapScreen({super.key});
@@ -18,16 +19,19 @@ class MapScreen extends ConsumerStatefulWidget {
 }
 
 class _MapScreenState extends ConsumerState<MapScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
-  late final AnimationController _routeDotController;
+  late final AnimationController _beaconController;
+  late final MapController _mapController;
   bool _showSuggestions = false;
+  int _lastRecenterNonce = -1;
 
   @override
   void initState() {
     super.initState();
-    _routeDotController = AnimationController(
+    _mapController = MapController();
+    _beaconController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     )..repeat(reverse: true);
@@ -43,7 +47,8 @@ class _MapScreenState extends ConsumerState<MapScreen>
   void dispose() {
     _searchController.dispose();
     _searchFocus.dispose();
-    _routeDotController.dispose();
+    _beaconController.dispose();
+    _mapController.dispose();
     super.dispose();
   }
 
@@ -148,108 +153,37 @@ class _MapScreenState extends ConsumerState<MapScreen>
                   ),
                   _PrefSwitchTile(
                     title: 'Share Live Telemetry',
-                    subtitle: 'Stream route progress to Primary contact',
+                    subtitle: 'Stream GPS to emergency contacts while routing',
                     value: prefs.shareLiveTelemetry,
                     onChanged: (v) => setModalState(
                       () => prefs = prefs.copyWith(shareLiveTelemetry: v),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: () {
-                      ref.read(mapProvider.notifier).updatePreferences(prefs);
-                      Navigator.of(ctx).pop();
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
-                      minimumSize: const Size.fromHeight(50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    child: const Text(
-                      'Apply Route Preferences',
-                      style: TextStyle(
-                        fontFamily: AppTheme.headingFont,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
-
-  void _openLayersSheet(MapState mapState) {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (ctx) {
-        return Consumer(
-          builder: (ctx, modalRef, _) {
-            final state = modalRef.watch(mapProvider);
-            return Padding(
-              padding: EdgeInsets.fromLTRB(
-                20,
-                14,
-                20,
-                MediaQuery.of(ctx).padding.bottom + 20,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: AppColors.cocoaLight,
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                    ),
-                  ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Safety Radar Layers',
-                    style: TextStyle(
-                      fontFamily: AppTheme.headingFont,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primary,
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        ref
+                            .read(mapProvider.notifier)
+                            .updatePreferences(prefs);
+                        Navigator.of(ctx).pop();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      child: const Text(
+                        'Apply Preferences',
+                        style: TextStyle(
+                          fontFamily: AppTheme.headingFont,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  _PrefSwitchTile(
-                    title: 'Haven & Caution Badges',
-                    subtitle: 'Show Haven 04, Well-Lit, and Dim Path markers',
-                    value: state.showSafetyBadges,
-                    onChanged: (_) =>
-                        modalRef.read(mapProvider.notifier).toggleSafetyBadges(),
-                  ),
-                  _PrefSwitchTile(
-                    title: 'Street Illumination Overlay',
-                    subtitle: 'Highlight well-lit vs dim corridors',
-                    value: state.showIlluminationLayer,
-                    onChanged: (_) => modalRef
-                        .read(mapProvider.notifier)
-                        .toggleIlluminationLayer(),
-                  ),
-                  _PrefSwitchTile(
-                    title: 'OpenStreetMap Tile Backdrop',
-                    subtitle: 'Overlay live street map tiles beneath radar',
-                    value: state.showStreetTilesLayer,
-                    onChanged: (_) => modalRef
-                        .read(mapProvider.notifier)
-                        .toggleStreetTilesLayer(),
                   ),
                 ],
               ),
@@ -263,375 +197,564 @@ class _MapScreenState extends ConsumerState<MapScreen>
   void _openSosSheet() {
     showModalBottomSheet<void>(
       context: context,
-      isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      isScrollControlled: true,
       builder: (_) => const SosDispatchSheet(),
     );
   }
 
+  Color _zoneColor(ZoneSafetyType type) {
+    return switch (type) {
+      ZoneSafetyType.safe => AppColors.safeGreen,
+      ZoneSafetyType.caution => AppColors.wellLitAmber,
+      ZoneSafetyType.danger => AppColors.sosRed,
+    };
+  }
+
+  void _maybeRecenter(MapState mapState) {
+    if (mapState.recenterNonce != _lastRecenterNonce) {
+      _lastRecenterNonce = mapState.recenterNonce;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _mapController.move(mapState.userLocation, 15.5);
+        }
+      });
+    }
+  }
+
+  static const List<SearchDestination> _suggestions = [
+    SearchDestination(
+      id: 'dest_1',
+      name: 'Central Station',
+      subtitle: '0.8 km • 94% Safe Corridor',
+      safetyPercent: 94,
+      etaMinutes: 11,
+      isHaven: false,
+      location: LatLng(9.0208, 38.7678),
+    ),
+    SearchDestination(
+      id: 'dest_2',
+      name: 'University Medical Center',
+      subtitle: '1.4 km • 88% Safe Corridor',
+      safetyPercent: 88,
+      etaMinutes: 18,
+      isHaven: false,
+      location: LatLng(9.0180, 38.7620),
+    ),
+    SearchDestination(
+      id: 'dest_3',
+      name: 'Merkato Haven Hub',
+      subtitle: '24/7 Verified Safe Point',
+      safetyPercent: 98,
+      etaMinutes: 7,
+      isHaven: true,
+      location: LatLng(9.0130, 38.7500),
+    ),
+    SearchDestination(
+      id: 'dest_4',
+      name: 'Bole Road Police Station',
+      subtitle: '2.1 km • Official Safe Point',
+      safetyPercent: 99,
+      etaMinutes: 25,
+      isHaven: true,
+      location: LatLng(9.0050, 38.7800),
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final mapState = ref.watch(mapProvider);
-    final reportsState = ref.watch(reportsProvider);
-    final query = mapState.searchQuery.trim().toLowerCase();
-    final filteredDestinations = MapNotifier.presetDestinations.where((d) {
-      if (query.isEmpty) return true;
-      return d.name.toLowerCase().contains(query) ||
-          d.subtitle.toLowerCase().contains(query);
-    }).toList();
 
-    return Column(
-      children: [
-        const AppHeader(
-          subtitle: 'Route Safety Protocol',
-          badgeText: 'Radar',
-          statusLabel: 'ACTIVE',
-          statusStyle: AppHeaderStatusStyle.radarActive,
-        ),
-        Expanded(
-          child: Stack(
-            children: [
-              // 1. Tactical Map Viewport
-              Positioned.fill(
-                child: GestureDetector(
-                  onTap: () => _searchFocus.unfocus(),
-                  child: TacticalMapCanvas(
-                    is3dEnabled: mapState.is3dEnabled,
-                    showIlluminationLayer: mapState.showIlluminationLayer,
-                    showStreetTilesLayer: mapState.showStreetTilesLayer,
-                    showSafetyBadges: mapState.showSafetyBadges,
-                    recenterNonce: mapState.recenterNonce,
-                    submittedReports: reportsState.submittedReports,
-                    onBadgeTap: _showBadgeInfo,
-                  ),
-                ),
-              ),
+    // Recenter map when nonce changes (GPS sync or destination selected)
+    _maybeRecenter(mapState);
 
-              // 2. Floating Pill Search Bar + Autocomplete Suggestions
-              Positioned(
-                top: 12,
-                left: 16,
-                right: 16,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: AppColors.outlineSoft),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withValues(alpha: 0.08),
-                            blurRadius: 20,
-                            offset: const Offset(0, 6),
-                          ),
-                        ],
-                      ),
-                      padding: const EdgeInsets.fromLTRB(16, 6, 8, 6),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.search,
-                            color: AppColors.cocoa,
-                            size: 20,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: TextField(
-                              controller: _searchController,
-                              focusNode: _searchFocus,
-                              onChanged: (val) => ref
-                                  .read(mapProvider.notifier)
-                                  .setSearchQuery(val),
-                              style: const TextStyle(
-                                fontFamily: AppTheme.bodyFont,
-                                fontSize: 14,
-                                color: AppColors.primary,
-                              ),
-                              decoration: InputDecoration(
-                                isDense: true,
-                                border: InputBorder.none,
-                                hintText:
-                                    'Search destination, havens, or addresses...',
-                                hintStyle: TextStyle(
-                                  fontFamily: AppTheme.bodyFont,
-                                  fontSize: 14,
-                                  color: AppColors.cocoa.withValues(alpha: 0.72),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Material(
-                            color: AppColors.cocoaSurface,
-                            shape: const CircleBorder(),
-                            child: InkWell(
-                              customBorder: const CircleBorder(),
-                              onTap: () => _openRoutePreferencesSheet(
-                                mapState.preferences,
-                              ),
-                              child: const SizedBox(
-                                width: 34,
-                                height: 34,
-                                child: Icon(
-                                  Icons.tune,
-                                  color: AppColors.primary,
-                                  size: 18,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Column(
+        children: [
+          AppHeader(
+            subtitle: 'Route Safety Protocol',
+            badgeText: 'Radar',
+          ),
+          Expanded(
+            child: GestureDetector(
+              onTap: () => _searchFocus.unfocus(),
+              child: Stack(
+                children: [
+                  // ── Real flutter_map ──────────────────────────────────
+                  FlutterMap(
+                    mapController: _mapController,
+                    options: MapOptions(
+                      initialCenter: mapState.userLocation,
+                      initialZoom: 15.5,
+                      onTap: (_, _) => _searchFocus.unfocus(),
                     ),
-                    if (_showSuggestions && filteredDestinations.isNotEmpty)
-                      Container(
-                        margin: const EdgeInsets.only(top: 8),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: AppColors.outlineSoft),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.primary.withValues(alpha: 0.12),
-                              blurRadius: 24,
-                              offset: const Offset(0, 8),
+                    children: [
+                      // Base tile layer (OpenStreetMap)
+                      TileLayer(
+                        urlTemplate:
+                            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                        userAgentPackageName: 'com.seman.mobile',
+                        tileBuilder: (ctx, child, tile) => ColorFiltered(
+                          colorFilter: const ColorFilter.matrix([
+                            0.9, 0, 0, 0, 10,
+                            0, 0.88, 0, 0, 8,
+                            0, 0, 0.84, 0, 5,
+                            0, 0, 0, 1, 0,
+                          ]),
+                          child: child,
+                        ),
+                      ),
+
+                      // Safety zones (polygon fill from server GeoJSON)
+                      if (mapState.showSafetyLayers && mapState.zones.isNotEmpty)
+                        PolygonLayer(
+                          polygons: mapState.zones.map((z) {
+                            final c = _zoneColor(z.zoneType);
+                            return Polygon(
+                              points: z.polygonPoints,
+                              color: c.withValues(alpha: 0.14),
+                              borderColor: c,
+                              borderStrokeWidth: 1.5,
+                            );
+                          }).toList(),
+                        ),
+
+                      // Corridor polylines (lighting status from server)
+                      if (mapState.showIlluminationLayer &&
+                          mapState.corridors.isNotEmpty)
+                        PolylineLayer(
+                          polylines: mapState.corridors.map((c) {
+                            final isDim = c.lightingStatus ==
+                                CorridorLightingStatus.dimPath;
+                            return Polyline(
+                              points: c.polyline,
+                              strokeWidth: 4,
+                              color: isDim
+                                  ? AppColors.sosRed.withValues(alpha: 0.75)
+                                  : AppColors.wellLitAmber.withValues(
+                                      alpha: 0.85,
+                                    ),
+                              pattern: isDim
+                                  ? StrokePattern.dashed(
+                                      segments: [10, 6],
+                                    )
+                                  : const StrokePattern.solid(),
+                            );
+                          }).toList(),
+                        ),
+
+                      // Active safe route — chocolate base + white dashed overlay
+                      if (mapState.activeRoute.polyline.length >= 2) ...[
+                        PolylineLayer(
+                          polylines: [
+                            Polyline(
+                              points: mapState.activeRoute.polyline,
+                              strokeWidth: 10,
+                              color:
+                                  AppColors.cocoaLight.withValues(alpha: 0.55),
+                              strokeCap: StrokeCap.round,
                             ),
                           ],
                         ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            for (var i = 0;
-                                i < filteredDestinations.length;
-                                i++) ...[
-                              if (i > 0)
-                                const Divider(
-                                  height: 1,
-                                  color: AppColors.outlineSoft,
-                                ),
-                              ListTile(
-                                dense: true,
-                                leading: CircleAvatar(
-                                  radius: 16,
-                                  backgroundColor:
-                                      filteredDestinations[i].isHaven
-                                          ? AppColors.cocoaSurface
-                                          : AppColors.pillNeutralBg,
-                                  child: Icon(
-                                    filteredDestinations[i].isHaven
-                                        ? Icons.shield
-                                        : Icons.directions_walk,
-                                    size: 16,
-                                    color: AppColors.primary,
+                        PolylineLayer(
+                          polylines: [
+                            Polyline(
+                              points: mapState.activeRoute.polyline,
+                              strokeWidth: 4,
+                              color: AppColors.primary,
+                              pattern: StrokePattern.dashed(
+                                segments: [6, 8],
+                              ),
+                              strokeCap: StrokeCap.round,
+                            ),
+                          ],
+                        ),
+                      ],
+
+                      // Safe haven markers
+                      if (mapState.showSafetyLayers && mapState.havens.isNotEmpty)
+                        MarkerLayer(
+                          markers: mapState.havens.map((h) {
+                            return Marker(
+                              point: h.location,
+                              width: 90,
+                              height: 32,
+                              child: _HavenBadge(haven: h),
+                            );
+                          }).toList(),
+                        ),
+
+                      // Destination marker
+                      if (mapState.activeRoute.polyline.isNotEmpty)
+                        MarkerLayer(
+                          markers: [
+                            Marker(
+                              point: mapState.activeRoute.destination,
+                              width: 24,
+                              height: 24,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: AppColors.primary,
+                                  border: Border.all(
+                                    color: Colors.white,
+                                    width: 3,
                                   ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.primary
+                                          .withValues(alpha: 0.4),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 3),
+                                    ),
+                                  ],
                                 ),
-                                title: Text(
-                                  filteredDestinations[i].name,
-                                  style: const TextStyle(
-                                    fontFamily: AppTheme.headingFont,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.primary,
-                                  ),
-                                ),
-                                subtitle: Text(
-                                  filteredDestinations[i].subtitle,
-                                  style: const TextStyle(
-                                    fontSize: 11.5,
-                                    color: AppColors.cocoa,
-                                  ),
-                                ),
-                                trailing: Text(
-                                  '${filteredDestinations[i].safetyPercent}%',
-                                  style: const TextStyle(
-                                    fontFamily: AppTheme.headingFont,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.activeGreen,
-                                  ),
-                                ),
-                                onTap: () {
-                                  ref
-                                      .read(mapProvider.notifier)
-                                      .selectDestination(
-                                          filteredDestinations[i]);
-                                  _searchController.text =
-                                      filteredDestinations[i].name;
-                                  _searchFocus.unfocus();
-                                },
+                              ),
+                            ),
+                          ],
+                        ),
+
+                      // User GPS beacon marker (always on top)
+                      MarkerLayer(
+                        markers: [
+                          Marker(
+                            point: mapState.userLocation,
+                            width: 52,
+                            height: 52,
+                            child: _UserBeacon(
+                              controller: _beaconController,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+
+                  // ── Search bar ───────────────────────────────────────
+                  Positioned(
+                    top: 12,
+                    left: 12,
+                    right: 12,
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(14),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.1),
+                                blurRadius: 16,
+                                offset: const Offset(0, 4),
                               ),
                             ],
-                          ],
+                          ),
+                          child: Row(
+                            children: [
+                              const SizedBox(width: 12),
+                              Icon(
+                                Icons.search,
+                                size: 20,
+                                color: AppColors.cocoa,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: TextField(
+                                  controller: _searchController,
+                                  focusNode: _searchFocus,
+                                  style: const TextStyle(
+                                    fontFamily: AppTheme.bodyFont,
+                                    fontSize: 14,
+                                    color: AppColors.primary,
+                                  ),
+                                  decoration: InputDecoration(
+                                    hintText: 'Search safe destination...',
+                                    hintStyle: TextStyle(
+                                      fontFamily: AppTheme.bodyFont,
+                                      fontSize: 14,
+                                      color:
+                                          AppColors.cocoa.withValues(alpha: 0.6),
+                                    ),
+                                    border: InputBorder.none,
+                                    isDense: true,
+                                    contentPadding: EdgeInsets.zero,
+                                  ),
+                                  onChanged: (q) {
+                                    ref
+                                        .read(mapProvider.notifier)
+                                        .setSearchQuery(q);
+                                  },
+                                ),
+                              ),
+                              if (mapState.searchQuery.isNotEmpty)
+                                GestureDetector(
+                                  onTap: () {
+                                    _searchController.clear();
+                                    ref
+                                        .read(mapProvider.notifier)
+                                        .setSearchQuery('');
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                    ),
+                                    child: Icon(
+                                      Icons.close,
+                                      size: 18,
+                                      color: AppColors.cocoa,
+                                    ),
+                                  ),
+                                )
+                              else
+                                const SizedBox(width: 10),
+                            ],
+                          ),
                         ),
-                      ),
-                  ],
-                ),
-              ),
 
-              // 3. Floating Map Control Rail on Right Edge
-              Positioned(
-                right: 16,
-                top: 80,
-                child: Column(
-                  children: [
-                    _MapRailButton(
-                      tooltip: 'Recenter My Location',
-                      onTap: () {
-                        ref.read(mapProvider.notifier).recenter();
-                        _showBadgeInfo(
-                          'Location Recentered',
-                          'Map centered on your live GPS beacon.',
-                        );
-                      },
-                      child: const Icon(
-                        Icons.my_location,
-                        size: 20,
-                        color: AppColors.primary,
-                      ),
+                        // Search suggestions dropdown
+                        if (_showSuggestions)
+                          Container(
+                            margin: const EdgeInsets.only(top: 6),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(14),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.08),
+                                  blurRadius: 20,
+                                  offset: const Offset(0, 6),
+                                ),
+                              ],
+                            ),
+                            child: ListView.separated(
+                              shrinkWrap: true,
+                              padding: const EdgeInsets.symmetric(vertical: 6),
+                              itemCount: _suggestions.length,
+                              separatorBuilder: (_, _) => const Divider(
+                                height: 1,
+                                indent: 48,
+                                color: AppColors.outlineSoft,
+                              ),
+                              itemBuilder: (ctx, i) {
+                                final dest = _suggestions[i];
+                                return ListTile(
+                                  dense: true,
+                                  leading: Container(
+                                    width: 32,
+                                    height: 32,
+                                    decoration: BoxDecoration(
+                                      color: dest.isHaven
+                                          ? AppColors.safeGreen
+                                              .withValues(alpha: 0.12)
+                                          : AppColors.cocoaSurface,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      dest.isHaven
+                                          ? Icons.verified_outlined
+                                          : Icons.place_outlined,
+                                      size: 16,
+                                      color: dest.isHaven
+                                          ? AppColors.safeGreen
+                                          : AppColors.cocoa,
+                                    ),
+                                  ),
+                                  title: Text(
+                                    dest.name,
+                                    style: const TextStyle(
+                                      fontFamily: AppTheme.headingFont,
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    dest.subtitle,
+                                    style: const TextStyle(
+                                      fontSize: 11.5,
+                                      color: AppColors.cocoa,
+                                    ),
+                                  ),
+                                  onTap: () {
+                                    _searchFocus.unfocus();
+                                    _searchController.text = dest.name;
+                                    ref
+                                        .read(mapProvider.notifier)
+                                        .selectDestination(dest);
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                      ],
                     ),
-                    const SizedBox(height: 10),
-                    _MapRailButton(
-                      tooltip: 'Toggle 3D View',
-                      isActive: mapState.is3dEnabled,
-                      onTap: () => ref.read(mapProvider.notifier).toggle3d(),
-                      child: const Text(
-                        '3D',
-                        style: TextStyle(
-                          fontFamily: AppTheme.headingFont,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                  ),
+
+                  // ── Right rail buttons ───────────────────────────────
+                  Positioned(
+                    top: 70,
+                    right: 12,
+                    child: Column(
+                      children: [
+                        _MapRailButton(
+                          tooltip: 'GPS — Recenter',
+                          onTap: () =>
+                              ref.read(mapProvider.notifier).syncUserGpsLocation(),
+                          child: const Icon(
+                            Icons.my_location,
+                            size: 20,
+                            color: AppColors.primary,
+                          ),
                         ),
-                      ),
+                        const SizedBox(height: 8),
+                        _MapRailButton(
+                          tooltip: 'Safety Layers',
+                          isActive: mapState.showSafetyLayers,
+                          onTap: () {
+                            ref.read(mapProvider.notifier).toggleSafetyLayers();
+                            _showBadgeInfo(
+                              'Safety Layers',
+                              mapState.showSafetyLayers
+                                  ? 'Zones hidden'
+                                  : 'Showing safe/caution/danger zones',
+                            );
+                          },
+                          child: Icon(
+                            Icons.layers_outlined,
+                            size: 20,
+                            color: mapState.showSafetyLayers
+                                ? AppColors.safeGreen
+                                : AppColors.cocoa,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        _MapRailButton(
+                          tooltip: 'Lighting Corridors',
+                          isActive: mapState.showIlluminationLayer,
+                          onTap: () {
+                            ref
+                                .read(mapProvider.notifier)
+                                .toggleIlluminationLayer();
+                            _showBadgeInfo(
+                              'Lighting Corridors',
+                              mapState.showIlluminationLayer
+                                  ? 'Corridor lighting hidden'
+                                  : 'Showing well-lit & dim corridors',
+                            );
+                          },
+                          child: Icon(
+                            Icons.lightbulb_outline,
+                            size: 20,
+                            color: mapState.showIlluminationLayer
+                                ? AppColors.wellLitAmber
+                                : AppColors.cocoa,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        _MapRailButton(
+                          tooltip: 'Route Preferences',
+                          onTap: () =>
+                              _openRoutePreferencesSheet(mapState.preferences),
+                          child: const Icon(
+                            Icons.tune,
+                            size: 20,
+                            color: AppColors.cocoa,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        // Test alert button (dev tool)
+                        _MapRailButton(
+                          tooltip: 'Demo Server Alert',
+                          onTap: () => ref
+                              .read(serverAlertsProvider.notifier)
+                              .triggerDemoServerAlert(),
+                          child: const Icon(
+                            Icons.notifications_active_outlined,
+                            size: 20,
+                            color: AppColors.sosRed,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 10),
-                    _MapRailButton(
-                      tooltip: 'Safety Layers',
-                      isActive: mapState.showStreetTilesLayer,
-                      onTap: () => _openLayersSheet(mapState),
-                      child: const Icon(
-                        Icons.layers_outlined,
-                        size: 20,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    _MapRailButton(
-                      tooltip: 'Street Illumination Layer',
-                      isActive: mapState.showIlluminationLayer,
-                      filledStyle: mapState.showIlluminationLayer,
-                      onTap: () => ref
-                          .read(mapProvider.notifier)
-                          .toggleIlluminationLayer(),
-                      child: Icon(
-                        mapState.showIlluminationLayer
-                            ? Icons.wb_incandescent
-                            : Icons.wb_incandescent_outlined,
-                        size: 20,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+                  ),
 
-              // 4. Floating Route Summary Card with Emergency SOS
-              Positioned(
-                left: 16,
-                right: 16,
-                bottom: 92,
-                child: SafeArea(
-                  top: false,
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 448),
+                  // ── Route summary card at the bottom ─────────────────
+                  if (mapState.activeRoute.destinationName.isNotEmpty)
+                    Positioned(
+                      left: 12,
+                      right: 12,
+                      bottom: 90,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
-                        ),
+                        padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: AppColors.outlineSoft),
+                          borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.primary.withValues(alpha: 0.12),
-                              blurRadius: 32,
-                              offset: const Offset(0, 12),
+                              color: Colors.black.withValues(alpha: 0.1),
+                              blurRadius: 20,
+                              offset: const Offset(0, 6),
                             ),
                           ],
                         ),
                         child: Row(
                           children: [
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: mapState.activeRoute.isLiveCorridorHealthy
+                                    ? AppColors.safeGreen.withValues(alpha: 0.12)
+                                    : AppColors.sosRed.withValues(alpha: 0.12),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                mapState.activeRoute.isLiveCorridorHealthy
+                                    ? Icons.shield_outlined
+                                    : Icons.warning_amber_outlined,
+                                size: 20,
+                                color:
+                                    mapState.activeRoute.isLiveCorridorHealthy
+                                        ? AppColors.safeGreen
+                                        : AppColors.sosRed,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
                             Expanded(
-                              child: Row(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  FadeTransition(
-                                    opacity: Tween<double>(begin: 0.4, end: 1.0)
-                                        .animate(_routeDotController),
-                                    child: Container(
-                                      width: 10,
-                                      height: 10,
-                                      decoration: BoxDecoration(
-                                        color: mapState.sosActive
-                                            ? AppColors.sosRed
-                                            : AppColors.activeGreen,
-                                        shape: BoxShape.circle,
-                                      ),
+                                  Text(
+                                    mapState.activeRoute.title,
+                                    style: const TextStyle(
+                                      fontFamily: AppTheme.headingFont,
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.primary,
                                     ),
                                   ),
-                                  const SizedBox(width: 10),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Text(
-                                          mapState.activeRoute.title,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                            fontFamily: AppTheme.headingFont,
-                                            fontSize: 13.5,
-                                            fontWeight: FontWeight.w700,
-                                            color: AppColors.primary,
-                                            height: 1.2,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          mapState.sosActive
-                                              ? 'SOS Beacon Active • Streaming GPS'
-                                              : mapState.activeRoute.subtitle,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontFamily: AppTheme.bodyFont,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            color: mapState.sosActive
-                                                ? AppColors.sosRed
-                                                : AppColors.cocoa,
-                                          ),
-                                        ),
-                                      ],
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    mapState.activeRoute.subtitle,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.cocoa,
                                     ),
                                   ),
                                 ],
                               ),
                             ),
                             const SizedBox(width: 12),
-                            // Vivid Warm Emergency SOS Button
+                            // SOS button
                             GestureDetector(
                               onTap: _openSosSheet,
                               child: Container(
                                 height: 40,
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 14),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                ),
                                 decoration: BoxDecoration(
                                   color: AppColors.sosRed,
                                   borderRadius: BorderRadius.circular(12),
@@ -671,16 +794,109 @@ class _MapScreenState extends ConsumerState<MapScreen>
                         ),
                       ),
                     ),
-                  ),
-                ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
+
+// ── User GPS beacon widget ──────────────────────────────────────────────────
+
+class _UserBeacon extends StatelessWidget {
+  const _UserBeacon({required this.controller});
+  final AnimationController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (_, _) {
+        final pulse = 0.5 + controller.value * 0.5;
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            // Outer pulse ring
+            Container(
+              width: 52 * pulse,
+              height: 52 * pulse,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary.withValues(
+                  alpha: (1 - controller.value) * 0.25,
+                ),
+              ),
+            ),
+            // Inner filled dot
+            Container(
+              width: 20,
+              height: 20,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary,
+                border: Border.all(color: Colors.white, width: 3),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.5),
+                    blurRadius: 10,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+// ── Safe haven badge marker ─────────────────────────────────────────────────
+
+class _HavenBadge extends StatelessWidget {
+  const _HavenBadge({required this.haven});
+  final SafeHavenPin haven;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.safeGreen, width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.safeGreen.withValues(alpha: 0.2),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.verified, size: 11, color: AppColors.safeGreen),
+          const SizedBox(width: 3),
+          Text(
+            haven.code,
+            style: const TextStyle(
+              fontFamily: AppTheme.headingFont,
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: AppColors.primary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ── Map rail button ─────────────────────────────────────────────────────────
 
 class _MapRailButton extends StatelessWidget {
   const _MapRailButton({
@@ -688,24 +904,22 @@ class _MapRailButton extends StatelessWidget {
     required this.onTap,
     required this.child,
     this.isActive = false,
-    this.filledStyle = false,
   });
 
   final String tooltip;
   final VoidCallback onTap;
   final Widget child;
   final bool isActive;
-  final bool filledStyle;
 
   @override
   Widget build(BuildContext context) {
     return Tooltip(
       message: tooltip,
       child: Material(
-        color: filledStyle ? AppColors.cocoaSurface : Colors.white,
+        color: isActive ? AppColors.cocoaSurface : Colors.white,
         shape: CircleBorder(
           side: BorderSide(
-            color: filledStyle
+            color: isActive
                 ? AppColors.cocoaLight.withValues(alpha: 0.65)
                 : AppColors.outlineSoft,
           ),
@@ -735,6 +949,8 @@ class _MapRailButton extends StatelessWidget {
     );
   }
 }
+
+// ── Pref switch tile ────────────────────────────────────────────────────────
 
 class _PrefSwitchTile extends StatelessWidget {
   const _PrefSwitchTile({

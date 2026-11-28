@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../shared/widgets/floating_nav_bar.dart';
+import '../../../shared/widgets/server_alert_banner.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
@@ -33,6 +34,8 @@ class AppShell extends StatelessWidget {
       body: Stack(
         children: [
           navigationShell,
+          // Server alert overlay — shown whenever a push/poll alert arrives
+          const ServerAlertBanner(),
           Positioned(
             left: 0,
             right: 0,

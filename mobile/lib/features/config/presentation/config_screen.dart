@@ -186,8 +186,6 @@ class _ConfigScreenState extends ConsumerState<ConfigScreen> {
         const AppHeader(
           subtitle: 'CONFIG & PROTOCOLS',
           uppercaseSubtitle: true,
-          statusLabel: 'Active Shield',
-          statusStyle: AppHeaderStatusStyle.shieldActive,
         ),
         Expanded(
           child: SingleChildScrollView(
