@@ -1,25 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
-import '../features/home/presentation/home_screen.dart';
+import 'router.dart';
+import 'theme/app_theme.dart';
 
-final GoRouter appRouter = GoRouter(
-  initialLocation: '/',
-  routes: [GoRoute(path: '/', builder: (context, state) => const HomeScreen())],
-);
-
-class SafetyApp extends StatelessWidget {
-  const SafetyApp({super.key});
+class SemanApp extends StatelessWidget {
+  const SemanApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'SafeRoute',
+      title: 'SEMAN',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF7B4D9B)),
-      ),
+      theme: AppTheme.light,
       routerConfig: appRouter,
     );
   }
