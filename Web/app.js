@@ -138,33 +138,19 @@
     bullets.forEach((b, i) => b.addEventListener('click', () => update(i)));
   });
 
-  // 4. Explore SEMAN Live Slideshow (3s auto-loop + countdown/stop button)
-  const liveRoot = document.getElementById('semanLiveSlideshow');
-  if (liveRoot) {
-    const slides = Array.from(liveRoot.querySelectorAll('[data-live-slide]'));
-    const dots = Array.from(liveRoot.querySelectorAll('[data-live-dot]'));
-    const loopBtn = document.getElementById('semanLoopBtn');
-    const ringEl = document.getElementById('semanLoopRing');
-    const titleEl = document.getElementById('semanLiveTitle');
-    const subEl = document.getElementById('semanLiveSub');
-
-    const slideCopy = [
-      {
-        title: 'Safe Havens & SOS',
-        sub: 'Spot verified havens along your route and trigger SOS in one tap.'
-      },
-      {
-        title: 'Map, Report & SOS Config',
-        sub: 'Everything connected in one warm, distraction-free experience.'
-      },
-      {
-        title: 'Safer Corridors',
-        sub: 'Check route confidence and travel time before you step out.'
-      }
-    ];
+  // 4. Reusable 3s Auto-Looping Showcase (countdown ring + hover-to-stop button)
+  const initLoopingShowcase = (root, slideCopy, useDisplayToggle = false) => {
+    if (!root) return;
+    const slides = Array.from(root.querySelectorAll('[data-live-slide]'));
+    const dots = Array.from(root.querySelectorAll('[data-live-dot]'));
+    const loopBtn = root.querySelector('[data-loop-btn]');
+    const ringEl = root.querySelector('[data-loop-ring]');
+    const titleEl = root.querySelector('[data-live-title]');
+    const subEl = root.querySelector('[data-live-sub]');
+    const listEl = root.querySelector('#semanLiveFeatures');
 
     const DURATION = 3000;
-    const CIRCUMFERENCE = 2 * Math.PI * 14; // r = 14
+    const CIRCUMFERENCE = 2 * Math.PI * 14;
     let current = 0;
     let isPaused = prefersReducedMotion;
     let cycleStart = performance.now();
@@ -172,10 +158,23 @@
 
     const showSlide = (idx) => {
       current = (idx + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      slides.forEach((s, i) => {
+        const active = i === current;
+        if (useDisplayToggle) {
+          s.style.display = active ? 'block' : 'none';
+        } else {
+          s.classList.toggle('is-active', active);
+        }
+      });
       dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
-      if (titleEl && slideCopy[current]) titleEl.textContent = slideCopy[current].title;
-      if (subEl && slideCopy[current]) subEl.textContent = slideCopy[current].sub;
+      const copy = slideCopy[current];
+      if (copy) {
+        if (titleEl) titleEl.textContent = copy.title;
+        if (subEl) subEl.textContent = copy.sub;
+        if (listEl && copy.items) {
+          listEl.innerHTML = copy.items.map((item) => `<li>${item}</li>`).join('');
+        }
+      }
       cycleStart = performance.now();
     };
 
@@ -218,7 +217,52 @@
 
     showSlide(0);
     updatePauseState(isPaused);
-  }
+  };
+
+  initLoopingShowcase(document.getElementById('semanUnifiedSlideshow'), [
+    {
+      title: 'Safe Havens & SOS',
+      sub: 'Spot verified havens along your route and trigger SOS in one tap.'
+    },
+    {
+      title: 'Map, Report & SOS Config',
+      sub: 'Everything connected in one warm, distraction-free experience.'
+    },
+    {
+      title: 'Safer Corridors',
+      sub: 'Check route confidence and travel time before you step out.'
+    }
+  ], false);
+
+  initLoopingShowcase(document.getElementById('semanLiveExplorer'), [
+    {
+      title: 'Route Safety Tracker',
+      sub: 'Check route confidence, spot safe havens, and keep one-tap SOS ready as you walk.',
+      items: [
+        'Search any destination to preview safer routes',
+        'See verified safe havens and reported risk zones',
+        'Trigger emergency SOS in one tap'
+      ]
+    },
+    {
+      title: 'Area Safety Reporting',
+      sub: 'Share street conditions in seconds so neighbors know what to expect ahead.',
+      items: [
+        'Auto-detects your current area with quick adjust',
+        'Rate conditions as Safe, Caution, or Unsafe',
+        'Tag lighting, isolation, or road hazards fast'
+      ]
+    },
+    {
+      title: 'Emergency Contacts & SOS',
+      sub: 'Set up your trusted circle and custom SMS template before you ever need it.',
+      items: [
+        'Prioritize primary and secondary contacts locally',
+        'Auto-include live location, battery, and map link',
+        'Ready for manual, shake, or voice SOS'
+      ]
+    }
+  ], true);
 
   // 5. Pill Tabs
   document.querySelectorAll('[data-tabs]').forEach((tabsRoot) => {
