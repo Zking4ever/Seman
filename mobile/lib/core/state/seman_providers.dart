@@ -441,34 +441,58 @@ final mapProvider = NotifierProvider<MapNotifier, MapState>(
 class ServerAlertsNotifier extends Notifier<ServerAlert?> {
   @override
   ServerAlert? build() {
-    ServerAlertService.instance.initialize();
+    // Initialize plugin + request OS permission on first run (fire-and-forget).
+    Future.microtask(() async {
+      await ServerAlertService.instance.initialize();
+      await ServerAlertService.instance.requestPermission();
+      // Route notification taps to re-surface the in-app banner.
+      ServerAlertService.instance.onNotificationTapped = (alertId) {
+        final current = state;
+        if (current != null && current.id == alertId) {
+          state = current.copyWith(acknowledged: false);
+        }
+      };
+    });
     return null;
   }
 
-  /// Called when an alert payload is pushed or polled from the SEMAN backend.
+  /// Call this when an alert payload arrives from the backend —
+  /// either from a FCM data-message handler or an HTTP poll response.
+  ///
+  /// Effect 1: sets state → shows the in-app [ServerAlertBanner] overlay.
+  /// Effect 2: fires a local OS notification so the user is alerted
+  ///           even when the app is backgrounded or screen is off.
   Future<void> receiveServerAlert(ServerAlert alert) async {
     state = alert;
-    await ServerAlertService.instance.showServerAlertNotification(alert);
+    await ServerAlertService.instance.showAlert(alert);
   }
 
-  /// Helper to preview/test a server alert notification and SOS prompt.
+  /// Dismiss the banner and cancel its matching OS notification.
+  Future<void> dismissAlert() async {
+    final current = state;
+    if (current != null) {
+      await ServerAlertService.instance.cancelAlert(current.id);
+    }
+    state = null;
+  }
+
+  /// Dev/test helper — fires a demo critical alert so you can verify the
+  /// full notification → banner → SOS SMS flow without a live backend.
   Future<void> triggerDemoServerAlert() async {
     final mapState = ref.read(mapProvider);
+    final area = ref.read(reportsProvider).detectedArea;
     final alert = ServerAlert(
-      id: 'srv_alert_${DateTime.now().millisecondsSinceEpoch}',
-      title: 'SEMAN Server Safety Alert',
+      id: 'demo_${DateTime.now().millisecondsSinceEpoch}',
+      title: 'SEMAN Safety Alert',
       body:
-          'High-risk corridor reported near ${ref.read(reportsProvider).detectedArea}. Tap Send SOS to alert your contacts.',
+          'High-risk corridor detected near $area. '
+          'Tap "Send SOS" to alert your emergency contacts immediately.',
       severity: AlertSeverity.critical,
-      areaLabel: ref.read(reportsProvider).detectedArea,
+      areaLabel: area,
       receivedAt: DateTime.now().toUtc(),
       location: mapState.userLocation,
     );
     await receiveServerAlert(alert);
-  }
-
-  void dismissAlert() {
-    state = null;
   }
 }
 

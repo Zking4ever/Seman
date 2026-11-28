@@ -876,21 +876,24 @@ class _HavenBadge extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.verified, size: 11, color: AppColors.safeGreen),
-          const SizedBox(width: 3),
-          Text(
-            haven.code,
-            style: const TextStyle(
-              fontFamily: AppTheme.headingFont,
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              color: AppColors.primary,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.verified, size: 11, color: AppColors.safeGreen),
+            const SizedBox(width: 3),
+            Text(
+              haven.code,
+              style: const TextStyle(
+                fontFamily: AppTheme.headingFont,
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

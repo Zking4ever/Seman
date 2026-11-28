@@ -273,21 +273,59 @@ Submit a community safety report from the Report screen.
 
 ---
 
-## 6. Server Alerts
+## 6. Server Alerts — Push & Poll
 
-The app supports two delivery modes for server alerts:
+The SEMAN app receives safety alerts from the backend in two ways, both
+processed through the **same `ServerAlert` model**. When an alert arrives the
+app does **three things automatically**:
+
+1. Fires a **local OS notification** (via `flutter_local_notifications`) so the
+   user is alerted even if the screen is off or the app is backgrounded.
+2. Shows an **in-app `ServerAlertBanner`** overlay on the next foreground frame.
+3. Waits for the user to tap:
+   - **"I'm Safe"** → dismisses banner + cancels the notification silently.
+   - **"Send SOS"** → dispatches the user's custom SOS template via native SIM
+     SMS to all saved emergency contacts:
+     - **Android**: direct send via `SmsManager` (no SMS app opened).
+     - **iOS**: pre-fills the native Messages composer, user confirms send.
+
+---
+
+### Permission model
+
+| Platform | Notification permission | SMS permission |
+|---|---|---|
+| Android 13+ | `POST_NOTIFICATIONS` — runtime dialog shown on first app launch | `SEND_SMS` — runtime dialog shown the first time the user taps "Send SOS" |
+| Android ≤12 | Granted automatically — no dialog needed | `SEND_SMS` — same runtime dialog |
+| iOS | `UNUserNotificationCenter` alert/badge/sound — shown on first launch | None required — user manually sends pre-filled Messages composer |
+
+The app requests **notification permission** automatically at startup via
+`ServerAlertService.requestPermission()` (called inside `ServerAlertsNotifier.build`).
+
+---
 
 ### Mode A — Firebase Cloud Messaging (FCM / APNs) Push
 
-Backend sends a data-only FCM message. The app's `ServerAlertsNotifier.receiveServerAlert(alert)` processes it and shows a `flutter_local_notifications` local notification + in-app `ServerAlertBanner`.
+> **Recommended for production.** Delivers alerts instantly even when the app
+> is backgrounded or terminated.
 
-**FCM data payload** (all string values):
+Backend sends a **data-only** FCM message (not a notification message, so the
+app controls display). The Flutter FCM handler calls:
+
+```dart
+// In your FCM onMessage / onBackgroundMessage handler:
+final alert = ServerAlert.fromJson(message.data);
+await ref.read(serverAlertsProvider.notifier).receiveServerAlert(alert);
+```
+
+**FCM data payload** — all values must be strings:
+
 ```json
 {
   "type": "seman_alert",
-  "id": "srv_alert_001",
-  "title": "Safety Alert — High-Risk Area",
-  "body": "High-risk corridor reported near Kebena Alley. Avoid if possible.",
+  "id": "srv_alert_a3f8c2",
+  "title": "High-Risk Area Detected",
+  "body": "An unsafe corridor has been reported near Kebena Alley. Avoid this route and stay in well-lit areas.",
   "severity": "critical",
   "area_label": "Kebena Alley Side Street",
   "received_at": "2026-11-28T18:05:00Z",
@@ -296,21 +334,30 @@ Backend sends a data-only FCM message. The app's `ServerAlertsNotifier.receiveSe
 }
 ```
 
-**`severity` values:** `"info"` | `"warning"` | `"critical"`
+> **`severity` values:** `"critical"` · `"warning"` · `"info"`
+>
+> - `"critical"` → max importance / full-screen intent on Android, time-sensitive interruption on iOS, **red** banner accent
+> - `"warning"` → high importance, **amber** banner accent
+> - `"info"` → default importance, **green** banner accent
 
-### Mode B — HTTP Polling (fallback)
+---
 
-### `GET /alerts/active`
+### Mode B — HTTP Polling (fallback when FCM is unavailable)
 
-Returns the latest unacknowledged alert for the user, if any.
+Poll this endpoint every 60 seconds in a background timer. Stop polling once
+the user taps either button (the alert is considered handled).
 
-**Response**
+#### `GET /alerts/active`
+
+Returns the latest unacknowledged alert for the authenticated user, or `null`.
+
+**Response — alert present:**
 ```json
 {
   "data": {
-    "id": "srv_alert_001",
-    "title": "Safety Alert — High-Risk Area",
-    "body": "High-risk corridor reported near Kebena Alley. Avoid if possible.",
+    "id": "srv_alert_a3f8c2",
+    "title": "High-Risk Area Detected",
+    "body": "An unsafe corridor has been reported near Kebena Alley. Avoid this route and stay in well-lit areas.",
     "severity": "critical",
     "area_label": "Kebena Alley Side Street",
     "received_at": "2026-11-28T18:05:00Z",
@@ -320,14 +367,98 @@ Returns the latest unacknowledged alert for the user, if any.
 }
 ```
 
-Returns `{ "data": null }` if no active alert.
+**Response — no alert:**
+```json
+{ "data": null }
+```
 
-### `POST /alerts/{id}/ack`
+App-side integration:
+```dart
+final json = await http.get('/alerts/active');
+final data = json['data'];
+if (data != null) {
+  final alert = ServerAlert.fromJson(data as Map<String, dynamic>);
+  await ref.read(serverAlertsProvider.notifier).receiveServerAlert(alert);
+}
+```
 
-Acknowledge (dismiss) an alert.
+---
 
-**Request:** empty body or `{}`  
-**Response:** `{ "data": { "acknowledged": true } }`
+#### `POST /alerts/{id}/ack`
+
+Acknowledge (server-side dismiss) of an alert after the user responds.
+
+Call this:
+- After user taps **"I'm Safe"** (dismiss without SOS).
+- After user taps **"Send SOS"** and SMS dispatch succeeds.
+
+**Request:** empty body or `{}`
+
+**Response:**
+```json
+{
+  "data": {
+    "id": "srv_alert_a3f8c2",
+    "acknowledged": true,
+    "acknowledged_at": "2026-11-28T18:07:30Z"
+  }
+}
+```
+
+---
+
+### `ServerAlert` model reference (Dart)
+
+```dart
+class ServerAlert {
+  final String id;           // Unique alert ID
+  final String title;        // Short headline
+  final String body;         // Full alert message shown in banner
+  final AlertSeverity severity;   // critical | warning | info
+  final String areaLabel;    // Human-readable location name
+  final DateTime receivedAt; // UTC ISO 8601
+  final LatLng? location;    // Optional — used to pan the map
+  final bool acknowledged;   // true once user dismisses
+}
+
+// Deserialize from both FCM data payload (string values) and HTTP JSON:
+factory ServerAlert.fromJson(Map<String, dynamic> json) { ... }
+```
+
+---
+
+### Full notification flow diagram
+
+```
+Backend event
+     │
+     ├── FCM push (data-only)
+     │        └─→ onMessage handler
+     │                   └─→ ServerAlertsNotifier.receiveServerAlert(alert)
+     │
+     └── HTTP poll (fallback)
+              └─→ GET /alerts/active
+                         └─→ ServerAlertsNotifier.receiveServerAlert(alert)
+
+receiveServerAlert(alert)
+     ├── state = alert           → ServerAlertBanner renders in UI
+     └── showAlert(alert)        → Local OS notification fires
+                                        (even if app is backgrounded)
+
+User sees banner / notification
+     ├── Taps "I'm Safe"
+     │       ├── Banner dismisses with slide-out animation
+     │       ├── OS notification cancelled
+     │       └── POST /alerts/{id}/ack
+     │
+     └── Taps "Send SOS"
+             ├── Android: SmsManager.sendTextMessage() per contact (no app)
+             ├── iOS: MFMessageComposeViewController pre-filled, user sends
+             ├── mapProvider.setSosActive(true)   → SOS indicator on map
+             ├── Banner dismisses
+             ├── OS notification cancelled
+             └── POST /alerts/{id}/ack  +  POST /sos/trigger
+```
 
 ---
 
