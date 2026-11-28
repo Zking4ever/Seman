@@ -67,21 +67,38 @@ body,
   gap: 8px;
   padding: 10px 20px;
   border-radius: 999px;
-  background: #007afc;
+  background: #3e2723;
   color: #ffffff;
   font-family: "Cera pro", sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
   text-decoration: none;
-  border: 1px solid #007afc;
+  border: 1px solid #3e2723;
   white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .seman-download-btn:hover {
-  background: #0062cc;
-  border-color: #0062cc;
+  background: #2b1a14;
+  border-color: #2b1a14;
+}
+
+.button_inner[data-wf--button_inner--style-variations-color="primary"] {
+  background-color: #3e2723 !important;
+  border-color: #3e2723 !important;
+  color: #ffffff !important;
+}
+
+.button_inner[data-wf--button_inner--style-variations-color="primary"]:hover {
+  background-color: #2b1a14 !important;
+  border-color: #2b1a14 !important;
+}
+
+.button_inner.w-variant-d48270a8-f2f2-b695-37d3-cb29f491e18d:hover {
+  background-color: #3e2723 !important;
+  border-color: #3e2723 !important;
+  color: #ffffff !important;
 }
 
 /* Crisp inline SVG icons */
