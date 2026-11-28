@@ -13,7 +13,7 @@
 
     <!-- 01 · Clean Header -->
     <header class="seman-header-bar">
-      <div class="seman-header-inner">
+      <div id="top" class="seman-header-inner">
         <a aria-label="SEMAN Home" href="#top" class="seman-logo-link">
           <img src="assets/images/seman-logo.jpg" alt="Seman" class="seman-logo-img">
         </a>
@@ -30,7 +30,7 @@
       </div>
     </header>
 
-    <main id="top" class="main">
+    <main class="main">
 
       <!-- 02 · Hero -->
       <div class="section_home-hero">
@@ -1379,15 +1379,19 @@
           <div class="container-large">
             <div class="footer_upper-layout">
               <div class="footer_upper-group">
-                <a id="footer-logo" aria-label="SEMAN" href="#top" class="seman-logo-link">
-                  <img src="assets/images/seman-logo.jpg" alt="Seman" class="seman-logo-img">
+                <a id="footer-logo" aria-label="SEMAN" href="#top" class="footer_logo-link w-inline-block seman-brand-wrap">
+                  <img src="assets/images/seman-logo.jpg" alt="Seman — Women Safety App" class="seman-logo-img">
+                  <div>
+                    <div class="seman-brand-wordmark">Seman</div>
+                    <div class="seman-brand-sub">Women Safety App</div>
+                  </div>
                 </a>
                 <p class="text-size-small" style="color:#566171; margin-top:12px; max-width:300px;">
                   Personal safety application combining location awareness, community-reported safety information, danger-zone alerts, and emergency response tools.
                 </p>
               </div>
               <div class="footer_upper-group">
-                <div class="footer_links-grid">
+                <div class="footer_links-grid" style="display:grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 24px;">
                   <div>
                     <div class="text-style-badge" style="margin-bottom:10px;">Screens</div>
                     <div style="display:grid; gap:8px;">
