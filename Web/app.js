@@ -202,7 +202,7 @@
       const spec = screenSpecs[key];
       if (!spec) return;
       selectBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-screen-select') === key));
-      panels.forEach((p) => { p.style.display = p.getAttribute('data-phone-panel') === key ? 'flex' : 'none'; });
+      panels.forEach((p) => { p.style.display = p.getAttribute('data-phone-panel') === key ? 'block' : 'none'; });
       if (phoneTitle) phoneTitle.textContent = spec.phoneTitle;
       if (phoneTag) phoneTag.textContent = spec.phoneTag;
       if (detailEyebrow) detailEyebrow.textContent = spec.eyebrow;

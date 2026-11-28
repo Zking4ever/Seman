@@ -386,6 +386,44 @@ body,
   flex-direction: column;
 }
 
+.seman-phone-showcase {
+  max-width: 310px;
+  background: #ffffff;
+  border-radius: 32px;
+  border: 8px solid #2b1a14;
+}
+
+.seman-phone-screen-wrap {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+}
+
+.seman-phone-screenshot {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.seman-phone-hotspots {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 1.5%;
+  height: 9%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 3;
+}
+
+.seman-phone-hotspots button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
 .seman-phone-header {
   background: #3e2723;
   color: #ffffff;
@@ -521,16 +559,6 @@ body,
   font-size: 12px;
   line-height: 1.45;
   color: #3e2723;
-}
-
-.seman-note-box {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #a3adbd;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 12px 14px;
 }
 
 .seman-spec-list {

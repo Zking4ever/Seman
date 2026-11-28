@@ -655,104 +655,37 @@
                               </span>
                             </button>
                           </div>
-
-                          <div class="seman-note-box">
-                            <strong>Design &amp; Scope Note:</strong> These interactive views demonstrate the three UI designs (warm chocolate-brown, white surfaces, coral SOS accents). Live route-risk detection, real-time location sharing, report verification, and SMS dispatch require their own backend &amp; native implementation.
-                          </div>
                         </div>
 
-                        <!-- Center Stage: Interactive Phone Mockup -->
+                        <!-- Center Stage: Real App UI Preview -->
                         <div class="seman-explorer-stage">
-                          <div class="seman-phone" aria-live="polite">
-                            <div class="seman-phone-header">
-                              <span class="seman-phone-title" id="phoneHeaderTitle">Route Safety Tracker</span>
-                              <span class="seman-phone-tag" id="phoneHeaderTag">Map</span>
-                            </div>
-
-                            <!-- Screen 1: Map -->
-                            <div class="seman-phone-body" data-phone-panel="map">
-                              <div class="seman-phone-card" style="padding:10px 12px;">
-                                <div style="font-size:12px; color:#8d6e63;">Search destination, safe haven, or address…</div>
+                          <div class="seman-phone seman-phone-showcase" aria-live="polite">
+                            <div class="seman-phone-screen-wrap">
+                              <img
+                                src="assets/images/app-screen-map.jpg"
+                                alt="SEMAN Map — Route Safety Tracker screen"
+                                class="seman-phone-screenshot"
+                                data-phone-panel="map"
+                              >
+                              <img
+                                src="assets/images/app-screen-report.png"
+                                alt="SEMAN Report — Area Safety Reporting screen"
+                                class="seman-phone-screenshot"
+                                data-phone-panel="report"
+                                style="display:none;"
+                              >
+                              <img
+                                src="assets/images/app-screen-config.png"
+                                alt="SEMAN Config — Emergency Contacts and SOS Message Template screen"
+                                class="seman-phone-screenshot"
+                                data-phone-panel="config"
+                                style="display:none;"
+                              >
+                              <div class="seman-phone-hotspots" aria-label="Switch app screen">
+                                <button type="button" class="is-active" data-screen-select="map" aria-label="Show Map screen"></button>
+                                <button type="button" data-screen-select="report" aria-label="Show Report screen"></button>
+                                <button type="button" data-screen-select="config" aria-label="Show Config screen"></button>
                               </div>
-                              <div class="seman-phone-map-canvas">
-                                <svg viewBox="0 0 280 150" width="100%" height="100%" aria-hidden="true">
-                                  <path d="M 20 120 Q 90 95 140 70 T 255 30" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
-                                  <path d="M 140 70 Q 175 95 215 105" stroke="#ff5252" stroke-width="4" stroke-dasharray="5 5" fill="none" stroke-linecap="round"/>
-                                  <circle cx="20" cy="120" r="6" fill="#3e2723"/>
-                                  <circle cx="255" cy="30" r="6" fill="#2e7d32"/>
-                                  <circle cx="195" cy="95" r="14" fill="rgba(255,82,82,0.22)" stroke="#ff5252" stroke-width="1.5"/>
-                                  <rect x="92" y="42" width="14" height="14" rx="4" fill="#007afc"/>
-                                </svg>
-                                <span style="position:absolute; top:10px; left:10px; background:#fff; color:#3e2723; font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px;">Safe Corridor · 14 min</span>
-                                <span style="position:absolute; bottom:10px; right:10px; background:#ff5252; color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px;">Danger Zone Ahead</span>
-                              </div>
-                              <div class="seman-phone-card">
-                                <div style="font-size:12px; font-weight:700;">Nearby Safe Locations</div>
-                                <div style="font-size:11px; color:#6d4c41; margin-top:3px;">Central Transit Hub (180m) · 24h Pharmacy (320m)</div>
-                              </div>
-                              <button type="button" class="seman-phone-sos-btn" id="demoSosBtn">SOS — Alert Trusted Circle</button>
-                            </div>
-
-                            <!-- Screen 2: Report -->
-                            <div class="seman-phone-body" data-phone-panel="report" style="display:none;">
-                              <div class="seman-phone-card">
-                                <div style="font-size:11px; color:#8d6e63;">Detected Location</div>
-                                <div style="font-size:13px; font-weight:700; margin-top:2px;">Oakwood Ave &amp; 4th St</div>
-                              </div>
-                              <div class="seman-phone-card">
-                                <div style="font-size:12px; font-weight:700;">Area Classification</div>
-                                <div class="seman-chip-group" data-radio-group="classification">
-                                  <button type="button" class="seman-chip">Safe</button>
-                                  <button type="button" class="seman-chip is-selected">Caution</button>
-                                  <button type="button" class="seman-chip is-coral">Unsafe</button>
-                                </div>
-                              </div>
-                              <div class="seman-phone-card">
-                                <div style="font-size:12px; font-weight:700;">Hazard Categories</div>
-                                <div class="seman-chip-group" data-multi-group="hazards">
-                                  <button type="button" class="seman-chip is-selected">Poor lighting</button>
-                                  <button type="button" class="seman-chip">Isolated area</button>
-                                  <button type="button" class="seman-chip">Suspicious activity</button>
-                                  <button type="button" class="seman-chip">Road hazards</button>
-                                  <button type="button" class="seman-chip">High foot traffic</button>
-                                </div>
-                              </div>
-                              <button type="button" class="seman-phone-sos-btn" style="background:#3e2723;" id="demoReportBtn">Submit Safety Report</button>
-                            </div>
-
-                            <!-- Screen 3: Config -->
-                            <div class="seman-phone-body" data-phone-panel="config" style="display:none;">
-                              <div class="seman-phone-card">
-                                <div style="font-size:12px; font-weight:700;">Trusted Contacts (Local)</div>
-                                <div style="font-size:11px; color:#4e342e; margin-top:4px;">Primary: Maya K. · Secondary: Sara T.</div>
-                              </div>
-                              <div class="seman-phone-card">
-                                <div style="font-size:12px; font-weight:700;">Insert Dynamic Fields</div>
-                                <div class="seman-chip-group" id="placeholderChips">
-                                  <button type="button" class="seman-chip is-selected" data-token="{Current_Address}">{Current_Address}</button>
-                                  <button type="button" class="seman-chip is-selected" data-token="{Battery_Level}">{Battery_Level}</button>
-                                  <button type="button" class="seman-chip is-selected" data-token="{Map_Link}">{Map_Link}</button>
-                                </div>
-                              </div>
-                              <div class="seman-sms-preview" id="smsPreviewBox">
-                                <strong>SOS Preview:</strong> I need help. Location: 142 Oakwood Ave. Battery: 64%. Map: maps.seman.app/live
-                              </div>
-                              <button type="button" class="seman-phone-sos-btn" style="background:#3e2723;" id="demoSaveConfigBtn">Save SOS Configuration</button>
-                            </div>
-
-                            <div class="seman-phone-nav">
-                              <button type="button" class="is-active" data-screen-select="map">
-                                <span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon></svg></span>
-                                <span>Map</span>
-                              </button>
-                              <button type="button" data-screen-select="report">
-                                <span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
-                                <span>Report</span>
-                              </button>
-                              <button type="button" data-screen-select="config">
-                                <span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
-                                <span>Config</span>
-                              </button>
                             </div>
                           </div>
                         </div>
@@ -771,9 +704,6 @@
                               <li>Display route safety info &amp; estimated travel time</li>
                               <li>Provide a prominent SOS button for emergencies</li>
                             </ul>
-                          </div>
-                          <div class="seman-note-box" id="explorerFeedback">
-                            Click the screen buttons or interact with the phone preview to test each workflow.
                           </div>
                         </div>
                       </div>
