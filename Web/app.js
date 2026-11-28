@@ -138,140 +138,86 @@
     bullets.forEach((b, i) => b.addEventListener('click', () => update(i)));
   });
 
-  // 4. Interactive 3-Screen Explorer
-  const screenSpecs = {
-    map: {
-      phoneTitle: 'Route Safety Tracker',
-      phoneTag: 'Map',
-      eyebrow: 'Route Monitoring',
-      title: 'Map – Route Safety Tracker',
-      desc: 'Help users monitor their journey and make informed decisions about route safety.',
-      items: [
-        'Search for a destination, safe location, or address',
-        "Display the user's route on a map",
-        'Identify safe corridors and potentially dangerous route sections',
-        'Show nearby safe locations or havens',
-        'Display route safety info & estimated travel time',
-        'Provide a prominent SOS button for emergencies'
-      ]
-    },
-    report: {
-      phoneTitle: 'Area Safety Reporting',
-      phoneTag: 'Report',
-      eyebrow: 'Community Reporting',
-      title: 'Report – Area Safety Reporting',
-      desc: 'Build a community-driven safety database using reports from users.',
-      items: [
-        "Automatically detect the user's current location",
-        'Let users classify an area as Safe, Caution, or Unsafe',
-        'Select hazard categories: Poor lighting, Isolated area, Suspicious activity, Road hazards, High foot traffic',
-        'Add additional information about the situation',
-        'Submit the report'
-      ]
-    },
-    config: {
-      phoneTitle: 'Emergency Contacts & SOS',
-      phoneTag: 'Config',
-      eyebrow: 'Emergency Setup',
-      title: 'Config – Emergency Contacts & SOS Configuration',
-      desc: 'Allow users to prepare their emergency communication before an incident occurs.',
-      items: [
-        'Add and manage emergency contacts',
-        'Assign primary and secondary contact priorities',
-        'Call or remove contacts',
-        'Configure a custom SOS message',
-        'Insert dynamic info: {Current_Address}, {Battery_Level}, {Map_Link}',
-        'Preview the generated emergency message and save configuration'
-      ]
-    }
-  };
+  // 4. Explore SEMAN Live Slideshow (3s auto-loop + countdown/stop button)
+  const liveRoot = document.getElementById('semanLiveSlideshow');
+  if (liveRoot) {
+    const slides = Array.from(liveRoot.querySelectorAll('[data-live-slide]'));
+    const dots = Array.from(liveRoot.querySelectorAll('[data-live-dot]'));
+    const loopBtn = document.getElementById('semanLoopBtn');
+    const ringEl = document.getElementById('semanLoopRing');
+    const titleEl = document.getElementById('semanLiveTitle');
+    const subEl = document.getElementById('semanLiveSub');
 
-  const explorer = document.getElementById('semanExplorer');
-  if (explorer) {
-    const selectBtns = Array.from(explorer.querySelectorAll('[data-screen-select]'));
-    const panels = Array.from(explorer.querySelectorAll('[data-phone-panel]'));
-    const phoneTitle = document.getElementById('phoneHeaderTitle');
-    const phoneTag = document.getElementById('phoneHeaderTag');
-    const detailEyebrow = document.getElementById('detailEyebrow');
-    const detailTitle = document.getElementById('detailTitle');
-    const detailDesc = document.getElementById('detailDesc');
-    const detailList = document.getElementById('detailList');
-    const feedback = document.getElementById('explorerFeedback');
+    const slideCopy = [
+      {
+        title: 'Safe Havens & SOS',
+        sub: 'Spot verified havens along your route and trigger SOS in one tap.'
+      },
+      {
+        title: 'Map, Report & SOS Config',
+        sub: 'Everything connected in one warm, distraction-free experience.'
+      },
+      {
+        title: 'Safer Corridors',
+        sub: 'Check route confidence and travel time before you step out.'
+      }
+    ];
 
-    const switchScreen = (key) => {
-      const spec = screenSpecs[key];
-      if (!spec) return;
-      selectBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-screen-select') === key));
-      panels.forEach((p) => { p.style.display = p.getAttribute('data-phone-panel') === key ? 'block' : 'none'; });
-      if (phoneTitle) phoneTitle.textContent = spec.phoneTitle;
-      if (phoneTag) phoneTag.textContent = spec.phoneTag;
-      if (detailEyebrow) detailEyebrow.textContent = spec.eyebrow;
-      if (detailTitle) detailTitle.textContent = spec.title;
-      if (detailDesc) detailDesc.textContent = spec.desc;
-      if (detailList) {
-        detailList.innerHTML = spec.items.map((item) => `<li>${item}</li>`).join('');
+    const DURATION = 3000;
+    const CIRCUMFERENCE = 2 * Math.PI * 14; // r = 14
+    let current = 0;
+    let isPaused = prefersReducedMotion;
+    let cycleStart = performance.now();
+    let rafId = null;
+
+    const showSlide = (idx) => {
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+      if (titleEl && slideCopy[current]) titleEl.textContent = slideCopy[current].title;
+      if (subEl && slideCopy[current]) subEl.textContent = slideCopy[current].sub;
+      cycleStart = performance.now();
+    };
+
+    const tick = (now) => {
+      if (isPaused) return;
+      const elapsed = now - cycleStart;
+      const progress = Math.min(elapsed / DURATION, 1);
+      if (ringEl) {
+        ringEl.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress));
+      }
+      if (elapsed >= DURATION) {
+        showSlide(current + 1);
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const updatePauseState = (paused) => {
+      isPaused = paused;
+      if (loopBtn) {
+        loopBtn.classList.toggle('is-paused', isPaused);
+        loopBtn.setAttribute('aria-label', isPaused ? 'Resume slideshow loop' : 'Stop slideshow loop');
+        loopBtn.setAttribute('title', isPaused ? 'Resume slideshow' : 'Stop slideshow');
+      }
+      if (rafId) cancelAnimationFrame(rafId);
+      if (!isPaused) {
+        cycleStart = performance.now();
+        rafId = requestAnimationFrame(tick);
       }
     };
 
-    selectBtns.forEach((btn) => {
-      btn.addEventListener('click', () => switchScreen(btn.getAttribute('data-screen-select')));
-    });
-
-    // Classification radio chips
-    explorer.querySelectorAll('[data-radio-group] .seman-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const group = chip.closest('[data-radio-group]');
-        group.querySelectorAll('.seman-chip').forEach((c) => c.classList.remove('is-selected'));
-        chip.classList.add('is-selected');
-      });
-    });
-
-    // Hazard multi-select chips
-    explorer.querySelectorAll('[data-multi-group] .seman-chip').forEach((chip) => {
-      chip.addEventListener('click', () => chip.classList.toggle('is-selected'));
-    });
-
-    // Dynamic SOS placeholders preview
-    const smsPreview = document.getElementById('smsPreviewBox');
-    const placeholderChips = Array.from(explorer.querySelectorAll('#placeholderChips .seman-chip'));
-    const updateSmsPreview = () => {
-      if (!smsPreview) return;
-      const activeTokens = placeholderChips
-        .filter((c) => c.classList.contains('is-selected'))
-        .map((c) => c.getAttribute('data-token'));
-      const parts = ['I need help.'];
-      if (activeTokens.includes('{Current_Address}')) parts.push('Location: 142 Oakwood Ave.');
-      if (activeTokens.includes('{Battery_Level}')) parts.push('Battery: 64%.');
-      if (activeTokens.includes('{Map_Link}')) parts.push('Map: maps.seman.app/live');
-      smsPreview.innerHTML = `<strong>SOS Preview:</strong> ${parts.join(' ')}`;
-    };
-    placeholderChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chip.classList.toggle('is-selected');
-        updateSmsPreview();
-      });
-    });
-
-    // Demo action buttons
-    const sosBtn = document.getElementById('demoSosBtn');
-    if (sosBtn && feedback) {
-      sosBtn.addEventListener('click', () => {
-        feedback.textContent = 'SOS sequence previewed: Primary contact (Maya K.) and Secondary contact (Sara T.) queued with {Current_Address}, {Battery_Level}, and {Map_Link}.';
-      });
+    if (loopBtn) {
+      loopBtn.addEventListener('click', () => updatePauseState(!isPaused));
     }
-    const reportBtn = document.getElementById('demoReportBtn');
-    if (reportBtn && feedback) {
-      reportBtn.addEventListener('click', () => {
-        const cls = explorer.querySelector('[data-radio-group] .seman-chip.is-selected')?.textContent || 'Caution';
-        feedback.textContent = `Safety report previewed for Oakwood Ave & 4th St (${cls}). Live submission requires backend verification service.`;
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        showSlide(Number(dot.getAttribute('data-live-dot')));
       });
-    }
-    const saveBtn = document.getElementById('demoSaveConfigBtn');
-    if (saveBtn && feedback) {
-      saveBtn.addEventListener('click', () => {
-        feedback.textContent = 'SOS configuration saved locally in preview. Contact numbers remain stored on-device.';
-      });
-    }
+    });
+
+    showSlide(0);
+    updatePauseState(isPaused);
   }
 
   // 5. Pill Tabs

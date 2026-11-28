@@ -442,90 +442,45 @@
               <div data-border-left="True" data-border-top="False" data-border-right="False" data-border-bottom="False" class="border-highlight_component"><div></div></div>
             </div>
             <div class="container_slot">
-              <div class="grid-system_component">
-                <div class="grid-system_layout w-variant-87d659eb-80a1-db65-e1ae-8c6a599078c8">
-                  <div class="grid-system_cell">
-                    <div class="grid-system_cell-slot">
-                      <div class="seman-explorer" id="semanExplorer">
-                        <!-- Left Sidebar: Screen Selector -->
-                        <div class="seman-explorer-sidebar">
-                          <div>
-                            <div class="seman-explorer-label">App Interface</div>
-                            <button type="button" class="seman-screen-btn is-active" data-screen-select="map">
-                              <span class="seman-icon seman-icon-18" style="margin-top:2px; color:#82bfff;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></span>
-                              <span>
-                                <span class="seman-screen-btn-title">Map — Route Safety Tracker</span>
-                                <span class="seman-screen-btn-sub">Route monitoring &amp; SOS access</span>
-                              </span>
-                            </button>
-                            <button type="button" class="seman-screen-btn" data-screen-select="report">
-                              <span class="seman-icon seman-icon-18" style="margin-top:2px; color:#82bfff;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
-                              <span>
-                                <span class="seman-screen-btn-title">Report — Area Safety Reporting</span>
-                                <span class="seman-screen-btn-sub">Community safety intelligence</span>
-                              </span>
-                            </button>
-                            <button type="button" class="seman-screen-btn" data-screen-select="config">
-                              <span class="seman-icon seman-icon-18" style="margin-top:2px; color:#ff8a80;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
-                              <span>
-                                <span class="seman-screen-btn-title">Config — Emergency Contacts</span>
-                                <span class="seman-screen-btn-sub">Trusted contacts &amp; SOS settings</span>
-                              </span>
-                            </button>
-                          </div>
-                        </div>
+              <div class="seman-live-slideshow" id="semanLiveSlideshow">
+                <div class="seman-live-viewport">
+                  <div class="seman-live-slides">
+                    <figure class="seman-live-slide is-active" data-live-slide="0">
+                      <img src="assets/images/seman-slide-1.jpg" alt="SEMAN Map and Safe Haven preview" class="seman-live-img">
+                    </figure>
+                    <figure class="seman-live-slide" data-live-slide="1">
+                      <img src="assets/images/seman-slide-2.jpg" alt="SEMAN Emergency Contacts, Map, and Report screens" class="seman-live-img">
+                    </figure>
+                    <figure class="seman-live-slide" data-live-slide="2">
+                      <img src="assets/images/seman-slide-3.jpg" alt="SEMAN Safe Corridor and SOS view" class="seman-live-img">
+                    </figure>
+                  </div>
 
-                        <!-- Center Stage: Real App UI Preview -->
-                        <div class="seman-explorer-stage">
-                          <div class="seman-phone seman-phone-showcase" aria-live="polite">
-                            <div class="seman-phone-screen-wrap">
-                              <img
-                                src="assets/images/app-screen-map.jpg"
-                                alt="SEMAN Map — Route Safety Tracker screen"
-                                class="seman-phone-screenshot"
-                                data-phone-panel="map"
-                              >
-                              <img
-                                src="assets/images/app-screen-report.png"
-                                alt="SEMAN Report — Area Safety Reporting screen"
-                                class="seman-phone-screenshot"
-                                data-phone-panel="report"
-                                style="display:none;"
-                              >
-                              <img
-                                src="assets/images/app-screen-config.png"
-                                alt="SEMAN Config — Emergency Contacts and SOS Message Template screen"
-                                class="seman-phone-screenshot"
-                                data-phone-panel="config"
-                                style="display:none;"
-                              >
-                              <div class="seman-phone-hotspots" aria-label="Switch app screen">
-                                <button type="button" class="is-active" data-screen-select="map" aria-label="Show Map screen"></button>
-                                <button type="button" data-screen-select="report" aria-label="Show Report screen"></button>
-                                <button type="button" data-screen-select="config" aria-label="Show Config screen"></button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                  <!-- Bottom-right 3s countdown / hover-to-stop button -->
+                  <button type="button" class="seman-loop-btn" id="semanLoopBtn" aria-label="Stop slideshow loop" title="Stop slideshow">
+                    <svg class="seman-loop-ring" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle class="seman-loop-ring-bg" cx="18" cy="18" r="14"></circle>
+                      <circle class="seman-loop-ring-fg" id="semanLoopRing" cx="18" cy="18" r="14"></circle>
+                    </svg>
+                    <span class="seman-loop-dot" aria-hidden="true"></span>
+                    <span class="seman-loop-stop-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"></rect></svg>
+                    </span>
+                    <span class="seman-loop-play-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="currentColor"><polygon points="5,3 13,8 5,13"></polygon></svg>
+                    </span>
+                  </button>
+                </div>
 
-                        <!-- Right Sidebar: Screen Details -->
-                        <div class="seman-explorer-sidebar is-right">
-                          <div>
-                            <div class="seman-explorer-label" id="detailEyebrow">Route Monitoring</div>
-                            <h3 style="font-size:18px; font-weight:700; margin:0 0 10px;" id="detailTitle">Map – Route Safety Tracker</h3>
-                            <p style="font-size:13px; color:#a3adbd; line-height:1.5; margin:0 0 16px;" id="detailDesc">Help users monitor their journey and make informed decisions about route safety.</p>
-                            <ul class="seman-spec-list" id="detailList">
-                              <li>Search for a destination, safe location, or address</li>
-                              <li>Display the user's route on a map</li>
-                              <li>Identify safe corridors and potentially dangerous route sections</li>
-                              <li>Show nearby safe locations or havens</li>
-                              <li>Display route safety info &amp; estimated travel time</li>
-                              <li>Provide a prominent SOS button for emergencies</li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                <div class="seman-live-footer">
+                  <div class="seman-live-caption">
+                    <h3 class="seman-live-title" id="semanLiveTitle">Safe Havens &amp; SOS</h3>
+                    <p class="seman-live-sub" id="semanLiveSub">Spot verified havens along your route and trigger SOS in one tap.</p>
+                  </div>
+                  <div class="seman-live-dots" role="tablist" aria-label="Slideshow controls">
+                    <button type="button" class="seman-live-dot is-active" data-live-dot="0" aria-label="Show slide 1"></button>
+                    <button type="button" class="seman-live-dot" data-live-dot="1" aria-label="Show slide 2"></button>
+                    <button type="button" class="seman-live-dot" data-live-dot="2" aria-label="Show slide 3"></button>
                   </div>
                 </div>
               </div>

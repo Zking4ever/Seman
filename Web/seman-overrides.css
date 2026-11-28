@@ -632,15 +632,18 @@ body,
   }
 }
 
-/* Hero Video Container */
+/* Hero Layout & Video Container */
+.home-hero_layout {
+  justify-content: space-evenly !important;
+}
+
 .home-hero_media {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
 }
 
 .home_hero_media_container {
   width: 60%;
-  margin-left: auto;
   border-radius: 5px;
   overflow: hidden;
   background: #0e1012;
@@ -1034,5 +1037,198 @@ body,
     width: 18px;
     height: 12px;
     margin-top: 3px;
+  }
+}
+
+/* =========================================================
+   EXPLORE SEMAN LIVE SLIDESHOW (Clean White, 3s Loop)
+   ========================================================= */
+
+.seman-live-slideshow {
+  width: 100%;
+  background: #ffffff;
+  padding: 20px 0 28px;
+}
+
+.seman-live-viewport {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #faf6f1;
+  border: 1px solid #ece5dc;
+}
+
+.seman-live-slides {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 560px;
+}
+
+.seman-live-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.seman-live-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.seman-live-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Bottom-right 3s countdown / hover-to-stop button */
+.seman-loop-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(62, 39, 35, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: #3e2723;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 6px 20px rgba(24, 18, 15, 0.14);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.seman-loop-btn:hover {
+  background: #ffffff;
+  transform: scale(1.06);
+}
+
+.seman-loop-ring {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  transform: rotate(-90deg);
+}
+
+.seman-loop-ring-bg {
+  fill: none;
+  stroke: rgba(62, 39, 35, 0.15);
+  stroke-width: 2.5;
+}
+
+.seman-loop-ring-fg {
+  fill: none;
+  stroke: #3e2723;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 87.96;
+  stroke-dashoffset: 87.96;
+}
+
+.seman-loop-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #3e2723;
+  transition: opacity 0.15s ease;
+}
+
+.seman-loop-stop-icon,
+.seman-loop-play-icon {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* Hover while playing -> show stop icon */
+.seman-loop-btn:not(.is-paused):hover .seman-loop-dot,
+.seman-loop-btn:not(.is-paused):hover .seman-loop-ring {
+  opacity: 0;
+}
+
+.seman-loop-btn:not(.is-paused):hover .seman-loop-stop-icon {
+  opacity: 1;
+}
+
+/* Paused state -> show play icon */
+.seman-loop-btn.is-paused .seman-loop-dot,
+.seman-loop-btn.is-paused .seman-loop-ring {
+  opacity: 0;
+}
+
+.seman-loop-btn.is-paused .seman-loop-play-icon {
+  opacity: 1;
+}
+
+.seman-live-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 4px 0;
+}
+
+.seman-live-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #16181d;
+  margin: 0 0 3px;
+}
+
+.seman-live-sub {
+  font-size: 13.5px;
+  color: #5b6270;
+  margin: 0;
+}
+
+.seman-live-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.seman-live-dot {
+  width: 24px;
+  height: 6px;
+  border-radius: 999px;
+  border: 0;
+  background: #dfe3ec;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.seman-live-dot.is-active {
+  width: 36px;
+  background: #3e2723;
+}
+
+@media screen and (max-width: 640px) {
+  .seman-live-slides {
+    aspect-ratio: 4 / 3;
+  }
+  .seman-loop-btn {
+    right: 10px;
+    bottom: 10px;
+    width: 38px;
+    height: 38px;
   }
 }
