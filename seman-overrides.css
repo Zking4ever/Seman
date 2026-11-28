@@ -1,40 +1,152 @@
-/* SEMAN landing page — custom visual showcase & asset framing on top of Mapbox design system */
+/* SEMAN landing page — clean header, working inline SVG icons, and full device responsiveness */
 
-.seman-logo-img {
-  height: 36px;
-  width: auto;
-  border-radius: 8px;
-  object-fit: contain;
-  display: block;
+html,
+body,
+.page-wrapper {
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
-.seman-brand-wrap {
+/* Clean Header: bare logo photo left + Download app button right */
+.seman-header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e6eaf0;
+  transition: box-shadow 0.2s ease;
+}
+
+.seman-header-bar.is-scrolled {
+  box-shadow: 0 4px 20px rgba(14, 16, 18, 0.06);
+}
+
+.seman-header-inner {
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 10px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.seman-logo-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   text-decoration: none;
-  color: #0e1012;
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
 
-.seman-brand-wordmark {
+.seman-logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+
+.seman-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #007afc;
+  color: #ffffff;
   font-family: "Cera pro", sans-serif;
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.03em;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid #007afc;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.seman-download-btn:hover {
+  background: #0062cc;
+  border-color: #0062cc;
+}
+
+/* Crisp inline SVG icons */
+.seman-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   line-height: 1;
 }
 
-.seman-brand-sub {
-  font-family: "Cera pro", sans-serif;
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #566171;
-  margin-left: 2px;
+.seman-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-/* Custom self-hosted visual cards for hero, carousels, and content blocks */
+.seman-icon-16 { width: 16px; height: 16px; }
+.seman-icon-18 { width: 18px; height: 18px; }
+.seman-icon-20 { width: 20px; height: 20px; }
+
+/* Fix arrow and carousel prev/next icons */
+.text-link_inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.text-style-link.is-icon {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.text-link_component:hover .text-style-link.is-icon {
+  transform: translateX(4px);
+}
+
+.swiper-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.swiper-button_icon {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swiper-button_icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hero agent/module pills */
+.hc-agents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hc-agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+/* Custom self-hosted visual cards */
 .seman-visual-card {
   width: 100%;
   height: 100%;
@@ -60,8 +172,8 @@
 }
 
 .seman-visual-card.is-hero {
-  min-height: 380px;
-  padding: 28px;
+  min-height: 360px;
+  padding: 24px;
 }
 
 .seman-card-grid-bg {
@@ -84,7 +196,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
   position: relative;
   z-index: 2;
 }
@@ -129,16 +242,16 @@
 .seman-mock-body {
   position: relative;
   z-index: 2;
-  margin-top: 20px;
+  margin-top: 18px;
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .seman-mock-row {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
-  padding: 14px 16px;
+  padding: 13px 15px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -154,37 +267,33 @@
   font-size: 14px;
   font-weight: 600;
   line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .seman-mock-sub {
   font-size: 12px;
-  opacity: 0.78;
+  opacity: 0.8;
   line-height: 1.4;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 /* Interactive 3-Screen Explorer (Section 04) */
 .seman-explorer {
   width: 100%;
-  min-height: 620px;
+  min-height: 600px;
   background: #0e1012;
   color: #ffffff;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr) 300px;
+  grid-template-columns: 290px minmax(0, 1fr) 290px;
   gap: 0;
   border-radius: 12px;
   overflow: hidden;
 }
 
-@media (max-width: 1080px) {
-  .seman-explorer {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-}
-
 .seman-explorer-sidebar {
-  padding: 28px 24px;
+  padding: 24px 20px;
   border-right: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
@@ -196,17 +305,6 @@
 .seman-explorer-sidebar.is-right {
   border-right: 0;
   border-left: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-@media (max-width: 1080px) {
-  .seman-explorer-sidebar {
-    border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .seman-explorer-sidebar.is-right {
-    border-left: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
 }
 
 .seman-explorer-label {
@@ -221,7 +319,7 @@
 .seman-screen-btn {
   width: 100%;
   text-align: left;
-  padding: 14px 16px;
+  padding: 13px 14px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.03);
@@ -229,6 +327,9 @@
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
   margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .seman-screen-btn:hover {
@@ -242,7 +343,7 @@
 }
 
 .seman-screen-btn-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   display: block;
 }
@@ -251,11 +352,11 @@
   font-size: 12px;
   color: #a3adbd;
   display: block;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .seman-explorer-stage {
-  padding: 32px 24px;
+  padding: 28px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -265,8 +366,8 @@
 
 /* Warm chocolate-brown + white + coral mobile device frame */
 .seman-phone {
-  width: 320px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 320px;
   background: #fbf8f5;
   color: #3b231b;
   border-radius: 34px;
@@ -284,6 +385,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .seman-phone-title {
@@ -304,7 +406,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 410px;
+  min-height: 390px;
 }
 
 .seman-phone-card {
@@ -315,7 +417,7 @@
 }
 
 .seman-phone-map-canvas {
-  height: 150px;
+  height: 145px;
   border-radius: 14px;
   background: linear-gradient(135deg, #efe7e1 0%, #e4d8cf 100%);
   position: relative;
@@ -334,6 +436,10 @@
   font-size: 14px;
   letter-spacing: 0.02em;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   transition: transform 0.15s ease, background-color 0.2s ease;
 }
 
@@ -346,18 +452,22 @@
   grid-template-columns: repeat(3, 1fr);
   background: #ffffff;
   border-top: 1px solid #eadfd8;
-  padding: 8px 6px;
+  padding: 6px;
 }
 
 .seman-phone-nav button {
   background: transparent;
   border: 0;
-  padding: 6px 4px;
-  font-size: 12px;
+  padding: 7px 4px;
+  font-size: 11px;
   font-weight: 600;
   color: #8d6e63;
   cursor: pointer;
   border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
 }
 
 .seman-phone-nav button.is-active {
@@ -439,12 +549,141 @@
   font-weight: 700;
 }
 
-/* Ensure carousel cards have crisp height and dark readability */
+/* Carousel card sizing */
 .overlay-image-card_background .seman-visual-card {
   height: 100%;
-  min-height: 440px;
+  min-height: 420px;
 }
 
 .overlay-image-card_component-copy .seman-visual-card {
   min-height: 360px;
+}
+
+/* Responsive Architecture Grid & Footer */
+.seman-arch-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100%;
+}
+
+.seman-arch-grid .grid-system_copy-group {
+  width: 100% !important;
+  flex-basis: auto !important;
+}
+
+.footer_links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 24px;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ========================================================= */
+
+@media screen and (max-width: 1080px) {
+  .seman-explorer {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .seman-explorer-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .seman-explorer-sidebar.is-right {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .home-hero_layout {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+  .home-hero_copy.is-new,
+  .home-hero_media {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .content-block_layout {
+    flex-direction: column !important;
+    gap: 28px !important;
+  }
+  .content-block_copy,
+  .content-block_media {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .tab-content-block_component {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+  .tab-content-block_media,
+  .tab-content-block_copy {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .seman-arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .seman-header-inner {
+    padding: 10px 16px;
+  }
+  .seman-logo-img {
+    height: 36px;
+  }
+  .seman-download-btn {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+  .padding-global {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .seman-visual-card {
+    padding: 20px;
+    min-height: 220px;
+  }
+  .seman-visual-card.is-hero {
+    min-height: 300px;
+  }
+  .overlay-image-card_background .seman-visual-card {
+    min-height: 320px;
+  }
+  .pill-tabs_pill {
+    flex-wrap: wrap !important;
+    border-radius: 18px !important;
+    padding: 8px !important;
+    gap: 4px !important;
+    justify-content: center !important;
+  }
+  .pill-tabs_pill-highlight {
+    display: none !important;
+  }
+  .pill-tabs_tab {
+    padding: 10px 14px !important;
+    border-radius: 999px !important;
+  }
+  .pill-tabs_tab.is-active {
+    background: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(14, 16, 18, 0.08);
+  }
+  .seman-arch-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .footer_upper-layout {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+  .footer_links-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+  .seman-explorer-stage {
+    padding: 20px 12px;
+  }
 }

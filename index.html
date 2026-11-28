@@ -11,133 +11,24 @@
 <body>
   <div class="page-wrapper">
 
-    <!-- 01 · Navigation -->
-    <div class="nav_component">
-      <nav data-style-transparent="" class="nav_navbar color-mode-light">
-        <div class="nav_layout">
-          <div class="nav_header">
-            <div class="nav_header-left">
-              <a aria-label="SEMAN Home" href="#top" class="nav_brand w-inline-block seman-brand-wrap">
-                <img src="assets/images/seman-logo.jpg" alt="Seman — Women Safety App" class="seman-logo-img">
-                <div>
-                  <div class="seman-brand-wordmark">Seman</div>
-                  <div class="seman-brand-sub">Personal Safety Companion</div>
-                </div>
-              </a>
-            </div>
-
-            <div class="nav_header-right">
-              <div class="nav_control-language">
-                <div id="languageSwitcher" class="nav_lang-switcher" style="display: block;">
-                  <button id="languageButton" class="nav_lang-button" type="button" aria-expanded="false">
-                    <div class="nav_lang-icon w-embed">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 19 19" fill="none">
-                        <path d="M9.5 18.5C14.4706 18.5 18.5 14.4706 18.5 9.5C18.5 4.52944 14.4706 0.5 9.5 0.5C4.52944 0.5 0.5 4.52944 0.5 9.5C0.5 14.4706 4.52944 18.5 9.5 18.5Z" stroke="currentColor" stroke-miterlimit="10"></path>
-                        <path d="M1.5 6.5H17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
-                        <path d="M1.5 12.5229L17.5 12.5015" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
-                        <path d="M9.5 18.2562C11.5711 18.2562 13.25 14.3358 13.25 9.4999C13.25 4.66396 11.5711 0.743652 9.5 0.743652C7.42893 0.743652 5.75 4.66396 5.75 9.4999C5.75 14.3358 7.42893 18.2562 9.5 18.2562Z" stroke="currentColor" stroke-miterlimit="10"></path>
-                      </svg>
-                    </div>
-                    <div class="nav_lang-text-wrapper">
-                      <span id="currentLanguage" class="nav_lang-current">EN</span>
-                    </div>
-                  </button>
-                </div>
-              </div>
-
-              <div class="nav_control-actions">
-                <div id="sign-up" class="flex align-center">
-                  <div class="flex align-center hide-mobile-landscape">
-                    <a href="#architecture" class="nav_text-cta mr-20">Architecture</a>
-                  </div>
-                  <a href="#screens" class="button is-nav w-button">Explore app</a>
-                </div>
-              </div>
-
-              <div class="nav_control-menu-toggle">
-                <a id="menu" href="#mobile-menu" class="nav_menu-toggle w-inline-block" aria-label="Toggle menu" aria-expanded="false">
-                  <div class="nav_menu-toggle-bar is-top"></div>
-                  <div class="nav_menu-toggle-bar is-middle"></div>
-                  <div class="nav_menu-toggle-bar is-bottom"></div>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="nav_body">
-            <div class="nav_menu-desktop">
-              <div data-dropdown="" class="nav_dropdown-desktop">
-                <button data-dropdown-trigger="" class="nav_link-toggle" type="button" aria-expanded="false" aria-controls="dropdown-body-features">
-                  <div class="nav_link-contents">
-                    <div class="nav_text">Features</div>
-                    <div class="nav_dropdown-icon w-embed">
-                      <svg width="7" height="5" viewBox="0 0 7 5" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3.87796 4.56356C3.67858 4.79379 3.32142 4.79379 3.12204 4.56356L0.319371 1.32733C0.0389327 1.00351 0.268959 0.5 0.697336 0.5L6.30267 0.500001C6.73104 0.500001 6.96107 1.00351 6.68063 1.32733L3.87796 4.56356Z" fill="currentColor"></path>
-                      </svg>
-                    </div>
-                    <div class="nav_dd-active"></div>
-                  </div>
-                </button>
-                <div data-dropdown-body="" class="nav_link-list" id="dropdown-body-features" style="display: none; height: 0px;">
-                  <div class="nav_link-bg" style="opacity: 0; visibility: hidden;">
-                    <div class="nav_dropdown-inner">
-                      <div class="container-large">
-                        <div class="nav_subgroup-grid">
-                          <div class="nav_dropdown-subgroup">
-                            <div class="nav_link-block-list is-2col">
-                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">01. Smart Safety Map</div></div><div class="nav-subtext">Interactive map with risk areas and nearby help</div></div></a>
-                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">02. Danger Zone Awareness</div></div><div class="nav-subtext">Proximity alerts and reported danger times</div></div></a>
-                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">03. Emergency SOS</div></div><div class="nav-subtext">Manual and automated SMS alert sequence</div></div></a>
-                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">04. Automatic SOS Triggers</div></div><div class="nav-subtext">Shake detection and voice distress phrase</div></div></a>
-                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">05. Trusted Circle</div></div><div class="nav-subtext">Primary &amp; secondary local emergency contacts</div></div></a>
-                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">06. Community Reports</div></div><div class="nav-subtext">Safe, Caution, and Unsafe hazard intelligence</div></div></a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div data-dropdown="" class="nav_dropdown-desktop">
-                <button data-dropdown-trigger="" class="nav_link-toggle" type="button" aria-expanded="false" aria-controls="dropdown-body-screens">
-                  <div class="nav_link-contents">
-                    <div class="nav_text">Screens</div>
-                    <div class="nav_dropdown-icon w-embed">
-                      <svg width="7" height="5" viewBox="0 0 7 5" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3.87796 4.56356C3.67858 4.79379 3.32142 4.79379 3.12204 4.56356L0.319371 1.32733C0.0389327 1.00351 0.268959 0.5 0.697336 0.5L6.30267 0.500001C6.73104 0.500001 6.96107 1.00351 6.68063 1.32733L3.87796 4.56356Z" fill="currentColor"></path>
-                      </svg>
-                    </div>
-                    <div class="nav_dd-active"></div>
-                  </div>
-                </button>
-                <div data-dropdown-body="" class="nav_link-list" id="dropdown-body-screens" style="display: none; height: 0px;">
-                  <div class="nav_link-bg" style="opacity: 0; visibility: hidden;">
-                    <div class="nav_dropdown-inner">
-                      <div class="container-large">
-                        <div class="nav_subgroup-grid">
-                          <div class="nav_dropdown-subgroup">
-                            <div class="nav_link-block-list is-2col">
-                              <a href="#screens" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">1. Map — Route Safety Tracker</div></div><div class="nav-subtext">Route monitoring, safe havens, and SOS access</div></div></a>
-                              <a href="#screens" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">2. Report — Area Safety Reporting</div></div><div class="nav-subtext">Classify Safe, Caution, Unsafe &amp; hazard tags</div></div></a>
-                              <a href="#screens" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">3. Config — Emergency Contacts &amp; SOS</div></div><div class="nav-subtext">Manage trusted contacts and dynamic SMS templates</div></div></a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <a href="#safeguards" class="nav_link w-inline-block"><div class="nav_link-contents"><div class="nav_text">Safeguards</div></div></a>
-              <a href="#privacy" class="nav_link w-inline-block"><div class="nav_link-contents"><div class="nav_text">Privacy by Design</div></div></a>
-            </div>
-          </div>
-        </div>
-      </nav>
-    </div>
+    <!-- 01 · Clean Header -->
+    <header class="seman-header-bar">
+      <div class="seman-header-inner">
+        <a aria-label="SEMAN Home" href="#top" class="seman-logo-link">
+          <img src="assets/images/seman-logo.jpg" alt="Seman" class="seman-logo-img">
+        </a>
+        <a href="#screens" class="seman-download-btn">
+          <span class="seman-icon seman-icon-16" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </span>
+          <span>Download app</span>
+        </a>
+      </div>
+    </header>
 
     <main id="top" class="main">
 
@@ -372,10 +263,22 @@
                         <div class="hc-cta-row">
                           <div class="hc-cta-label">Jump to SEMAN module:</div>
                           <div class="hc-agents">
-                            <button type="button" class="hc-agent" data-hc-jump="0">Map Tracker</button>
-                            <button type="button" class="hc-agent" data-hc-jump="1">Area Report</button>
-                            <button type="button" class="hc-agent" data-hc-jump="2">SOS Config</button>
-                            <button type="button" class="hc-agent" data-hc-jump="3">Privacy</button>
+                            <button type="button" class="hc-agent" data-hc-jump="0">
+                              <span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></span>
+                              <span>Map Tracker</span>
+                            </button>
+                            <button type="button" class="hc-agent" data-hc-jump="1">
+                              <span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+                              <span>Area Report</span>
+                            </button>
+                            <button type="button" class="hc-agent" data-hc-jump="2">
+                              <span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+                              <span>SOS Config</span>
+                            </button>
+                            <button type="button" class="hc-agent" data-hc-jump="3">
+                              <span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+                              <span>Privacy</span>
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -501,7 +404,7 @@
                                           <a href="#features" class="text-link_component is-anchor w-inline-block">
                                             <div class="text-link_inner w-variant-4eeb5ad8-ede3-fa77-76ec-e3ab81f80e5e">
                                               <div class="text-style-link">Explore Smart Safety Map</div>
-                                              <div class="text-style-link is-icon">→</div>
+                                              <div class="text-style-link is-icon"><span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
                                             </div>
                                           </a>
                                         </div>
@@ -541,7 +444,7 @@
                                           <a href="#features" class="text-link_component is-anchor w-inline-block">
                                             <div class="text-link_inner w-variant-4eeb5ad8-ede3-fa77-76ec-e3ab81f80e5e">
                                               <div class="text-style-link">See Danger Zone Alerts</div>
-                                              <div class="text-style-link is-icon">→</div>
+                                              <div class="text-style-link is-icon"><span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
                                             </div>
                                           </a>
                                         </div>
@@ -581,7 +484,7 @@
                                           <a href="#screens" class="text-link_component is-anchor w-inline-block">
                                             <div class="text-link_inner w-variant-4eeb5ad8-ede3-fa77-76ec-e3ab81f80e5e">
                                               <div class="text-style-link">Try SOS Config</div>
-                                              <div class="text-style-link is-icon">→</div>
+                                              <div class="text-style-link is-icon"><span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
                                             </div>
                                           </a>
                                         </div>
@@ -621,7 +524,7 @@
                                           <a href="#screens" class="text-link_component is-anchor w-inline-block">
                                             <div class="text-link_inner w-variant-4eeb5ad8-ede3-fa77-76ec-e3ab81f80e5e">
                                               <div class="text-style-link">Preview Report Screen</div>
-                                              <div class="text-style-link is-icon">→</div>
+                                              <div class="text-style-link is-icon"><span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
                                             </div>
                                           </a>
                                         </div>
@@ -651,10 +554,14 @@
                         </div>
                         <div class="swiper-controls_navigation">
                           <button class="swiper-button is-prev" type="button" aria-label="Previous slide">
-                            <div class="swiper-button_icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 19" fill="none" style="width: 100%;"><path d="M1 17.9999L9.4853 9.5146L1 1.0293" stroke="currentColor" stroke-width="1" stroke-linecap="round"></path></svg></div>
+                            <div class="swiper-button_icon">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </div>
                           </button>
                           <button class="swiper-button is-next" type="button" aria-label="Next slide">
-                            <div class="swiper-button_icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 19" fill="none" style="width: 100%;"><path d="M1 17.9999L9.4853 9.5146L1 1.0293" stroke="currentColor" stroke-width="1" stroke-linecap="round"></path></svg></div>
+                            <div class="swiper-button_icon">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
                           </button>
                         </div>
                       </div>
@@ -697,7 +604,7 @@
                 <div class="section-header_footer">
                   <div data-padding-top="True" class="copy-group_footer text-size-regular">
                     <a href="#architecture" class="text-link_component is-anchor w-inline-block">
-                      <div class="text-link_inner"><div class="text-style-link">View application structure</div><div class="text-style-link is-icon">→</div></div>
+                      <div class="text-link_inner"><div class="text-style-link">View application structure</div><div class="text-style-link is-icon"><span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div></div>
                     </a>
                   </div>
                 </div>
@@ -726,16 +633,25 @@
                           <div>
                             <div class="seman-explorer-label">Mobile Screens</div>
                             <button type="button" class="seman-screen-btn is-active" data-screen-select="map">
-                              <span class="seman-screen-btn-title">1. Map — Route Safety Tracker</span>
-                              <span class="seman-screen-btn-sub">Route monitoring &amp; SOS access</span>
+                              <span class="seman-icon seman-icon-18" style="margin-top:2px; color:#82bfff;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></span>
+                              <span>
+                                <span class="seman-screen-btn-title">1. Map — Route Safety Tracker</span>
+                                <span class="seman-screen-btn-sub">Route monitoring &amp; SOS access</span>
+                              </span>
                             </button>
                             <button type="button" class="seman-screen-btn" data-screen-select="report">
-                              <span class="seman-screen-btn-title">2. Report — Area Safety Reporting</span>
-                              <span class="seman-screen-btn-sub">Community safety intelligence</span>
+                              <span class="seman-icon seman-icon-18" style="margin-top:2px; color:#82bfff;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+                              <span>
+                                <span class="seman-screen-btn-title">2. Report — Area Safety Reporting</span>
+                                <span class="seman-screen-btn-sub">Community safety intelligence</span>
+                              </span>
                             </button>
                             <button type="button" class="seman-screen-btn" data-screen-select="config">
-                              <span class="seman-screen-btn-title">3. Config — Emergency Contacts</span>
-                              <span class="seman-screen-btn-sub">Trusted contacts &amp; SOS settings</span>
+                              <span class="seman-icon seman-icon-18" style="margin-top:2px; color:#ff8a80;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+                              <span>
+                                <span class="seman-screen-btn-title">3. Config — Emergency Contacts</span>
+                                <span class="seman-screen-btn-sub">Trusted contacts &amp; SOS settings</span>
+                              </span>
                             </button>
                           </div>
 
@@ -824,9 +740,18 @@
                             </div>
 
                             <div class="seman-phone-nav">
-                              <button type="button" class="is-active" data-screen-select="map">Map</button>
-                              <button type="button" data-screen-select="report">Report</button>
-                              <button type="button" data-screen-select="config">Config</button>
+                              <button type="button" class="is-active" data-screen-select="map">
+                                <span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon></svg></span>
+                                <span>Map</span>
+                              </button>
+                              <button type="button" data-screen-select="report">
+                                <span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+                                <span>Report</span>
+                              </button>
+                              <button type="button" data-screen-select="config">
+                                <span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+                                <span>Config</span>
+                              </button>
                             </div>
                           </div>
                         </div>
@@ -922,7 +847,7 @@
                               </div>
                             </div>
                             <div data-padding-top="True" class="copy-group_footer text-size-medium">
-                              <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">See Map screen</div><div class="text-style-link is-icon">→</div></div></a>
+                              <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">See Map screen</div><div class="text-style-link is-icon"><span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div></div></a>
                             </div>
                           </div>
                           <div class="content-block_media">
@@ -1294,7 +1219,7 @@
                 <div data-wf--vertical-rail--position="left" class="vertical-rail"><div class="border-highlight_component"><div></div></div></div>
                 <div class="container_slot">
                   <div class="grid-system_component">
-                    <div class="grid-system_layout">
+                    <div class="grid-system_layout seman-arch-grid">
 
                       <div class="grid-system_copy-group">
                         <div data-gap-intersection="True" class="grid-system_cell">
@@ -1303,7 +1228,7 @@
                               <div class="heading_component heading-style-h5"><h3 class="heading_element is-heading">Map — Route Safety Tracker</h3></div>
                               <div class="body-text_component text-size-small"><div class="body-text_element is-rich-text text-size-small">Route monitoring and SOS access: destination search, safe corridors, danger sections, nearby havens, and estimated travel time.</div></div>
                               <div data-padding-top="True" class="copy-group_footer text-size-small">
-                                <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">Inspect Map</div><div class="text-style-link is-icon">→</div></div></a>
+                                <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">Inspect Map</div><div class="text-style-link is-icon"><span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div></div></a>
                               </div>
                             </div>
                           </div>
@@ -1318,7 +1243,7 @@
                               <div class="heading_component heading-style-h5"><h3 class="heading_element is-heading">Report — Area Safety Reporting</h3></div>
                               <div class="body-text_component text-size-small"><div class="body-text_element is-rich-text text-size-small">Community safety intelligence: auto-detected location, Safe/Caution/Unsafe classification, and 5 hazard categories.</div></div>
                               <div data-padding-top="True" class="copy-group_footer text-size-small">
-                                <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">Inspect Report</div><div class="text-style-link is-icon">→</div></div></a>
+                                <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">Inspect Report</div><div class="text-style-link is-icon"><span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div></div></a>
                               </div>
                             </div>
                           </div>
@@ -1333,7 +1258,7 @@
                               <div class="heading_component heading-style-h5"><h3 class="heading_element is-heading">Config — Emergency Contacts &amp; SOS</h3></div>
                               <div class="body-text_component text-size-small"><div class="body-text_element is-rich-text text-size-small">Emergency contacts and SOS settings: primary/secondary priority, custom SMS templates with dynamic placeholders, and live preview.</div></div>
                               <div data-padding-top="True" class="copy-group_footer text-size-small">
-                                <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">Inspect Config</div><div class="text-style-link is-icon">→</div></div></a>
+                                <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">Inspect Config</div><div class="text-style-link is-icon"><span class="seman-icon seman-icon-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div></div></a>
                               </div>
                             </div>
                           </div>
@@ -1454,19 +1379,15 @@
           <div class="container-large">
             <div class="footer_upper-layout">
               <div class="footer_upper-group">
-                <a id="footer-logo" aria-label="SEMAN" href="#top" class="footer_logo-link w-inline-block seman-brand-wrap">
-                  <img src="assets/images/seman-logo.jpg" alt="Seman — Women Safety App" class="seman-logo-img">
-                  <div>
-                    <div class="seman-brand-wordmark">Seman</div>
-                    <div class="seman-brand-sub">Women Safety App</div>
-                  </div>
+                <a id="footer-logo" aria-label="SEMAN" href="#top" class="seman-logo-link">
+                  <img src="assets/images/seman-logo.jpg" alt="Seman" class="seman-logo-img">
                 </a>
                 <p class="text-size-small" style="color:#566171; margin-top:12px; max-width:300px;">
                   Personal safety application combining location awareness, community-reported safety information, danger-zone alerts, and emergency response tools.
                 </p>
               </div>
               <div class="footer_upper-group">
-                <div class="footer_links-grid" style="display:grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 24px;">
+                <div class="footer_links-grid">
                   <div>
                     <div class="text-style-badge" style="margin-bottom:10px;">Screens</div>
                     <div style="display:grid; gap:8px;">

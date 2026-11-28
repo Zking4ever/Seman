@@ -1,8 +1,8 @@
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Navbar scroll state
-  const navbar = document.querySelector('.nav_navbar');
+  // 1. Header scroll state
+  const navbar = document.querySelector('.seman-header-bar');
   const updateScroll = () => {
     if (!navbar) return;
     if (window.scrollY > 10) {
