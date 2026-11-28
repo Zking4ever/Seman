@@ -1,22 +1,23 @@
 import 'package:latlong2/latlong.dart' show LatLng;
 
+import '../config/backend_config.dart';
 import 'emergency_contact.dart';
 import 'safe_route.dart';
 import 'safety_report.dart';
 
 class SemanApiEndpoints {
-  /// Configure this base URL when integrating with your SEMAN backend.
-  static const String baseUrl = 'https://api.seman.app/api/v1';
+  /// Base URL configured in [BackendConfig].
+  static String get baseUrl => BackendConfig.baseUrl;
 
-  static const String mapLayers = '/map/layers';
-  static const String safeRoutes = '/routes/safe';
-  static const String searchPlaces = '/places/search';
-  static const String reports = '/reports';
-  static const String nearbyReports = '/reports/nearby';
-  static const String reverseGeocode = '/geocoding/reverse';
-  static const String alertsPoll = '/alerts/active';
-  static const String alertsAck = '/alerts/{id}/ack';
-  static const String sosTrigger = '/sos/trigger';
+  static String get mapLayers => BackendConfig.mapLayers;
+  static String get safeRoutes => BackendConfig.safeRoutes;
+  static String get searchPlaces => BackendConfig.searchPlaces;
+  static String get reports => BackendConfig.reports;
+  static String get nearbyReports => BackendConfig.nearbyReports;
+  static String get reverseGeocode => BackendConfig.reverseGeocode;
+  static String get alertsPoll => BackendConfig.alertsActive;
+  static String get alertsAck => '${BackendConfig.baseUrl}/alerts/{id}/ack';
+  static String get sosTrigger => BackendConfig.sosTrigger;
 }
 
 enum AlertSeverity {

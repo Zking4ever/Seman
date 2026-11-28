@@ -2,10 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart' show LatLng;
 
+import '../config/backend_config.dart';
 import '../models/emergency_contact.dart';
 import '../models/safe_route.dart';
 import '../models/safety_report.dart';
 import '../models/seman_state_models.dart';
+import '../services/backend_alert_client.dart';
 import '../services/server_alert_service.dart';
 import '../services/sms_service.dart';
 import '../storage/local_database.dart';
@@ -441,10 +443,16 @@ final mapProvider = NotifierProvider<MapNotifier, MapState>(
 class ServerAlertsNotifier extends Notifier<ServerAlert?> {
   @override
   ServerAlert? build() {
-    // Initialize plugin + request OS permission on first run (fire-and-forget).
+    ref.onDispose(() {
+      BackendAlertClient.instance.stopPolling();
+    });
+
+    // Initialize plugin, load backend URL, request OS permission, and start polling.
     Future.microtask(() async {
+      await BackendConfig.loadPersistedUrl();
       await ServerAlertService.instance.initialize();
       await ServerAlertService.instance.requestPermission();
+
       // Route notification taps to re-surface the in-app banner.
       ServerAlertService.instance.onNotificationTapped = (alertId) {
         final current = state;
@@ -452,6 +460,11 @@ class ServerAlertsNotifier extends Notifier<ServerAlert?> {
           state = current.copyWith(acknowledged: false);
         }
       };
+
+      // Connect backend poller to trigger alerts when the backend returns them.
+      BackendAlertClient.instance.startPolling(
+        onAlert: (alert) => receiveServerAlert(alert),
+      );
     });
     return null;
   }
@@ -467,11 +480,12 @@ class ServerAlertsNotifier extends Notifier<ServerAlert?> {
     await ServerAlertService.instance.showAlert(alert);
   }
 
-  /// Dismiss the banner and cancel its matching OS notification.
+  /// Dismiss the banner, cancel its matching OS notification, and acknowledge to backend.
   Future<void> dismissAlert() async {
     final current = state;
     if (current != null) {
       await ServerAlertService.instance.cancelAlert(current.id);
+      BackendAlertClient.instance.acknowledgeAlert(current.id);
     }
     state = null;
   }

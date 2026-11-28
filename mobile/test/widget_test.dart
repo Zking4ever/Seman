@@ -1,18 +1,24 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:mobile/app/app.dart';
+import 'package:mobile/core/services/backend_alert_client.dart';
 
 void main() {
   testWidgets('SEMAN app renders all 3 tabs and core interactions', (
     WidgetTester tester,
   ) async {
+    addTearDown(() {
+      BackendAlertClient.instance.stopPolling();
+    });
+
     await tester.pumpWidget(const ProviderScope(child: SemanApp()));
     await tester.pump(const Duration(milliseconds: 200));
 
     // 1. Map screen (initial route)
-    expect(find.text('SEMAN'), findsOneWidget);
-    expect(find.text('Route Safety Protocol'), findsOneWidget);
+    // Header renders only the logo on the top-left
+    expect(find.byType(Image), findsWidgets);
     expect(find.text('To Central Station'), findsOneWidget);
     expect(find.text('94% Safe Corridor • 28 min'), findsOneWidget);
     expect(find.text('SOS'), findsOneWidget);
@@ -26,7 +32,6 @@ void main() {
     await tester.tap(find.text('Report'));
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text('SAFETY RADAR'), findsOneWidget);
     expect(find.text('4th St & Oak Ave • Current Location'), findsOneWidget);
     expect(find.text('Safe'), findsOneWidget);
     expect(find.text('Caution'), findsOneWidget);
@@ -52,15 +57,15 @@ void main() {
     await tester.tap(find.text('Config'));
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text('CONFIG & PROTOCOLS'), findsOneWidget);
     expect(find.text('Emergency Contacts'), findsOneWidget);
     expect(find.text('Mom'), findsOneWidget);
     expect(find.text('Mark (Brother)'), findsOneWidget);
-    expect(find.text('Custom SOS Payload'), findsOneWidget);
-    expect(find.text('{Map_Link}'), findsOneWidget);
+    expect(find.text('SOS Message Template'), findsOneWidget);
+    expect(find.text('+ Map Link'), findsOneWidget);
+    expect(find.text('Backend Server URL'), findsOneWidget);
 
-    // Inject {Map_Link} token and verify live preview updates
-    final mapLinkChip = find.text('{Map_Link}');
+    // Inject + Map Link token and verify live preview updates
+    final mapLinkChip = find.text('+ Map Link');
     await tester.ensureVisible(mapLinkChip);
     await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(mapLinkChip);
@@ -79,5 +84,7 @@ void main() {
     expect(find.text('Saving Encrypted SOS Beacon...'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 700));
     expect(find.text('Configuration Saved & Active!'), findsOneWidget);
+
+    BackendAlertClient.instance.stopPolling();
   });
 }

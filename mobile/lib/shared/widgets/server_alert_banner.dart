@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_theme.dart';
 import '../../core/models/seman_state_models.dart';
+import '../../core/services/backend_alert_client.dart';
 import '../../core/services/sms_service.dart';
 import '../../core/state/seman_providers.dart';
 
@@ -113,6 +114,15 @@ class _ServerAlertBannerState extends ConsumerState<ServerAlertBanner>
     if (result.isSuccess) {
       // Mark SOS active in map state so the map UI reflects it.
       ref.read(mapProvider.notifier).setSosActive(true);
+      // Report SOS audit and acknowledge alert to backend server
+      BackendAlertClient.instance.acknowledgeAlert(alert.id);
+      BackendAlertClient.instance.reportSosTrigger({
+        'alert_id': alert.id,
+        'latitude': reports.latitude,
+        'longitude': reports.longitude,
+        'area_label': reports.detectedArea,
+        'triggered_at': DateTime.now().toUtc().toIso8601String(),
+      });
       // Dismiss the banner — the SOS has been dispatched.
       await _animateDismiss();
       ref.read(serverAlertsProvider.notifier).dismissAlert();

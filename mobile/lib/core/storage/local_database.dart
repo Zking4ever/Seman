@@ -19,6 +19,7 @@ class LocalDatabase {
   static const _dbVersion = 1;
   static const _seededContactsKey = 'seeded_default_contacts';
   static const _sosTemplateKey = 'sos_template';
+  static const _backendUrlKey = 'backend_base_url';
 
   Database? _db;
   bool _unavailable = false;
@@ -177,6 +178,32 @@ class LocalDatabase {
     await db.insert(
       'app_settings',
       {'key': _sosTemplateKey, 'value': template},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<String> loadBackendUrl({
+    String defaultUrl = 'https://api.seman.app/api/v1',
+  }) async {
+    final db = await _getDb();
+    if (db == null) return defaultUrl;
+
+    final rows = await db.query(
+      'app_settings',
+      where: 'key = ?',
+      whereArgs: [_backendUrlKey],
+    );
+    if (rows.isEmpty) return defaultUrl;
+    return rows.first['value'] as String;
+  }
+
+  Future<void> saveBackendUrl(String url) async {
+    final db = await _getDb();
+    if (db == null) return;
+
+    await db.insert(
+      'app_settings',
+      {'key': _backendUrlKey, 'value': url},
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }

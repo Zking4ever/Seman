@@ -1,8 +1,30 @@
 # SEMAN API Specification
 
 > Backend integration contract for the SEMAN Women's Personal Safety mobile app.  
-> Base URL: `https://api.seman.app/api/v1`  
+> Base URL: `https://api.seman.app/api/v1` (configurable at runtime or via `mobile/lib/core/config/backend_config.dart`)  
 > All responses wrap data in `{ "data": ... }` unless noted. Auth: Bearer JWT in `Authorization` header.
+
+---
+
+## ⚙️ Backend URL Configuration (How to connect the app to your server)
+
+The app's target backend URL can be set in two ways:
+
+### Option A: From inside the App (Recommended for Testing & Local Dev)
+1. Open the app and tap the **Config** tab (third bottom icon).
+2. Scroll to the **Backend Server URL** card.
+3. Enter your machine's URL:
+   - **Android Emulator**: `http://10.0.2.2:8000/api/v1`
+   - **Physical Phone over Wi-Fi**: `http://192.168.1.X:8000/api/v1` (replace `X` with your PC's local IP)
+   - **Production server**: `https://api.yourdomain.com/api/v1`
+4. Tap **Update URL**. It immediately saves to local SQLite and switches all traffic.
+5. Tap **Test Alert** to instantly verify the notification pop-up and SOS flow!
+
+### Option B: In Code
+Edit [`mobile/lib/core/config/backend_config.dart`](file:///c:/Users/USER/Desktop/Pre%20Prep/Seman/mobile/lib/core/config/backend_config.dart):
+```dart
+static const String defaultBaseUrl = 'http://10.0.2.2:8000/api/v1';
+```
 
 ---
 
@@ -436,7 +458,7 @@ Backend event
      │        └─→ onMessage handler
      │                   └─→ ServerAlertsNotifier.receiveServerAlert(alert)
      │
-     └── HTTP poll (fallback)
+     └── HTTP poll (active in app every 12s)
               └─→ GET /alerts/active
                          └─→ ServerAlertsNotifier.receiveServerAlert(alert)
 
@@ -458,6 +480,70 @@ User sees banner / notification
              ├── Banner dismisses
              ├── OS notification cancelled
              └── POST /alerts/{id}/ack  +  POST /sos/trigger
+```
+
+---
+
+### Backend Implementation Example (FastAPI / Python)
+
+You can copy-paste this to get the alert & SOS endpoints running in minutes:
+
+```python
+from fastapi import FastAPI
+from pydantic import BaseModel
+from typing import Optional, List
+from datetime import datetime, timezone
+
+app = FastAPI(title="SEMAN Backend")
+
+# In-memory storage for demo/testing
+active_alert: Optional[dict] = {
+    "id": "alert_001",
+    "title": "SEMAN High-Risk Warning",
+    "body": "Unsafe incident reported near your location. Avoid dim corridors.",
+    "severity": "critical",   # "critical" | "warning" | "info"
+    "area_label": "4th St & Oak Ave",
+    "latitude": 9.0108,
+    "longitude": 38.7613,
+    "received_at": datetime.now(timezone.utc).isoformat(),
+    "acknowledged": False
+}
+
+@app.get("/api/v1/alerts/active")
+def get_active_alert():
+    """Polled by the mobile app every 12 seconds."""
+    if active_alert and not active_alert.get("acknowledged"):
+        return {"data": active_alert}
+    return {"data": None}
+
+@app.post("/api/v1/alerts/{alert_id}/ack")
+def acknowledge_alert(alert_id: str):
+    """Called when user taps 'I'm Safe' or sends SOS."""
+    global active_alert
+    if active_alert and active_alert.get("id") == alert_id:
+        active_alert["acknowledged"] = True
+    return {"data": {"acknowledged": True}}
+
+@app.post("/api/v1/sos/trigger")
+def record_sos_trigger(payload: dict):
+    """Audit log recorded when user sends SOS."""
+    print(f"[SOS ALERT RECORDED]: {payload}")
+    return {"data": {"sos_id": f"sos_{int(datetime.now().timestamp())}", "acknowledged": True}}
+
+# Helper endpoint to push a new alert to the app
+@app.post("/api/v1/alerts/push")
+def push_new_alert(title: str, body: str, severity: str = "critical", area: str = "Nearby Area"):
+    global active_alert
+    active_alert = {
+        "id": f"alert_{int(datetime.now().timestamp())}",
+        "title": title,
+        "body": body,
+        "severity": severity,
+        "area_label": area,
+        "received_at": datetime.now(timezone.utc).isoformat(),
+        "acknowledged": False
+    }
+    return {"data": active_alert}
 ```
 
 ---

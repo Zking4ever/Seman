@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../core/config/backend_config.dart';
 import '../../../core/models/emergency_contact.dart';
 import '../../../core/state/seman_providers.dart';
 import '../../../shared/widgets/app_header.dart';
@@ -18,6 +19,7 @@ class ConfigScreen extends ConsumerStatefulWidget {
 
 class _ConfigScreenState extends ConsumerState<ConfigScreen> {
   late final TextEditingController _sosController;
+  late final TextEditingController _backendUrlController;
   final FocusNode _sosFocus = FocusNode();
   bool _textareaFocused = false;
 
@@ -26,6 +28,9 @@ class _ConfigScreenState extends ConsumerState<ConfigScreen> {
     super.initState();
     _sosController = TextEditingController(
       text: ref.read(configProvider).sosTemplate,
+    );
+    _backendUrlController = TextEditingController(
+      text: BackendConfig.baseUrl,
     );
     _sosFocus.addListener(() {
       if (mounted) {
@@ -37,6 +42,7 @@ class _ConfigScreenState extends ConsumerState<ConfigScreen> {
   @override
   void dispose() {
     _sosController.dispose();
+    _backendUrlController.dispose();
     _sosFocus.dispose();
     super.dispose();
   }
@@ -345,131 +351,89 @@ class _ConfigScreenState extends ConsumerState<ConfigScreen> {
 
                     const SizedBox(height: 20),
 
-                    // Section 2: Custom SOS Payload Editor
+                    // Section 2: Simple & Clean Custom SOS Payload Editor
                     _SectionCard(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Container(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            decoration: const BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(
-                                  color: AppColors.stoneSubtle,
-                                ),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        width: 32,
-                                        height: 32,
-                                        decoration: const BoxDecoration(
-                                          color: AppColors.cocoaSurface,
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: const Icon(
-                                          Icons.chat_bubble_outline,
-                                          size: 18,
-                                          color: AppColors.primary,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 10),
-                                      const Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              'Custom SOS Payload',
-                                              style: TextStyle(
-                                                fontFamily:
-                                                    AppTheme.headingFont,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w700,
-                                                color: AppColors.primary,
-                                              ),
-                                            ),
-                                            Text(
-                                              'Dispatched upon distress trigger',
-                                              style: TextStyle(
-                                                fontFamily: AppTheme.bodyFont,
-                                                fontSize: 12,
-                                                color: AppColors.stoneMuted,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Row(
+                                children: [
+                                  Icon(
+                                    Icons.chat_bubble_outline,
+                                    size: 18,
+                                    color: AppColors.primary,
                                   ),
-                                ),
-                                TextButton(
-                                  onPressed: _resetDefault,
-                                  style: TextButton.styleFrom(
-                                    foregroundColor: AppColors.cocoa,
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 4,
-                                    ),
-                                    minimumSize: Size.zero,
-                                    tapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  child: const Text(
-                                    'Reset Default',
+                                  SizedBox(width: 8),
+                                  Text(
+                                    'SOS Message Template',
                                     style: TextStyle(
                                       fontFamily: AppTheme.headingFont,
-                                      fontSize: 12,
+                                      fontSize: 15,
                                       fontWeight: FontWeight.w700,
+                                      color: AppColors.primary,
                                     ),
                                   ),
+                                ],
+                              ),
+                              TextButton(
+                                onPressed: _resetDefault,
+                                style: TextButton.styleFrom(
+                                  foregroundColor: AppColors.cocoa,
+                                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                                  minimumSize: Size.zero,
+                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 ),
-                              ],
-                            ),
+                                child: const Text(
+                                  'Reset',
+                                  style: TextStyle(
+                                    fontFamily: AppTheme.headingFont,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 6),
                           const Text(
-                            'INJECT DYNAMIC TELEMETRY TOKENS',
+                            'Sent via SIM SMS to your emergency contacts during distress.',
                             style: TextStyle(
-                              fontFamily: AppTheme.headingFont,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.8,
+                              fontFamily: AppTheme.bodyFont,
+                              fontSize: 12,
                               color: AppColors.cocoa,
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 12),
+
+                          // Quick dynamic token chips
                           Wrap(
                             spacing: 8,
-                            runSpacing: 8,
+                            runSpacing: 6,
                             children: [
                               _TokenChip(
-                                token: '{Current_Address}',
-                                icon: Icons.pin_drop_outlined,
+                                token: '+ Location',
+                                icon: Icons.place_outlined,
                                 onTap: () => _insertToken('{Current_Address}'),
                               ),
                               _TokenChip(
-                                token: '{Battery_Level}',
-                                icon: Icons.battery_alert_outlined,
+                                token: '+ Battery',
+                                icon: Icons.battery_charging_full_outlined,
                                 onTap: () => _insertToken('{Battery_Level}'),
                               ),
                               _TokenChip(
-                                token: '{Map_Link}',
-                                icon: Icons.link,
+                                token: '+ Map Link',
+                                icon: Icons.link_outlined,
                                 onTap: () => _insertToken('{Map_Link}'),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 10),
 
-                          // Textarea Card
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 160),
+                          // Clean textarea
+                          Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
                               color: Colors.white,
@@ -482,146 +446,223 @@ class _ConfigScreenState extends ConsumerState<ConfigScreen> {
                               ),
                             ),
                             child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 TextField(
                                   controller: _sosController,
                                   focusNode: _sosFocus,
                                   maxLength: 320,
-                                  maxLines: 4,
+                                  maxLines: 3,
                                   onChanged: (v) => ref
                                       .read(configProvider.notifier)
                                       .updateTemplate(v),
                                   style: const TextStyle(
                                     fontFamily: AppTheme.bodyFont,
-                                    fontSize: 13.5,
-                                    height: 1.5,
+                                    fontSize: 13,
+                                    height: 1.4,
                                     color: AppColors.stoneText,
                                   ),
                                   decoration: const InputDecoration(
+                                    hintText: 'Enter your emergency SOS message...',
+                                    hintStyle: TextStyle(
+                                      color: AppColors.stoneMuted,
+                                      fontSize: 13,
+                                    ),
                                     isDense: true,
                                     contentPadding: EdgeInsets.zero,
                                     border: InputBorder.none,
                                     counterText: '',
                                   ),
                                 ),
-                                const SizedBox(height: 8),
-                                Container(
-                                  padding: const EdgeInsets.only(top: 8),
-                                  decoration: const BoxDecoration(
-                                    border: Border(
-                                      top: BorderSide(
-                                        color: AppColors.stoneSubtle,
-                                      ),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Icon(
-                                            config.isValidBeaconFormat
-                                                ? Icons.verified_outlined
-                                                : Icons.info_outline,
-                                            size: 15,
-                                            color: config.isValidBeaconFormat
-                                                ? AppColors.primary
-                                                : AppColors.sosRed,
-                                          ),
-                                          const SizedBox(width: 6),
-                                          Text(
-                                            config.isValidBeaconFormat
-                                                ? 'Valid beacon format'
-                                                : 'Add location or map link token',
-                                            style: TextStyle(
-                                              fontFamily: AppTheme.bodyFont,
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w500,
-                                              color: config.isValidBeaconFormat
-                                                  ? AppColors.stoneLabel
-                                                  : AppColors.sosRed,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      Text(
-                                        '${_sosController.text.length} / 320',
-                                        style: const TextStyle(
-                                          fontFamily: AppTheme.headingFont,
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.stoneMuted,
-                                        ),
-                                      ),
-                                    ],
+                                const SizedBox(height: 4),
+                                Text(
+                                  '${_sosController.text.length} / 320',
+                                  style: const TextStyle(
+                                    fontFamily: AppTheme.headingFont,
+                                    fontSize: 10.5,
+                                    color: AppColors.stoneMuted,
                                   ),
                                 ),
                               ],
                             ),
                           ),
+                          const SizedBox(height: 10),
 
-                          const SizedBox(height: 14),
-
-                          // Live Message Preview Card
+                          // Live preview bubble
                           Container(
-                            padding: const EdgeInsets.all(14),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 10,
+                            ),
                             decoration: BoxDecoration(
-                              color:
-                                  AppColors.cocoaSurface.withValues(alpha: 0.6),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: AppColors.cocoa.withValues(alpha: 0.2),
-                              ),
+                              color: AppColors.cocoaSurface.withValues(alpha: 0.6),
+                              borderRadius: BorderRadius.circular(10),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Row(
-                                  children: [
-                                    Icon(
-                                      Icons.visibility_outlined,
-                                      size: 15,
-                                      color: AppColors.primary,
-                                    ),
-                                    SizedBox(width: 6),
-                                    Text(
-                                      'LIVE MESSAGE PREVIEW',
-                                      style: TextStyle(
-                                        fontFamily: AppTheme.headingFont,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: 0.7,
-                                        color: AppColors.primary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 8),
-                                Container(
-                                  width: double.infinity,
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.72),
-                                    borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(
-                                      color: AppColors.cocoa
-                                          .withValues(alpha: 0.15),
-                                    ),
+                                const Text(
+                                  'Recipient Preview:',
+                                  style: TextStyle(
+                                    fontFamily: AppTheme.headingFont,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.cocoa,
                                   ),
-                                  child: Text(
-                                    '"$previewText"',
-                                    style: const TextStyle(
-                                      fontFamily: AppTheme.bodyFont,
-                                      fontSize: 12,
-                                      fontStyle: FontStyle.italic,
-                                      height: 1.45,
-                                      color: AppColors.stoneLabel,
-                                    ),
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  previewText,
+                                  style: const TextStyle(
+                                    fontFamily: AppTheme.bodyFont,
+                                    fontSize: 12,
+                                    height: 1.35,
+                                    color: AppColors.primary,
                                   ),
                                 ),
                               ],
                             ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Section 3: Backend API Server Settings
+                    _SectionCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const Row(
+                            children: [
+                              Icon(
+                                Icons.cloud_outlined,
+                                size: 18,
+                                color: AppColors.primary,
+                              ),
+                              SizedBox(width: 8),
+                              Text(
+                                'Backend Server URL',
+                                style: TextStyle(
+                                  fontFamily: AppTheme.headingFont,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Target URL for safety map data, live alerts & SOS push notifications.',
+                            style: TextStyle(
+                              fontFamily: AppTheme.bodyFont,
+                              fontSize: 12,
+                              color: AppColors.cocoa,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          TextField(
+                            controller: _backendUrlController,
+                            style: const TextStyle(
+                              fontFamily: AppTheme.bodyFont,
+                              fontSize: 13,
+                              color: AppColors.primary,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: 'https://api.seman.app/api/v1',
+                              isDense: true,
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 10,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10),
+                                borderSide: const BorderSide(
+                                  color: AppColors.stoneBorder,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10),
+                                borderSide: const BorderSide(
+                                  color: AppColors.primary,
+                                  width: 1.5,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: OutlinedButton(
+                                  onPressed: () async {
+                                    final newUrl = _backendUrlController.text.trim();
+                                    await BackendConfig.updateBaseUrl(newUrl);
+                                    if (context.mounted) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            'Backend URL saved: ${BackendConfig.baseUrl}',
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  },
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: AppColors.primary,
+                                    side: const BorderSide(
+                                      color: AppColors.cocoaLight,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                  child: const Text(
+                                    'Update URL',
+                                    style: TextStyle(
+                                      fontFamily: AppTheme.headingFont,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: ElevatedButton(
+                                  onPressed: () {
+                                    ref
+                                        .read(serverAlertsProvider.notifier)
+                                        .triggerDemoServerAlert();
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          'Triggered test safety alert notification!',
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: AppColors.cocoaSurface,
+                                    foregroundColor: AppColors.primary,
+                                    elevation: 0,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                  child: const Text(
+                                    'Test Alert',
+                                    style: TextStyle(
+                                      fontFamily: AppTheme.headingFont,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
