@@ -11,19 +11,25 @@ class AppShell extends StatelessWidget {
   static const _destinations = [
     NavDestination(
       label: 'Map',
-      icon: Icons.map_outlined,
-      activeIcon: Icons.map,
+      icon: Icons.explore_outlined,
+      activeIcon: Icons.explore,
     ),
     NavDestination(
       label: 'Report',
-      icon: Icons.add_location_alt_outlined,
-      activeIcon: Icons.add_location_alt,
+      icon: Icons.shield_outlined,
+      activeIcon: Icons.shield,
+    ),
+    NavDestination(
+      label: 'Config',
+      icon: Icons.tune_outlined,
+      activeIcon: Icons.tune,
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: Stack(
         children: [
           navigationShell,
@@ -33,7 +39,7 @@ class AppShell extends StatelessWidget {
             bottom: 0,
             child: SafeArea(
               top: false,
-              minimum: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              minimum: const EdgeInsets.fromLTRB(16, 0, 16, 10),
               child: FloatingNavBar(
                 destinations: _destinations,
                 currentIndex: navigationShell.currentIndex,

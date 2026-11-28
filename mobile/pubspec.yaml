@@ -64,6 +64,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+  assets:
+    - assets/images/seman_logo.png
+
   fonts:
     - family: SpaceGrotesk
       fonts:
@@ -81,3 +84,5 @@ flutter:
           weight: 500
         - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
           weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700

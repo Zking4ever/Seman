@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
 
-class SafetyApp extends StatelessWidget {
-  const SafetyApp({super.key});
+class SemanApp extends StatelessWidget {
+  const SemanApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'SafeRoute',
+      title: 'SEMAN',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routerConfig: appRouter,
