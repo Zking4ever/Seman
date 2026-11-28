@@ -1,0 +1,450 @@
+/* SEMAN landing page — custom visual showcase & asset framing on top of Mapbox design system */
+
+.seman-logo-img {
+  height: 36px;
+  width: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  display: block;
+}
+
+.seman-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #0e1012;
+}
+
+.seman-brand-wordmark {
+  font-family: "Cera pro", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.seman-brand-sub {
+  font-family: "Cera pro", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #566171;
+  margin-left: 2px;
+}
+
+/* Custom self-hosted visual cards for hero, carousels, and content blocks */
+.seman-visual-card {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  background: linear-gradient(145deg, #11161d 0%, #1b2430 60%, #10151c 100%);
+  color: #ffffff;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.seman-visual-card.is-warm {
+  background: linear-gradient(145deg, #2c1d18 0%, #442c24 58%, #221612 100%);
+}
+
+.seman-visual-card.is-light {
+  background: linear-gradient(145deg, #f4f7fb 0%, #e9eff7 100%);
+  color: #0e1012;
+}
+
+.seman-visual-card.is-hero {
+  min-height: 380px;
+  padding: 28px;
+}
+
+.seman-card-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.seman-visual-card.is-light .seman-card-grid-bg {
+  background-image:
+    linear-gradient(rgba(14, 16, 18, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 16, 18, 0.045) 1px, transparent 1px);
+}
+
+.seman-mock-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.seman-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.seman-pill-badge.is-coral {
+  background: rgba(255, 82, 82, 0.18);
+  border-color: rgba(255, 82, 82, 0.45);
+  color: #ff8a80;
+}
+
+.seman-pill-badge.is-blue {
+  background: rgba(0, 122, 252, 0.18);
+  border-color: rgba(0, 122, 252, 0.45);
+  color: #82bfff;
+}
+
+.seman-pill-badge.is-safe {
+  background: rgba(46, 204, 113, 0.18);
+  border-color: rgba(46, 204, 113, 0.45);
+  color: #7bed9f;
+}
+
+.seman-visual-card.is-light .seman-pill-badge {
+  background: #ffffff;
+  color: #333943;
+  border-color: #d5dae2;
+}
+
+.seman-mock-body {
+  position: relative;
+  z-index: 2;
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.seman-mock-row {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.seman-visual-card.is-light .seman-mock-row {
+  background: #ffffff;
+  border-color: #dde3ec;
+}
+
+.seman-mock-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.seman-mock-sub {
+  font-size: 12px;
+  opacity: 0.78;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* Interactive 3-Screen Explorer (Section 04) */
+.seman-explorer {
+  width: 100%;
+  min-height: 620px;
+  background: #0e1012;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 300px;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+@media (max-width: 1080px) {
+  .seman-explorer {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
+
+.seman-explorer-sidebar {
+  padding: 28px 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background: #13161b;
+}
+
+.seman-explorer-sidebar.is-right {
+  border-right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 1080px) {
+  .seman-explorer-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .seman-explorer-sidebar.is-right {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+.seman-explorer-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8c96a5;
+  margin-bottom: 10px;
+}
+
+.seman-screen-btn {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  margin-bottom: 10px;
+}
+
+.seman-screen-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.seman-screen-btn.is-active {
+  background: rgba(0, 122, 252, 0.16);
+  border-color: #007afc;
+}
+
+.seman-screen-btn-title {
+  font-size: 15px;
+  font-weight: 600;
+  display: block;
+}
+
+.seman-screen-btn-sub {
+  font-size: 12px;
+  color: #a3adbd;
+  display: block;
+  margin-top: 3px;
+}
+
+.seman-explorer-stage {
+  padding: 32px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #232a35 0%, #0e1012 75%);
+  position: relative;
+}
+
+/* Warm chocolate-brown + white + coral mobile device frame */
+.seman-phone {
+  width: 320px;
+  max-width: 100%;
+  background: #fbf8f5;
+  color: #3b231b;
+  border-radius: 34px;
+  border: 8px solid #2b1a14;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.seman-phone-header {
+  background: #3e2723;
+  color: #ffffff;
+  padding: 16px 18px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.seman-phone-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.seman-phone-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.seman-phone-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 410px;
+}
+
+.seman-phone-card {
+  background: #ffffff;
+  border: 1px solid #eadfd8;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.seman-phone-map-canvas {
+  height: 150px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #efe7e1 0%, #e4d8cf 100%);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #dfd1c8;
+}
+
+.seman-phone-sos-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 16px;
+  background: #ff5252;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.seman-phone-sos-btn:hover {
+  background: #e53935;
+}
+
+.seman-phone-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #ffffff;
+  border-top: 1px solid #eadfd8;
+  padding: 8px 6px;
+}
+
+.seman-phone-nav button {
+  background: transparent;
+  border: 0;
+  padding: 6px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8d6e63;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.seman-phone-nav button.is-active {
+  color: #3e2723;
+  background: #f5ede8;
+}
+
+.seman-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.seman-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #d7c7bd;
+  background: #fbf8f5;
+  color: #4e342e;
+  cursor: pointer;
+}
+
+.seman-chip.is-selected {
+  background: #3e2723;
+  border-color: #3e2723;
+  color: #ffffff;
+}
+
+.seman-chip.is-coral.is-selected {
+  background: #ff5252;
+  border-color: #ff5252;
+  color: #ffffff;
+}
+
+.seman-sms-preview {
+  background: #fbf8f5;
+  border: 1px dashed #c8b6ab;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #3e2723;
+}
+
+.seman-note-box {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a3adbd;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.seman-spec-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.seman-spec-list li {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #d5dce6;
+  padding-left: 14px;
+  position: relative;
+}
+
+.seman-spec-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #007afc;
+  font-weight: 700;
+}
+
+/* Ensure carousel cards have crisp height and dark readability */
+.overlay-image-card_background .seman-visual-card {
+  height: 100%;
+  min-height: 440px;
+}
+
+.overlay-image-card_component-copy .seman-visual-card {
+  min-height: 360px;
+}

@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="en" class="w-mod-js w-mod-ix" data-wave-hover-init="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEMAN — Personal Safety Companion</title>
+  <meta name="description" content="SEMAN is a personal safety mobile application combining real-time location awareness, community-generated safety reports, danger-zone alerts, and automated emergency notifications.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="seman-overrides.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- 01 · Navigation -->
+    <div class="nav_component">
+      <nav data-style-transparent="" class="nav_navbar color-mode-light">
+        <div class="nav_layout">
+          <div class="nav_header">
+            <div class="nav_header-left">
+              <a aria-label="SEMAN Home" href="#top" class="nav_brand w-inline-block seman-brand-wrap">
+                <img src="assets/images/seman-logo.jpg" alt="Seman — Women Safety App" class="seman-logo-img">
+                <div>
+                  <div class="seman-brand-wordmark">Seman</div>
+                  <div class="seman-brand-sub">Personal Safety Companion</div>
+                </div>
+              </a>
+            </div>
+
+            <div class="nav_header-right">
+              <div class="nav_control-language">
+                <div id="languageSwitcher" class="nav_lang-switcher" style="display: block;">
+                  <button id="languageButton" class="nav_lang-button" type="button" aria-expanded="false">
+                    <div class="nav_lang-icon w-embed">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 19 19" fill="none">
+                        <path d="M9.5 18.5C14.4706 18.5 18.5 14.4706 18.5 9.5C18.5 4.52944 14.4706 0.5 9.5 0.5C4.52944 0.5 0.5 4.52944 0.5 9.5C0.5 14.4706 4.52944 18.5 9.5 18.5Z" stroke="currentColor" stroke-miterlimit="10"></path>
+                        <path d="M1.5 6.5H17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M1.5 12.5229L17.5 12.5015" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M9.5 18.2562C11.5711 18.2562 13.25 14.3358 13.25 9.4999C13.25 4.66396 11.5711 0.743652 9.5 0.743652C7.42893 0.743652 5.75 4.66396 5.75 9.4999C5.75 14.3358 7.42893 18.2562 9.5 18.2562Z" stroke="currentColor" stroke-miterlimit="10"></path>
+                      </svg>
+                    </div>
+                    <div class="nav_lang-text-wrapper">
+                      <span id="currentLanguage" class="nav_lang-current">EN</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="nav_control-actions">
+                <div id="sign-up" class="flex align-center">
+                  <div class="flex align-center hide-mobile-landscape">
+                    <a href="#architecture" class="nav_text-cta mr-20">Architecture</a>
+                  </div>
+                  <a href="#screens" class="button is-nav w-button">Explore app</a>
+                </div>
+              </div>
+
+              <div class="nav_control-menu-toggle">
+                <a id="menu" href="#mobile-menu" class="nav_menu-toggle w-inline-block" aria-label="Toggle menu" aria-expanded="false">
+                  <div class="nav_menu-toggle-bar is-top"></div>
+                  <div class="nav_menu-toggle-bar is-middle"></div>
+                  <div class="nav_menu-toggle-bar is-bottom"></div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="nav_body">
+            <div class="nav_menu-desktop">
+              <div data-dropdown="" class="nav_dropdown-desktop">
+                <button data-dropdown-trigger="" class="nav_link-toggle" type="button" aria-expanded="false" aria-controls="dropdown-body-features">
+                  <div class="nav_link-contents">
+                    <div class="nav_text">Features</div>
+                    <div class="nav_dropdown-icon w-embed">
+                      <svg width="7" height="5" viewBox="0 0 7 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.87796 4.56356C3.67858 4.79379 3.32142 4.79379 3.12204 4.56356L0.319371 1.32733C0.0389327 1.00351 0.268959 0.5 0.697336 0.5L6.30267 0.500001C6.73104 0.500001 6.96107 1.00351 6.68063 1.32733L3.87796 4.56356Z" fill="currentColor"></path>
+                      </svg>
+                    </div>
+                    <div class="nav_dd-active"></div>
+                  </div>
+                </button>
+                <div data-dropdown-body="" class="nav_link-list" id="dropdown-body-features" style="display: none; height: 0px;">
+                  <div class="nav_link-bg" style="opacity: 0; visibility: hidden;">
+                    <div class="nav_dropdown-inner">
+                      <div class="container-large">
+                        <div class="nav_subgroup-grid">
+                          <div class="nav_dropdown-subgroup">
+                            <div class="nav_link-block-list is-2col">
+                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">01. Smart Safety Map</div></div><div class="nav-subtext">Interactive map with risk areas and nearby help</div></div></a>
+                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">02. Danger Zone Awareness</div></div><div class="nav-subtext">Proximity alerts and reported danger times</div></div></a>
+                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">03. Emergency SOS</div></div><div class="nav-subtext">Manual and automated SMS alert sequence</div></div></a>
+                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">04. Automatic SOS Triggers</div></div><div class="nav-subtext">Shake detection and voice distress phrase</div></div></a>
+                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">05. Trusted Circle</div></div><div class="nav-subtext">Primary &amp; secondary local emergency contacts</div></div></a>
+                              <a href="#features" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">06. Community Reports</div></div><div class="nav-subtext">Safe, Caution, and Unsafe hazard intelligence</div></div></a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div data-dropdown="" class="nav_dropdown-desktop">
+                <button data-dropdown-trigger="" class="nav_link-toggle" type="button" aria-expanded="false" aria-controls="dropdown-body-screens">
+                  <div class="nav_link-contents">
+                    <div class="nav_text">Screens</div>
+                    <div class="nav_dropdown-icon w-embed">
+                      <svg width="7" height="5" viewBox="0 0 7 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.87796 4.56356C3.67858 4.79379 3.32142 4.79379 3.12204 4.56356L0.319371 1.32733C0.0389327 1.00351 0.268959 0.5 0.697336 0.5L6.30267 0.500001C6.73104 0.500001 6.96107 1.00351 6.68063 1.32733L3.87796 4.56356Z" fill="currentColor"></path>
+                      </svg>
+                    </div>
+                    <div class="nav_dd-active"></div>
+                  </div>
+                </button>
+                <div data-dropdown-body="" class="nav_link-list" id="dropdown-body-screens" style="display: none; height: 0px;">
+                  <div class="nav_link-bg" style="opacity: 0; visibility: hidden;">
+                    <div class="nav_dropdown-inner">
+                      <div class="container-large">
+                        <div class="nav_subgroup-grid">
+                          <div class="nav_dropdown-subgroup">
+                            <div class="nav_link-block-list is-2col">
+                              <a href="#screens" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">1. Map — Route Safety Tracker</div></div><div class="nav-subtext">Route monitoring, safe havens, and SOS access</div></div></a>
+                              <a href="#screens" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">2. Report — Area Safety Reporting</div></div><div class="nav-subtext">Classify Safe, Caution, Unsafe &amp; hazard tags</div></div></a>
+                              <a href="#screens" class="nav_link-block w-inline-block"><div class="nav_link-block-text"><div class="nav_link-top"><div class="nav_link-heading">3. Config — Emergency Contacts &amp; SOS</div></div><div class="nav-subtext">Manage trusted contacts and dynamic SMS templates</div></div></a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#safeguards" class="nav_link w-inline-block"><div class="nav_link-contents"><div class="nav_text">Safeguards</div></div></a>
+              <a href="#privacy" class="nav_link w-inline-block"><div class="nav_link-contents"><div class="nav_text">Privacy by Design</div></div></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <main id="top" class="main">
+
+      <!-- 02 · Hero -->
+      <div class="section_home-hero">
+        <div class="home-hero_upper">
+          <div class="home-hero_foreground">
+            <div class="padding-global">
+              <div data-wf--section_padding--size-padding-section-="xlarge" class="section_padding w-variant-187ecaef-6ae9-ff97-c669-8b79b04d4f2d">
+                <div class="container_component"><div class="container_slot"></div></div>
+              </div>
+
+              <div class="container-large">
+                <div class="home-hero_layout">
+                  <div class="home-hero_copy is-new">
+                    <div data-wf--section-header_copy-group--style-variations-copy-group-alignment="column-left" class="section-header_copy-group">
+                      <div class="section-header_header">
+                        <div class="copy-eyebrow_component">
+                          <div class="copy-eyebrow_text-badge">
+                            <div data-text-transform="True" data-wf--text-badge--style-variations-color="neutral-2" class="text-badge_component w-variant-dc52a136-9cf4-a34a-a344-f4ed53f18f65 text-size-xsmall">
+                              <span class="text-style-badge">Personal Safety Companion</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf48">
+                          <div class="container_slot">
+                            <div data-margin-bottom="False" data-margin-top="True" class="heading_component heading-style-h2">
+                              <h1 class="heading_element is-heading">Your safety. Your awareness. Your connection.</h1>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="section-header_body">
+                        <div class="body-text_component text-size-medium" style="margin-top: 16px;">
+                          <div class="body-text_element is-rich-text text-size-medium">
+                            <p>Know what's happening around you. Stay aware of potential risks. Keep your trusted people connected when it matters.</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="section-header_footer">
+                        <div data-padding-top="True" class="copy-group_footer text-size-regular">
+                          <div class="link-group_component">
+                            <div class="link-group_layout-new w-variant-2cbc9af4-2711-d993-c752-c2810b87fe26">
+                              <div class="link_style-wrapper">
+                                <div class="link_style is-button w-variant-bec25622-12f5-74be-70cf-93207310b0e7">
+                                  <a href="#screens" class="button_component is-anchor w-inline-block">
+                                    <div data-wf--button_inner--style-variations-color="primary" class="button_inner">
+                                      <div class="text-style-link">Explore 3 screens</div>
+                                    </div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="link_style-wrapper">
+                                <div class="link_style is-button w-variant-bec25622-12f5-74be-70cf-93207310b0e7">
+                                  <a href="#features" class="button_component is-anchor w-inline-block">
+                                    <div data-wf--button_inner--style-variations-color="light-outline-hover-primary" class="button_inner w-variant-d48270a8-f2f2-b695-37d3-cb29f491e18d">
+                                      <div class="text-style-link">Core features</div>
+                                    </div>
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Hero Interactive Carousel -->
+                  <div class="home-hero_media">
+                    <div>
+                      <div aria-label="SEMAN in action" data-hc-carousel="true" aria-roledescription="carousel" tabindex="0">
+                        <div data-hc-frame="true">
+                          <div data-hc-viewport="true">
+                            <div data-hc-track="true" style="transform: translateX(0%);">
+
+                              <!-- Slide 1: Map -->
+                              <div aria-label="Map Route Safety Tracker" data-hc-slide="static" data-hc-dwell="7000" aria-roledescription="slide" aria-hidden="false">
+                                <div class="media-sizer_component" data-border-radius="3">
+                                  <div class="media-sizer_slot">
+                                    <div class="overlay-image-card_component-copy">
+                                      <div class="seman-visual-card is-warm is-hero">
+                                        <div class="seman-card-grid-bg"></div>
+                                        <div class="seman-mock-topbar">
+                                          <span class="seman-pill-badge">01 · Route Safety Tracker</span>
+                                          <span class="seman-pill-badge is-coral">SOS Ready</span>
+                                        </div>
+                                        <div class="seman-mock-body">
+                                          <div class="seman-mock-row">
+                                            <div>
+                                              <div class="seman-mock-title">Safe Corridor Detected</div>
+                                              <div class="seman-mock-sub">Well-lit boulevard · Est. travel time: 14 min · 3 nearby havens</div>
+                                            </div>
+                                            <span class="seman-pill-badge is-safe">Safe</span>
+                                          </div>
+                                          <div class="seman-mock-row">
+                                            <div>
+                                              <div class="seman-mock-title">Danger Zone Awareness</div>
+                                              <div class="seman-mock-sub">Alert 200m ahead: Poor lighting reported after 21:00</div>
+                                            </div>
+                                            <span class="seman-pill-badge is-coral">Caution</span>
+                                          </div>
+                                        </div>
+                                        <div style="position:relative; z-index:2; margin-top: 16px;">
+                                          <div class="text-style-label text-style-uppercase text-size-xxsmall" style="color: #82bfff; margin-bottom: 6px;">Smart Safety Map</div>
+                                          <div class="heading_element is-text" style="font-size: 20px; font-weight: 700; color: #fff;">Identify safe corridors, nearby havens, and reported risk sections in real time</div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Slide 2: Report -->
+                              <div aria-label="Area Safety Reporting" data-hc-slide="static" data-hc-dwell="7000" aria-roledescription="slide" aria-hidden="true">
+                                <div class="media-sizer_component" data-border-radius="3">
+                                  <div class="media-sizer_slot">
+                                    <div class="overlay-image-card_component-copy">
+                                      <div class="seman-visual-card is-hero">
+                                        <div class="seman-card-grid-bg"></div>
+                                        <div class="seman-mock-topbar">
+                                          <span class="seman-pill-badge">02 · Area Safety Reporting</span>
+                                          <span class="seman-pill-badge is-blue">Community Intel</span>
+                                        </div>
+                                        <div class="seman-mock-body">
+                                          <div class="seman-mock-row">
+                                            <div>
+                                              <div class="seman-mock-title">Classify Area Condition</div>
+                                              <div class="seman-mock-sub">Safe · Caution · Unsafe — auto-detected current location</div>
+                                            </div>
+                                          </div>
+                                          <div class="seman-mock-row">
+                                            <div>
+                                              <div class="seman-mock-title">Hazard Categories</div>
+                                              <div class="seman-mock-sub">Poor lighting · Isolated area · Suspicious activity · Road hazards · High foot traffic</div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div style="position:relative; z-index:2; margin-top: 16px;">
+                                          <div class="text-style-label text-style-uppercase text-size-xxsmall" style="color: #82bfff; margin-bottom: 6px;">Community Safety Reports</div>
+                                          <div class="heading_element is-text" style="font-size: 20px; font-weight: 700; color: #fff;">Build a community-driven safety database with structured observations</div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Slide 3: Config & Automatic SOS -->
+                              <div aria-label="Emergency SOS and Automatic Triggers" data-hc-slide="static" data-hc-dwell="7000" aria-roledescription="slide" aria-hidden="true">
+                                <div class="media-sizer_component" data-border-radius="3">
+                                  <div class="media-sizer_slot">
+                                    <div class="overlay-image-card_component-copy">
+                                      <div class="seman-visual-card is-warm is-hero">
+                                        <div class="seman-card-grid-bg"></div>
+                                        <div class="seman-mock-topbar">
+                                          <span class="seman-pill-badge">03 · Emergency Contacts &amp; SOS</span>
+                                          <span class="seman-pill-badge is-coral">Shake &amp; Voice</span>
+                                        </div>
+                                        <div class="seman-mock-body">
+                                          <div class="seman-mock-row">
+                                            <div>
+                                              <div class="seman-mock-title">Automatic SOS Triggers</div>
+                                              <div class="seman-mock-sub">Phone-shake pattern &amp; saved distress phrase detection</div>
+                                            </div>
+                                          </div>
+                                          <div class="seman-mock-row">
+                                            <div>
+                                              <div class="seman-mock-title">Dynamic SMS Placeholders</div>
+                                              <div class="seman-mock-sub">{Current_Address} · {Battery_Level} · {Map_Link}</div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div style="position:relative; z-index:2; margin-top: 16px;">
+                                          <div class="text-style-label text-style-uppercase text-size-xxsmall" style="color: #ff8a80; margin-bottom: 6px;">Trusted Circle &amp; SOS</div>
+                                          <div class="heading_element is-text" style="font-size: 20px; font-weight: 700; color: #fff;">Prepare emergency communication before an incident ever occurs</div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Slide 4: Privacy & Nearby Help -->
+                              <div aria-label="Nearby Help and Privacy by Design" data-hc-slide="static" data-hc-dwell="7000" aria-roledescription="slide" aria-hidden="true">
+                                <div class="media-sizer_component" data-border-radius="3">
+                                  <div class="media-sizer_slot">
+                                    <div class="overlay-image-card_component-copy">
+                                      <div class="seman-visual-card is-hero">
+                                        <div class="seman-card-grid-bg"></div>
+                                        <div class="seman-mock-topbar">
+                                          <span class="seman-pill-badge">08 · Privacy by Design</span>
+                                          <span class="seman-pill-badge is-safe">On-Device</span>
+                                        </div>
+                                        <div class="seman-mock-body">
+                                          <div class="seman-mock-row">
+                                            <div>
+                                              <div class="seman-mock-title">Local Contact Storage</div>
+                                              <div class="seman-mock-sub">Trusted contact phone numbers remain stored locally on your device</div>
+                                            </div>
+                                          </div>
+                                          <div class="seman-mock-row">
+                                            <div>
+                                              <div class="seman-mock-title">Verified Help Points</div>
+                                              <div class="seman-mock-sub">Discover nearby public facilities and community assistance locations</div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div style="position:relative; z-index:2; margin-top: 16px;">
+                                          <div class="text-style-label text-style-uppercase text-size-xxsmall" style="color: #82bfff; margin-bottom: 6px;">Nearby Help &amp; Privacy</div>
+                                          <div class="heading_element is-text" style="font-size: 20px; font-weight: 700; color: #fff;">Preparedness and connection without sacrificing personal privacy</div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Carousel dots -->
+                        <div class="hc-dots" style="display:flex; justify-content:center; gap:8px; margin-top:14px;">
+                          <button class="hc-dot-btn is-active" type="button" aria-label="Slide 1"><span class="hc-dot-fill" style="width:100%;"></span></button>
+                          <button class="hc-dot-btn" type="button" aria-label="Slide 2"><span class="hc-dot-fill"></span></button>
+                          <button class="hc-dot-btn" type="button" aria-label="Slide 3"><span class="hc-dot-fill"></span></button>
+                          <button class="hc-dot-btn" type="button" aria-label="Slide 4"><span class="hc-dot-fill"></span></button>
+                        </div>
+
+                        <!-- Quick Jump Pills -->
+                        <div class="hc-cta-row">
+                          <div class="hc-cta-label">Jump to SEMAN module:</div>
+                          <div class="hc-agents">
+                            <button type="button" class="hc-agent" data-hc-jump="0">Map Tracker</button>
+                            <button type="button" class="hc-agent" data-hc-jump="1">Area Report</button>
+                            <button type="button" class="hc-agent" data-hc-jump="2">SOS Config</button>
+                            <button type="button" class="hc-agent" data-hc-jump="3">Privacy</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Lower Marquee -->
+        <div class="home-hero_lower">
+          <div data-padding-global="True" class="section_subsection">
+            <div data-wf--horizontal-rail--position="top" class="horizontal-rail">
+              <div data-border-left="False" data-border-top="True" data-border-right="False" data-border-bottom="False" class="border-highlight_component"><div></div></div>
+            </div>
+            <div class="container_component">
+              <div class="container_slot">
+                <div class="logo-proof_component">
+                  <div class="logo-proof_body">
+                    <div class="logo-proof_frame">
+                      <div class="logo-proof_track">
+                        <div class="logos_list-wrapper">
+                          <div class="logos_list" style="display:flex; gap:40px; align-items:center; padding: 24px 0;">
+                            <div class="logos_list-item"><span class="text-style-badge">01 · Smart Safety Map</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">02 · Danger Zone Awareness</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">03 · Emergency SOS</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">04 · Shake &amp; Voice Triggers</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">05 · Trusted Circle</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">06 · Community Safety Reports</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">07 · Nearby Help</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">08 · Privacy by Design</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">01 · Smart Safety Map</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">02 · Danger Zone Awareness</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">03 · Emergency SOS</span></div>
+                            <div class="logos_list-item"><span class="text-style-badge">04 · Shake &amp; Voice Triggers</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 · Core Capabilities Carousel -->
+      <div class="section_home-news">
+        <div data-padding-global="True" class="section_subsection">
+          <div class="container_component">
+            <div class="container_slot">
+              <div data-wf--section_padding--size-padding-section-="large" class="section_padding"></div>
+              <div data-wf--section-header_copy-group--style-variations-copy-group-alignment="column-center" class="section-header_copy-group w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                <div class="section-header_header w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                  <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf48">
+                    <div class="container_slot">
+                      <div data-margin-bottom="True" class="heading_component heading-style-h2">
+                        <h2 class="heading_element is-heading">Personal safety, unified</h2>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="section-header_body w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                  <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf49">
+                    <div class="container_slot">
+                      <div class="body-text_component text-size-medium">
+                        <div class="body-text_element is-rich-text text-size-medium">
+                          <p>SEMAN combines real-time location awareness, community-generated safety reports, danger-zone alerts, and automated emergency notifications into one application.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div data-wf--section_padding--size-padding-section-="xsmall" class="section_padding w-variant-74b0c086-9c45-2ebb-ad98-c0eb70085bdf"></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-padding-global="False" class="section_subsection">
+          <div data-wf--horizontal-rail--position="top" class="horizontal-rail">
+            <div data-border-left="False" data-border-top="True" data-border-right="False" data-border-bottom="False" class="border-highlight_component"><div></div></div>
+          </div>
+          <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf4b">
+            <div class="container_slot">
+              <div class="swiper-carousel_component" data-seman-carousel="news">
+                <div class="swiper-carousel_upper">
+                  <div class="swiper-carousel_track padding-global">
+                    <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf48">
+                      <div class="container_slot">
+                        <div class="swiper swiper-initialized swiper-horizontal" style="overflow: hidden;">
+                          <div class="swiper-wrapper" style="display:flex; transition: transform 0.6s ease;">
+
+                            <div class="swiper-slide swiper-slide-active" style="min-width: 100%; box-sizing: border-box;">
+                              <div class="grid-system_cell">
+                                <div class="grid-system_cell-slot">
+                                  <div class="overlay-image-card_component">
+                                    <div class="overlay-image-card_background">
+                                      <div class="seman-visual-card is-warm">
+                                        <div class="seman-card-grid-bg"></div>
+                                        <div class="seman-mock-topbar">
+                                          <span class="seman-pill-badge">Screen 01 · Map</span>
+                                          <span class="seman-pill-badge is-safe">Safe Corridors</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="overlay-image-card_foreground">
+                                      <div class="overlay-image-card_lower">
+                                        <div class="overlay-image-card_copy-header">
+                                          <div class="copy-eyebrow_component">
+                                            <div class="copy-eyebrow_text-badge">
+                                              <div class="text-badge_component text-size-xsmall"><span class="text-style-badge">01 · Smart Safety Map</span></div>
+                                            </div>
+                                          </div>
+                                          <div class="heading_component heading-style-h4" style="margin-top:12px;">
+                                            <div class="heading_element is-text">Understand safety conditions around you through an interactive map</div>
+                                          </div>
+                                        </div>
+                                        <div class="overlay-image-card_copy-footer">
+                                          <a href="#features" class="text-link_component is-anchor w-inline-block">
+                                            <div class="text-link_inner w-variant-4eeb5ad8-ede3-fa77-76ec-e3ab81f80e5e">
+                                              <div class="text-style-link">Explore Smart Safety Map</div>
+                                              <div class="text-style-link is-icon">→</div>
+                                            </div>
+                                          </a>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="swiper-slide" style="min-width: 100%; box-sizing: border-box;">
+                              <div class="grid-system_cell">
+                                <div class="grid-system_cell-slot">
+                                  <div class="overlay-image-card_component">
+                                    <div class="overlay-image-card_background">
+                                      <div class="seman-visual-card">
+                                        <div class="seman-card-grid-bg"></div>
+                                        <div class="seman-mock-topbar">
+                                          <span class="seman-pill-badge">02 · Danger Zone Awareness</span>
+                                          <span class="seman-pill-badge is-coral">Proximity Alert</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="overlay-image-card_foreground">
+                                      <div class="overlay-image-card_lower">
+                                        <div class="overlay-image-card_copy-header">
+                                          <div class="copy-eyebrow_component">
+                                            <div class="copy-eyebrow_text-badge">
+                                              <div class="text-badge_component text-size-xsmall"><span class="text-style-badge">02 · Danger Zone Awareness</span></div>
+                                            </div>
+                                          </div>
+                                          <div class="heading_component heading-style-h4" style="margin-top:12px;">
+                                            <div class="heading_element is-text">Detect proximity and display warnings before entering reported risk areas</div>
+                                          </div>
+                                        </div>
+                                        <div class="overlay-image-card_copy-footer">
+                                          <a href="#features" class="text-link_component is-anchor w-inline-block">
+                                            <div class="text-link_inner w-variant-4eeb5ad8-ede3-fa77-76ec-e3ab81f80e5e">
+                                              <div class="text-style-link">See Danger Zone Alerts</div>
+                                              <div class="text-style-link is-icon">→</div>
+                                            </div>
+                                          </a>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="swiper-slide" style="min-width: 100%; box-sizing: border-box;">
+                              <div class="grid-system_cell">
+                                <div class="grid-system_cell-slot">
+                                  <div class="overlay-image-card_component">
+                                    <div class="overlay-image-card_background">
+                                      <div class="seman-visual-card is-warm">
+                                        <div class="seman-card-grid-bg"></div>
+                                        <div class="seman-mock-topbar">
+                                          <span class="seman-pill-badge">03 &amp; 04 · Emergency SOS</span>
+                                          <span class="seman-pill-badge is-coral">Shake &amp; Voice</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="overlay-image-card_foreground">
+                                      <div class="overlay-image-card_lower">
+                                        <div class="overlay-image-card_copy-header">
+                                          <div class="copy-eyebrow_component">
+                                            <div class="copy-eyebrow_text-badge">
+                                              <div class="text-badge_component text-size-xsmall"><span class="text-style-badge">03 &amp; 04 · SOS &amp; Auto Triggers</span></div>
+                                            </div>
+                                          </div>
+                                          <div class="heading_component heading-style-h4" style="margin-top:12px;">
+                                            <div class="heading_element is-text">Manual SOS, shake detection, and voice activation to reach your trusted circle</div>
+                                          </div>
+                                        </div>
+                                        <div class="overlay-image-card_copy-footer">
+                                          <a href="#screens" class="text-link_component is-anchor w-inline-block">
+                                            <div class="text-link_inner w-variant-4eeb5ad8-ede3-fa77-76ec-e3ab81f80e5e">
+                                              <div class="text-style-link">Try SOS Config</div>
+                                              <div class="text-style-link is-icon">→</div>
+                                            </div>
+                                          </a>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="swiper-slide" style="min-width: 100%; box-sizing: border-box;">
+                              <div class="grid-system_cell">
+                                <div class="grid-system_cell-slot">
+                                  <div class="overlay-image-card_component">
+                                    <div class="overlay-image-card_background">
+                                      <div class="seman-visual-card">
+                                        <div class="seman-card-grid-bg"></div>
+                                        <div class="seman-mock-topbar">
+                                          <span class="seman-pill-badge">06 · Community Reports</span>
+                                          <span class="seman-pill-badge is-blue">Safe · Caution · Unsafe</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="overlay-image-card_foreground">
+                                      <div class="overlay-image-card_lower">
+                                        <div class="overlay-image-card_copy-header">
+                                          <div class="copy-eyebrow_component">
+                                            <div class="copy-eyebrow_text-badge">
+                                              <div class="text-badge_component text-size-xsmall"><span class="text-style-badge">06 · Community Safety Reports</span></div>
+                                            </div>
+                                          </div>
+                                          <div class="heading_component heading-style-h4" style="margin-top:12px;">
+                                            <div class="heading_element is-text">Share observations on lighting, isolation, and hazards to inform others</div>
+                                          </div>
+                                        </div>
+                                        <div class="overlay-image-card_copy-footer">
+                                          <a href="#screens" class="text-link_component is-anchor w-inline-block">
+                                            <div class="text-link_inner w-variant-4eeb5ad8-ede3-fa77-76ec-e3ab81f80e5e">
+                                              <div class="text-style-link">Preview Report Screen</div>
+                                              <div class="text-style-link is-icon">→</div>
+                                            </div>
+                                          </a>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="swiper-carousel_lower">
+                  <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf48">
+                    <div class="container_slot">
+                      <div class="swiper_controls">
+                        <div class="swiper-controls_pagination swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal">
+                          <button class="swiper-controls_bullet is-active" type="button" aria-label="Go to slide 1"></button>
+                          <button class="swiper-controls_bullet" type="button" aria-label="Go to slide 2"></button>
+                          <button class="swiper-controls_bullet" type="button" aria-label="Go to slide 3"></button>
+                          <button class="swiper-controls_bullet" type="button" aria-label="Go to slide 4"></button>
+                        </div>
+                        <div class="swiper-controls_navigation">
+                          <button class="swiper-button is-prev" type="button" aria-label="Previous slide">
+                            <div class="swiper-button_icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 19" fill="none" style="width: 100%;"><path d="M1 17.9999L9.4853 9.5146L1 1.0293" stroke="currentColor" stroke-width="1" stroke-linecap="round"></path></svg></div>
+                          </button>
+                          <button class="swiper-button is-next" type="button" aria-label="Next slide">
+                            <div class="swiper-button_icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 19" fill="none" style="width: 100%;"><path d="M1 17.9999L9.4853 9.5146L1 1.0293" stroke="currentColor" stroke-width="1" stroke-linecap="round"></path></svg></div>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 · Interactive 3-Screen Explorer -->
+      <div id="screens" class="section_home-embed">
+        <div data-padding-global="True" class="section_subsection">
+          <div class="container_component">
+            <div class="container_slot">
+              <div data-wf--section_padding--size-padding-section-="large" class="section_padding"></div>
+              <div data-wf--section-header_copy-group--style-variations-copy-group-alignment="column-center" class="section-header_copy-group w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                <div class="section-header_header w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                  <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf48">
+                    <div class="container_slot">
+                      <div data-margin-bottom="True" class="heading_component heading-style-h2">
+                        <h2 class="heading_element is-heading">Explore SEMAN live</h2>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="section-header_body w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                  <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf49">
+                    <div class="container_slot">
+                      <div class="body-text_component text-size-medium">
+                        <div class="body-text_element is-rich-text text-size-medium">
+                          <p>Interact with the three mobile screens — warm chocolate-brown headers, crisp white cards, and coral emergency accents.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="section-header_footer">
+                  <div data-padding-top="True" class="copy-group_footer text-size-regular">
+                    <a href="#architecture" class="text-link_component is-anchor w-inline-block">
+                      <div class="text-link_inner"><div class="text-style-link">View application structure</div><div class="text-style-link is-icon">→</div></div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div data-wf--section_padding--size-padding-section-="xsmall" class="section_padding w-variant-74b0c086-9c45-2ebb-ad98-c0eb70085bdf"></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-padding-global="True" class="section_subsection">
+          <div data-wf--horizontal-rail--position="top" class="horizontal-rail">
+            <div data-border-left="False" data-border-top="True" data-border-right="False" data-border-bottom="False" class="border-highlight_component"><div></div></div>
+          </div>
+          <div class="container_component">
+            <div data-wf--vertical-rail--position="left" class="vertical-rail">
+              <div data-border-left="True" data-border-top="False" data-border-right="False" data-border-bottom="False" class="border-highlight_component"><div></div></div>
+            </div>
+            <div class="container_slot">
+              <div class="grid-system_component">
+                <div class="grid-system_layout w-variant-87d659eb-80a1-db65-e1ae-8c6a599078c8">
+                  <div class="grid-system_cell">
+                    <div class="grid-system_cell-slot">
+                      <div class="seman-explorer" id="semanExplorer">
+                        <!-- Left Sidebar: Screen Selector -->
+                        <div class="seman-explorer-sidebar">
+                          <div>
+                            <div class="seman-explorer-label">Mobile Screens</div>
+                            <button type="button" class="seman-screen-btn is-active" data-screen-select="map">
+                              <span class="seman-screen-btn-title">1. Map — Route Safety Tracker</span>
+                              <span class="seman-screen-btn-sub">Route monitoring &amp; SOS access</span>
+                            </button>
+                            <button type="button" class="seman-screen-btn" data-screen-select="report">
+                              <span class="seman-screen-btn-title">2. Report — Area Safety Reporting</span>
+                              <span class="seman-screen-btn-sub">Community safety intelligence</span>
+                            </button>
+                            <button type="button" class="seman-screen-btn" data-screen-select="config">
+                              <span class="seman-screen-btn-title">3. Config — Emergency Contacts</span>
+                              <span class="seman-screen-btn-sub">Trusted contacts &amp; SOS settings</span>
+                            </button>
+                          </div>
+
+                          <div class="seman-note-box">
+                            <strong>Design &amp; Scope Note:</strong> These interactive views demonstrate the three UI designs (warm chocolate-brown, white surfaces, coral SOS accents). Live route-risk detection, real-time location sharing, report verification, and SMS dispatch require their own backend &amp; native implementation.
+                          </div>
+                        </div>
+
+                        <!-- Center Stage: Interactive Phone Mockup -->
+                        <div class="seman-explorer-stage">
+                          <div class="seman-phone" aria-live="polite">
+                            <div class="seman-phone-header">
+                              <span class="seman-phone-title" id="phoneHeaderTitle">Route Safety Tracker</span>
+                              <span class="seman-phone-tag" id="phoneHeaderTag">Map</span>
+                            </div>
+
+                            <!-- Screen 1: Map -->
+                            <div class="seman-phone-body" data-phone-panel="map">
+                              <div class="seman-phone-card" style="padding:10px 12px;">
+                                <div style="font-size:12px; color:#8d6e63;">Search destination, safe haven, or address…</div>
+                              </div>
+                              <div class="seman-phone-map-canvas">
+                                <svg viewBox="0 0 280 150" width="100%" height="100%" aria-hidden="true">
+                                  <path d="M 20 120 Q 90 95 140 70 T 255 30" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                  <path d="M 140 70 Q 175 95 215 105" stroke="#ff5252" stroke-width="4" stroke-dasharray="5 5" fill="none" stroke-linecap="round"/>
+                                  <circle cx="20" cy="120" r="6" fill="#3e2723"/>
+                                  <circle cx="255" cy="30" r="6" fill="#2e7d32"/>
+                                  <circle cx="195" cy="95" r="14" fill="rgba(255,82,82,0.22)" stroke="#ff5252" stroke-width="1.5"/>
+                                  <rect x="92" y="42" width="14" height="14" rx="4" fill="#007afc"/>
+                                </svg>
+                                <span style="position:absolute; top:10px; left:10px; background:#fff; color:#3e2723; font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px;">Safe Corridor · 14 min</span>
+                                <span style="position:absolute; bottom:10px; right:10px; background:#ff5252; color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px;">Danger Zone Ahead</span>
+                              </div>
+                              <div class="seman-phone-card">
+                                <div style="font-size:12px; font-weight:700;">Nearby Safe Locations</div>
+                                <div style="font-size:11px; color:#6d4c41; margin-top:3px;">Central Transit Hub (180m) · 24h Pharmacy (320m)</div>
+                              </div>
+                              <button type="button" class="seman-phone-sos-btn" id="demoSosBtn">SOS — Alert Trusted Circle</button>
+                            </div>
+
+                            <!-- Screen 2: Report -->
+                            <div class="seman-phone-body" data-phone-panel="report" style="display:none;">
+                              <div class="seman-phone-card">
+                                <div style="font-size:11px; color:#8d6e63;">Detected Location</div>
+                                <div style="font-size:13px; font-weight:700; margin-top:2px;">Oakwood Ave &amp; 4th St</div>
+                              </div>
+                              <div class="seman-phone-card">
+                                <div style="font-size:12px; font-weight:700;">Area Classification</div>
+                                <div class="seman-chip-group" data-radio-group="classification">
+                                  <button type="button" class="seman-chip">Safe</button>
+                                  <button type="button" class="seman-chip is-selected">Caution</button>
+                                  <button type="button" class="seman-chip is-coral">Unsafe</button>
+                                </div>
+                              </div>
+                              <div class="seman-phone-card">
+                                <div style="font-size:12px; font-weight:700;">Hazard Categories</div>
+                                <div class="seman-chip-group" data-multi-group="hazards">
+                                  <button type="button" class="seman-chip is-selected">Poor lighting</button>
+                                  <button type="button" class="seman-chip">Isolated area</button>
+                                  <button type="button" class="seman-chip">Suspicious activity</button>
+                                  <button type="button" class="seman-chip">Road hazards</button>
+                                  <button type="button" class="seman-chip">High foot traffic</button>
+                                </div>
+                              </div>
+                              <button type="button" class="seman-phone-sos-btn" style="background:#3e2723;" id="demoReportBtn">Submit Safety Report</button>
+                            </div>
+
+                            <!-- Screen 3: Config -->
+                            <div class="seman-phone-body" data-phone-panel="config" style="display:none;">
+                              <div class="seman-phone-card">
+                                <div style="font-size:12px; font-weight:700;">Trusted Contacts (Local)</div>
+                                <div style="font-size:11px; color:#4e342e; margin-top:4px;">Primary: Maya K. · Secondary: Sara T.</div>
+                              </div>
+                              <div class="seman-phone-card">
+                                <div style="font-size:12px; font-weight:700;">Insert Dynamic Fields</div>
+                                <div class="seman-chip-group" id="placeholderChips">
+                                  <button type="button" class="seman-chip is-selected" data-token="{Current_Address}">{Current_Address}</button>
+                                  <button type="button" class="seman-chip is-selected" data-token="{Battery_Level}">{Battery_Level}</button>
+                                  <button type="button" class="seman-chip is-selected" data-token="{Map_Link}">{Map_Link}</button>
+                                </div>
+                              </div>
+                              <div class="seman-sms-preview" id="smsPreviewBox">
+                                <strong>SOS Preview:</strong> I need help. Location: 142 Oakwood Ave. Battery: 64%. Map: maps.seman.app/live
+                              </div>
+                              <button type="button" class="seman-phone-sos-btn" style="background:#3e2723;" id="demoSaveConfigBtn">Save SOS Configuration</button>
+                            </div>
+
+                            <div class="seman-phone-nav">
+                              <button type="button" class="is-active" data-screen-select="map">Map</button>
+                              <button type="button" data-screen-select="report">Report</button>
+                              <button type="button" data-screen-select="config">Config</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Right Sidebar: Screen Details -->
+                        <div class="seman-explorer-sidebar is-right">
+                          <div>
+                            <div class="seman-explorer-label" id="detailEyebrow">Screen 01 · Route Monitoring</div>
+                            <h3 style="font-size:18px; font-weight:700; margin:0 0 10px;" id="detailTitle">Map – Route Safety Tracker</h3>
+                            <p style="font-size:13px; color:#a3adbd; line-height:1.5; margin:0 0 16px;" id="detailDesc">Help users monitor their journey and make informed decisions about route safety.</p>
+                            <ul class="seman-spec-list" id="detailList">
+                              <li>Search for a destination, safe location, or address</li>
+                              <li>Display the user's route on a map</li>
+                              <li>Identify safe corridors and potentially dangerous route sections</li>
+                              <li>Show nearby safe locations or havens</li>
+                              <li>Display route safety info &amp; estimated travel time</li>
+                              <li>Provide a prominent SOS button for emergencies</li>
+                            </ul>
+                          </div>
+                          <div class="seman-note-box" id="explorerFeedback">
+                            Click the screen buttons or interact with the phone preview to test each workflow.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div data-wf--vertical-rail--position="right" class="vertical-rail w-variant-469a3a9d-312a-b01a-ebfb-9aa84aaef3e9">
+              <div data-border-left="False" data-border-top="False" data-border-right="True" data-border-bottom="False" class="border-highlight_component"><div></div></div>
+            </div>
+          </div>
+          <div data-wf--horizontal-rail--position="bottom" class="horizontal-rail w-variant-653a5056-382c-1922-2593-b261a34ea349">
+            <div data-border-left="False" data-border-top="False" data-border-right="False" data-border-bottom="True" class="border-highlight_component"><div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 · Core Features Zigzag Blocks -->
+      <div id="features" class="global-section">
+        <div class="section_content-blocks">
+          <div class="section_shell">
+            <div data-padding-global="True" class="section_subsection">
+              <div class="container_component">
+                <div class="container_slot">
+                  <div data-wf--section_padding--size-padding-section-="large" class="section_padding"></div>
+                  <div data-wf--section-header_copy-group--style-variations-copy-group-alignment="column-center" class="section-header_copy-group w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                    <div class="section-header_header w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                      <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf48">
+                        <div class="container_slot">
+                          <div data-margin-bottom="True" class="heading_component heading-style-h2">
+                            <h2 class="heading_element is-heading">Core safety capabilities</h2>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="section-header_body w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                      <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf49">
+                        <div class="container_slot">
+                          <div class="body-text_component text-size-medium">
+                            <div class="body-text_element is-rich-text text-size-medium">
+                              Rather than waiting until something happens, SEMAN helps users stay informed, prepared, and connected throughout their journeys.
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div data-wf--section_padding--size-padding-section-="medium" class="section_padding w-variant-7ee291e7-b965-5e64-6666-ba057df9e135"></div>
+                </div>
+              </div>
+            </div>
+
+            <div data-padding-global="True" class="section_subsection">
+              <div data-wf--horizontal-rail--position="top" class="horizontal-rail">
+                <div data-border-left="False" data-border-top="True" data-border-right="False" data-border-bottom="False" class="border-highlight_component"><div></div></div>
+              </div>
+              <div class="container_component">
+                <div class="container_slot">
+                  <div data-wf--section_padding--size-padding-section-="large" class="section_padding"></div>
+                  <div data-layout-reverse="True" class="content-block-grid_component">
+                    <div data-layout-reverse="True" class="content-block-grid_slot">
+
+                      <!-- 01. Smart Safety Map -->
+                      <div data-content-block="" class="content-block_component">
+                        <div class="content-block_layout">
+                          <div class="content-block_copy">
+                            <div class="heading_component heading-style-h3"><h3 class="heading_element is-heading">01. Smart Safety Map</h3></div>
+                            <div class="body-text_component text-size-medium">
+                              <div class="body-text_element is-rich-text text-size-medium">
+                                <p>Understand the safety conditions around you through an interactive map. View your current location, discover community-reported risk areas, identify areas with multiple safety reports, explore nearby help locations, and monitor your surroundings while traveling.</p>
+                              </div>
+                            </div>
+                            <div data-padding-top="True" class="copy-group_footer text-size-medium">
+                              <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">See Map screen</div><div class="text-style-link is-icon">→</div></div></a>
+                            </div>
+                          </div>
+                          <div class="content-block_media">
+                            <div class="media-sizer_component w-variant-5ec53adf-7389-c09f-540b-0845115e9230" data-border-radius="2">
+                              <div class="media-sizer_slot">
+                                <div class="seman-visual-card is-warm">
+                                  <div class="seman-card-grid-bg"></div>
+                                  <div class="seman-mock-topbar"><span class="seman-pill-badge">Interactive Safety Layer</span><span class="seman-pill-badge is-safe">Live Location</span></div>
+                                  <div class="seman-mock-body">
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">Community-Reported Risk Areas</div><div class="seman-mock-sub">Clustered reports highlighted along your route</div></div></div>
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">Nearby Help Locations</div><div class="seman-mock-sub">Safe havens &amp; public assistance points</div></div></div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="content-block_connector"><div class="content-block_connector-part is-top"><div class="border-highlight_component"><div></div></div></div><div class="content-block_connector-part is-bottom"><div class="border-highlight_component"><div></div></div></div></div>
+                      </div>
+
+                      <!-- 02. Danger Zone Awareness -->
+                      <div data-content-block="" class="content-block_component">
+                        <div class="content-block_layout">
+                          <div class="content-block_copy">
+                            <div class="heading_component heading-style-h3"><h3 class="heading_element is-heading">02. Danger Zone Awareness</h3></div>
+                            <div class="body-text_component text-size-medium">
+                              <div class="body-text_element is-rich-text text-size-medium">
+                                <p>SEMAN helps users become aware of potentially unsafe areas before entering them. Detect proximity to reported risk areas, display warnings when approaching reported danger zones, consider reported danger times when available, and make informed route decisions.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="content-block_media">
+                            <div class="media-sizer_component w-variant-5ec53adf-7389-c09f-540b-0845115e9230" data-border-radius="2">
+                              <div class="media-sizer_slot">
+                                <div class="seman-visual-card is-light">
+                                  <div class="seman-card-grid-bg"></div>
+                                  <div class="seman-mock-topbar"><span class="seman-pill-badge">Proximity Detection</span><span class="seman-pill-badge is-coral">Approach Warning</span></div>
+                                  <div class="seman-mock-body">
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">Approaching Reported Zone</div><div class="seman-mock-sub">Time-aware context: Peak risk reported 20:00 – 05:00</div></div></div>
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">Alternative Safe Corridor</div><div class="seman-mock-sub">+2 min via lit main avenue</div></div></div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="content-block_connector"><div class="content-block_connector-part is-top"><div class="border-highlight_component"><div></div></div></div><div class="content-block_connector-part is-bottom"><div class="border-highlight_component"><div></div></div></div></div>
+                      </div>
+
+                      <!-- 03. Emergency SOS -->
+                      <div data-content-block="" class="content-block_component">
+                        <div class="content-block_layout">
+                          <div class="content-block_copy">
+                            <div class="heading_component heading-style-h3"><h3 class="heading_element is-heading">03. Emergency SOS</h3></div>
+                            <div class="body-text_component text-size-medium">
+                              <div class="body-text_element is-rich-text text-size-medium">
+                                <p>An emergency alert system designed to help users reach their trusted circle quickly. Manually activate SOS, configure automatic triggers, send emergency SMS messages with relevant location details, track contact acknowledgements, and support an emergency notification sequence.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="content-block_media">
+                            <div class="media-sizer_component w-variant-5ec53adf-7389-c09f-540b-0845115e9230" data-border-radius="2">
+                              <div class="media-sizer_slot">
+                                <div class="seman-visual-card is-warm">
+                                  <div class="seman-card-grid-bg"></div>
+                                  <div class="seman-mock-topbar"><span class="seman-pill-badge is-coral">Emergency SOS</span><span class="seman-pill-badge">Notification Sequence</span></div>
+                                  <div class="seman-mock-body">
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">Primary Contact Notified</div><div class="seman-mock-sub">SMS dispatched with {Current_Address} &amp; {Map_Link}</div></div><span class="seman-pill-badge is-safe">Ack</span></div>
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">Secondary Escalation</div><div class="seman-mock-sub">Awaiting acknowledgement · {Battery_Level} included</div></div></div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="content-block_connector"><div class="content-block_connector-part is-top"><div class="border-highlight_component"><div></div></div></div><div class="content-block_connector-part is-bottom"><div class="border-highlight_component"><div></div></div></div></div>
+                      </div>
+
+                      <!-- 04. Automatic SOS Triggers -->
+                      <div data-content-block="" class="content-block_component">
+                        <div class="content-block_layout">
+                          <div class="content-block_copy">
+                            <div class="heading_component heading-style-h3"><h3 class="heading_element is-heading">04. Automatic SOS Triggers</h3></div>
+                            <div class="body-text_component text-size-medium">
+                              <div class="body-text_element is-rich-text text-size-medium">
+                                <p>Alternative ways to activate emergency alerts when manually accessing the application may be difficult: <strong>Shake detection</strong> using a configured phone-shake pattern, <strong>Voice activation</strong> detecting a previously saved distress phrase, and <strong>Automatic response</strong> initiating the alert sequence.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="content-block_media">
+                            <div class="media-sizer_component w-variant-5ec53adf-7389-c09f-540b-0845115e9230" data-border-radius="2">
+                              <div class="media-sizer_slot">
+                                <div class="seman-visual-card">
+                                  <div class="seman-card-grid-bg"></div>
+                                  <div class="seman-mock-topbar"><span class="seman-pill-badge is-blue">Hands-Free Activation</span><span class="seman-pill-badge is-coral">Auto Response</span></div>
+                                  <div class="seman-mock-body">
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">Shake Detection</div><div class="seman-mock-sub">Trigger alert via configured phone-shake pattern</div></div></div>
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">Voice Activation</div><div class="seman-mock-sub">Detect previously saved distress phrase</div></div></div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="content-block_connector"><div class="content-block_connector-part is-top"><div class="border-highlight_component"><div></div></div></div><div class="content-block_connector-part is-bottom"><div class="border-highlight_component"><div></div></div></div></div>
+                      </div>
+
+                      <!-- 05. Trusted Circle -->
+                      <div data-content-block="" class="content-block_component">
+                        <div class="content-block_layout">
+                          <div class="content-block_copy">
+                            <div class="heading_component heading-style-h3"><h3 class="heading_element is-heading">05. Trusted Circle</h3></div>
+                            <div class="body-text_component text-size-medium">
+                              <div class="body-text_element is-rich-text text-size-medium">
+                                <p>Your safety network starts with people you trust. Add and manage trusted contacts, assign primary and secondary priorities, keep contact phone numbers stored locally on the device, notify contacts through SMS, and monitor acknowledgements.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="content-block_media">
+                            <div class="media-sizer_component w-variant-5ec53adf-7389-c09f-540b-0845115e9230" data-border-radius="2">
+                              <div class="media-sizer_slot">
+                                <div class="seman-visual-card is-light">
+                                  <div class="seman-card-grid-bg"></div>
+                                  <div class="seman-mock-topbar"><span class="seman-pill-badge">Trusted Network</span><span class="seman-pill-badge is-safe">Stored Locally</span></div>
+                                  <div class="seman-mock-body">
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">Primary Contact · Priority 1</div><div class="seman-mock-sub">Instant call or SMS dispatch</div></div></div>
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">Secondary Contact · Priority 2</div><div class="seman-mock-sub">Backup escalation in alert sequence</div></div></div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="content-block_connector"><div class="content-block_connector-part is-top"><div class="border-highlight_component"><div></div></div></div><div class="content-block_connector-part is-bottom"><div class="border-highlight_component"><div></div></div></div></div>
+                      </div>
+
+                      <!-- 06. Community Safety Reports -->
+                      <div data-content-block="" class="content-block_component">
+                        <div class="content-block_layout">
+                          <div class="content-block_copy">
+                            <div class="heading_component heading-style-h3"><h3 class="heading_element is-heading">06. Community Safety Reports</h3></div>
+                            <div class="body-text_component text-size-medium">
+                              <div class="body-text_element is-rich-text text-size-medium">
+                                <p>Help make surrounding communities more informed by sharing safety-related observations. Report harassment, suspicious activity, poorly lit or isolated areas, road hazards, or high foot traffic, and submit additional context so others can make informed decisions.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="content-block_media">
+                            <div class="media-sizer_component w-variant-5ec53adf-7389-c09f-540b-0845115e9230" data-border-radius="2">
+                              <div class="media-sizer_slot">
+                                <div class="seman-visual-card is-warm">
+                                  <div class="seman-card-grid-bg"></div>
+                                  <div class="seman-mock-topbar"><span class="seman-pill-badge">Community Database</span><span class="seman-pill-badge is-blue">Safe · Caution · Unsafe</span></div>
+                                  <div class="seman-mock-body">
+                                    <div class="seman-mock-row"><div><div class="seman-mock-title">5 Hazard Categories</div><div class="seman-mock-sub">Poor lighting · Isolated area · Suspicious activity · Road hazards · High foot traffic</div></div></div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 · Pill Tabs (Safeguards & Screens) -->
+      <div id="safeguards" class="global-section">
+        <div class="section_pill-tabs">
+          <div class="section_shell">
+            <div data-padding-global="True" class="section_subsection">
+              <div data-wf--horizontal-rail--position="top" class="horizontal-rail">
+                <div data-border-left="False" data-border-top="True" data-border-right="False" data-border-bottom="False" class="border-highlight_component"><div></div></div>
+              </div>
+              <div class="container_component">
+                <div class="container_slot">
+                  <div data-wf--section_padding--size-padding-section-="large" class="section_padding"></div>
+                  <div data-wf--section-header_copy-group--style-variations-copy-group-alignment="column-center" class="section-header_copy-group w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                    <div class="section-header_header w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                      <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf47">
+                        <div class="container_slot">
+                          <div data-margin-bottom="True" class="heading_component heading-style-h2">
+                            <h2 class="heading_element is-heading">Three screens, eight safeguards</h2>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="section-header_body w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                      <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf4a">
+                        <div class="container_slot">
+                          <div class="body-text_component text-size-medium">
+                            <div class="body-text_element is-rich-text text-size-medium"><p>Select a layer below to inspect how SEMAN connects route monitoring, community intelligence, and emergency response.</p></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div data-wf--section_padding--size-padding-section-="xsmall" class="section_padding w-variant-74b0c086-9c45-2ebb-ad98-c0eb70085bdf"></div>
+                </div>
+              </div>
+            </div>
+
+            <div data-tabs="#" class="pill-tabs_component">
+              <div class="pill-tabs_header">
+                <div class="container_component">
+                  <div class="container_slot">
+                    <div class="pill-tabs_tabs">
+                      <div role="tablist" class="pill-tabs_pill">
+                        <div class="pill-tabs_pill-highlight" style="width: 140px; height: 50px; left: 11px; opacity: 1;"></div>
+                        <button role="tab" class="pill-tabs_tab is-active" id="tab-0-0" aria-controls="panel-0-0" aria-selected="true" type="button"><div class="pill-tabs_tab-heading">Route Tracker</div></button>
+                        <button role="tab" class="pill-tabs_tab" id="tab-0-1" aria-controls="panel-0-1" aria-selected="false" type="button"><div class="pill-tabs_tab-heading">Area Reporting</div></button>
+                        <button role="tab" class="pill-tabs_tab" id="tab-0-2" aria-controls="panel-0-2" aria-selected="false" type="button"><div class="pill-tabs_tab-heading">SOS Config</div></button>
+                        <button role="tab" class="pill-tabs_tab" id="tab-0-3" aria-controls="panel-0-3" aria-selected="false" type="button"><div class="pill-tabs_tab-heading">Auto Triggers</div></button>
+                        <button role="tab" class="pill-tabs_tab" id="tab-0-4" aria-controls="panel-0-4" aria-selected="false" type="button"><div class="pill-tabs_tab-heading">Nearby Help</div></button>
+                        <button role="tab" class="pill-tabs_tab" id="tab-0-5" aria-controls="panel-0-5" aria-selected="false" type="button"><div class="pill-tabs_tab-heading">Privacy by Design</div></button>
+                        <div class="border-highlight_component"><div></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pill-tabs_body">
+                <div data-padding-global="True" class="section_subsection">
+                  <div data-wf--horizontal-rail--position="top" class="horizontal-rail"><div class="border-highlight_component"><div></div></div></div>
+                  <div class="container_component">
+                    <div data-wf--vertical-rail--position="left" class="vertical-rail"><div class="border-highlight_component"><div></div></div></div>
+                    <div class="container_slot">
+                      <div class="grid-system_component">
+                        <div class="grid-system_layout">
+                          <div data-gap-intersection="True" data-background="True" data-padding="True" class="grid-system_cell">
+                            <div class="grid-system_cell-slot">
+                              <div class="grid-tabs_tabpanels">
+
+                                <div role="tabpanel" class="grid-tabs_tabpanel is-active" id="panel-0-0" aria-labelledby="tab-0-0" style="opacity:1;">
+                                  <div class="tab-content-block_component">
+                                    <div class="tab-content-block_media">
+                                      <div class="seman-visual-card is-warm"><div class="seman-card-grid-bg"></div><div class="seman-mock-topbar"><span class="seman-pill-badge">Map Screen</span><span class="seman-pill-badge is-coral">SOS Button</span></div><div class="seman-mock-body"><div class="seman-mock-row"><div><div class="seman-mock-title">Safe Corridors &amp; Danger Sections</div><div class="seman-mock-sub">Search destinations, view estimated travel time, and locate nearby safe havens.</div></div></div></div></div>
+                                    </div>
+                                    <div class="tab-content-block_copy">
+                                      <div class="copy-eyebrow_component"><div class="text-badge_component w-variant-dc52a136-9cf4-a34a-a344-f4ed53f18f65 text-size-xsmall"><h3 class="text-style-badge">Screen 1 · Map</h3></div></div>
+                                      <div class="heading_component heading-style-h4" style="margin:12px 0;"><h4 class="heading_element is-heading">Route monitoring and SOS access</h4></div>
+                                      <div class="body-text_component text-size-regular"><p>Search for a destination, safe location, or address, monitor route safety conditions with estimated travel time, and access a prominent SOS button at any moment.</p></div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div role="tabpanel" class="grid-tabs_tabpanel" id="panel-0-1" aria-labelledby="tab-0-1" style="opacity:0;">
+                                  <div class="tab-content-block_component">
+                                    <div class="tab-content-block_media">
+                                      <div class="seman-visual-card"><div class="seman-card-grid-bg"></div><div class="seman-mock-topbar"><span class="seman-pill-badge">Report Screen</span><span class="seman-pill-badge is-blue">Community Database</span></div><div class="seman-mock-body"><div class="seman-mock-row"><div><div class="seman-mock-title">Safe · Caution · Unsafe</div><div class="seman-mock-sub">Auto-detect current location, tag hazard categories, and add situation notes.</div></div></div></div></div>
+                                    </div>
+                                    <div class="tab-content-block_copy">
+                                      <div class="copy-eyebrow_component"><div class="text-badge_component w-variant-dc52a136-9cf4-a34a-a344-f4ed53f18f65 text-size-xsmall"><h3 class="text-style-badge">Screen 2 · Report</h3></div></div>
+                                      <div class="heading_component heading-style-h4" style="margin:12px 0;"><h4 class="heading_element is-heading">Community safety intelligence</h4></div>
+                                      <div class="body-text_component text-size-regular"><p>Automatically detect your current location, classify the area as Safe, Caution, or Unsafe, and select hazards like poor lighting, isolated area, or suspicious activity.</p></div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div role="tabpanel" class="grid-tabs_tabpanel" id="panel-0-2" aria-labelledby="tab-0-2" style="opacity:0;">
+                                  <div class="tab-content-block_component">
+                                    <div class="tab-content-block_media">
+                                      <div class="seman-visual-card is-warm"><div class="seman-card-grid-bg"></div><div class="seman-mock-topbar"><span class="seman-pill-badge">Config Screen</span><span class="seman-pill-badge is-coral">Dynamic SMS</span></div><div class="seman-mock-body"><div class="seman-mock-row"><div><div class="seman-mock-title">{Current_Address} · {Battery_Level} · {Map_Link}</div><div class="seman-mock-sub">Preview the generated emergency message before saving.</div></div></div></div></div>
+                                    </div>
+                                    <div class="tab-content-block_copy">
+                                      <div class="copy-eyebrow_component"><div class="text-badge_component w-variant-dc52a136-9cf4-a34a-a344-f4ed53f18f65 text-size-xsmall"><h3 class="text-style-badge">Screen 3 · Config</h3></div></div>
+                                      <div class="heading_component heading-style-h4" style="margin:12px 0;"><h4 class="heading_element is-heading">Emergency contacts and SOS settings</h4></div>
+                                      <div class="body-text_component text-size-regular"><p>Assign primary and secondary contact priorities, call or remove contacts, configure a custom SOS message with dynamic placeholders, and preview it before an incident occurs.</p></div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div role="tabpanel" class="grid-tabs_tabpanel" id="panel-0-3" aria-labelledby="tab-0-3" style="opacity:0;">
+                                  <div class="tab-content-block_component">
+                                    <div class="tab-content-block_media">
+                                      <div class="seman-visual-card"><div class="seman-card-grid-bg"></div><div class="seman-mock-topbar"><span class="seman-pill-badge is-coral">Hands-Free SOS</span></div><div class="seman-mock-body"><div class="seman-mock-row"><div><div class="seman-mock-title">Shake Detection &amp; Voice Activation</div><div class="seman-mock-sub">Configured phone-shake pattern or saved distress phrase.</div></div></div></div></div>
+                                    </div>
+                                    <div class="tab-content-block_copy">
+                                      <div class="copy-eyebrow_component"><div class="text-badge_component w-variant-dc52a136-9cf4-a34a-a344-f4ed53f18f65 text-size-xsmall"><h3 class="text-style-badge">04 · Automatic Triggers</h3></div></div>
+                                      <div class="heading_component heading-style-h4" style="margin:12px 0;"><h4 class="heading_element is-heading">Activate alerts when manual access is difficult</h4></div>
+                                      <div class="body-text_component text-size-regular"><p>When reaching for the screen isn't possible, shake detection and voice activation prepare emergency notifications and initiate the configured alert sequence.</p></div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div role="tabpanel" class="grid-tabs_tabpanel" id="panel-0-4" aria-labelledby="tab-0-4" style="opacity:0;">
+                                  <div class="tab-content-block_component">
+                                    <div class="tab-content-block_media">
+                                      <div class="seman-visual-card is-light"><div class="seman-card-grid-bg"></div><div class="seman-mock-topbar"><span class="seman-pill-badge">07 · Nearby Help</span></div><div class="seman-mock-body"><div class="seman-mock-row"><div><div class="seman-mock-title">Verified Community Help Points</div><div class="seman-mock-sub">Explore nearby public facilities and assistance locations.</div></div></div></div></div>
+                                    </div>
+                                    <div class="tab-content-block_copy">
+                                      <div class="copy-eyebrow_component"><div class="text-badge_component w-variant-dc52a136-9cf4-a34a-a344-f4ed53f18f65 text-size-xsmall"><h3 class="text-style-badge">07 · Nearby Help</h3></div></div>
+                                      <div class="heading_component heading-style-h4" style="margin:12px 0;"><h4 class="heading_element is-heading">Discover places that may provide assistance</h4></div>
+                                      <div class="body-text_component text-size-regular"><p>Explore community help points and nearby public facilities, with actual locations verified before being presented as emergency services.</p></div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div role="tabpanel" class="grid-tabs_tabpanel" id="panel-0-5" aria-labelledby="tab-0-5" style="opacity:0;">
+                                  <div class="tab-content-block_component">
+                                    <div class="tab-content-block_media">
+                                      <div class="seman-visual-card"><div class="seman-card-grid-bg"></div><div class="seman-mock-topbar"><span class="seman-pill-badge is-safe">08 · Privacy by Design</span></div><div class="seman-mock-body"><div class="seman-mock-row"><div><div class="seman-mock-title">On-Device Contact Storage</div><div class="seman-mock-sub">Trusted phone numbers stay local to your device.</div></div></div></div></div>
+                                    </div>
+                                    <div class="tab-content-block_copy">
+                                      <div class="copy-eyebrow_component"><div class="text-badge_component w-variant-dc52a136-9cf4-a34a-a344-f4ed53f18f65 text-size-xsmall"><h3 class="text-style-badge">08 · Privacy by Design</h3></div></div>
+                                      <div class="heading_component heading-style-h4" style="margin:12px 0;"><h4 class="heading_element is-heading">Safety without unnecessary exposure</h4></div>
+                                      <div class="body-text_component text-size-regular"><p>Contact phone numbers are stored locally on the device, and location details are shared with your trusted circle when an emergency alert is triggered.</p></div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div data-wf--vertical-rail--position="right" class="vertical-rail w-variant-469a3a9d-312a-b01a-ebfb-9aa84aaef3e9"><div class="border-highlight_component"><div></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 09 · Application Structure (3-Column Grid) -->
+      <div id="architecture" class="global-section">
+        <div class="section_grid-copy-groups">
+          <div class="section_shell">
+            <div data-padding-global="True" class="section_subsection">
+              <div data-wf--horizontal-rail--position="top" class="horizontal-rail"><div class="border-highlight_component"><div></div></div></div>
+              <div class="container_component">
+                <div class="container_slot">
+                  <div data-wf--section_padding--size-padding-section-="large" class="section_padding"></div>
+                  <div data-wf--section-header_copy-group--style-variations-copy-group-alignment="column-center" class="section-header_copy-group w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                    <div class="section-header_header w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                      <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf48">
+                        <div class="container_slot">
+                          <div data-margin-bottom="True" class="heading_component heading-style-h2"><h2 class="heading_element is-heading">Overall application structure</h2></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="section-header_body w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                      <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf49">
+                        <div class="container_slot">
+                          <div class="body-text_component text-size-medium">
+                            <div class="body-text_element is-rich-text text-size-medium">Three focused screens and supporting safety layers working together.</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div data-wf--section_padding--size-padding-section-="small" class="section_padding w-variant-733514dd-d00e-7d92-3ee1-4a02f050ecfd"></div>
+                </div>
+              </div>
+            </div>
+
+            <div data-padding-global="True" class="section_subsection" id="privacy">
+              <div data-wf--horizontal-rail--position="top" class="horizontal-rail"><div class="border-highlight_component"><div></div></div></div>
+              <div class="container_component">
+                <div data-wf--vertical-rail--position="left" class="vertical-rail"><div class="border-highlight_component"><div></div></div></div>
+                <div class="container_slot">
+                  <div class="grid-system_component">
+                    <div class="grid-system_layout">
+
+                      <div class="grid-system_copy-group">
+                        <div data-gap-intersection="True" class="grid-system_cell">
+                          <div class="grid-system_cell-slot">
+                            <div class="grid-system_copy-group-foreground">
+                              <div class="heading_component heading-style-h5"><h3 class="heading_element is-heading">Map — Route Safety Tracker</h3></div>
+                              <div class="body-text_component text-size-small"><div class="body-text_element is-rich-text text-size-small">Route monitoring and SOS access: destination search, safe corridors, danger sections, nearby havens, and estimated travel time.</div></div>
+                              <div data-padding-top="True" class="copy-group_footer text-size-small">
+                                <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">Inspect Map</div><div class="text-style-link is-icon">→</div></div></a>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="border-highlight_component"><div></div></div>
+                        </div>
+                      </div>
+
+                      <div class="grid-system_copy-group">
+                        <div data-gap-intersection="True" class="grid-system_cell">
+                          <div class="grid-system_cell-slot">
+                            <div class="grid-system_copy-group-foreground">
+                              <div class="heading_component heading-style-h5"><h3 class="heading_element is-heading">Report — Area Safety Reporting</h3></div>
+                              <div class="body-text_component text-size-small"><div class="body-text_element is-rich-text text-size-small">Community safety intelligence: auto-detected location, Safe/Caution/Unsafe classification, and 5 hazard categories.</div></div>
+                              <div data-padding-top="True" class="copy-group_footer text-size-small">
+                                <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">Inspect Report</div><div class="text-style-link is-icon">→</div></div></a>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="border-highlight_component"><div></div></div>
+                        </div>
+                      </div>
+
+                      <div class="grid-system_copy-group">
+                        <div data-gap-intersection="True" class="grid-system_cell">
+                          <div class="grid-system_cell-slot">
+                            <div class="grid-system_copy-group-foreground">
+                              <div class="heading_component heading-style-h5"><h3 class="heading_element is-heading">Config — Emergency Contacts &amp; SOS</h3></div>
+                              <div class="body-text_component text-size-small"><div class="body-text_element is-rich-text text-size-small">Emergency contacts and SOS settings: primary/secondary priority, custom SMS templates with dynamic placeholders, and live preview.</div></div>
+                              <div data-padding-top="True" class="copy-group_footer text-size-small">
+                                <a href="#screens" class="text-link_component is-anchor w-inline-block"><div class="text-link_inner"><div class="text-style-link">Inspect Config</div><div class="text-style-link is-icon">→</div></div></a>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="border-highlight_component"><div></div></div>
+                        </div>
+                      </div>
+
+                      <div class="grid-system_copy-group">
+                        <div data-gap-intersection="True" class="grid-system_cell">
+                          <div class="grid-system_cell-slot">
+                            <div class="grid-system_copy-group-foreground">
+                              <div class="heading_component heading-style-h5"><h3 class="heading_element is-heading">Shake &amp; Voice Triggers</h3></div>
+                              <div class="body-text_component text-size-small"><div class="body-text_element is-rich-text text-size-small">Hands-free activation via a configured phone-shake pattern or a previously saved distress phrase when screen access is difficult.</div></div>
+                            </div>
+                          </div>
+                          <div class="border-highlight_component"><div></div></div>
+                        </div>
+                      </div>
+
+                      <div class="grid-system_copy-group">
+                        <div data-gap-intersection="True" class="grid-system_cell">
+                          <div class="grid-system_cell-slot">
+                            <div class="grid-system_copy-group-foreground">
+                              <div class="heading_component heading-style-h5"><h3 class="heading_element is-heading">Verified Nearby Help</h3></div>
+                              <div class="body-text_component text-size-small"><div class="body-text_element is-rich-text text-size-small">Explore community help points and nearby public facilities, verified before being presented as emergency services.</div></div>
+                            </div>
+                          </div>
+                          <div class="border-highlight_component"><div></div></div>
+                        </div>
+                      </div>
+
+                      <div class="grid-system_copy-group">
+                        <div data-gap-intersection="True" class="grid-system_cell">
+                          <div class="grid-system_cell-slot">
+                            <div class="grid-system_copy-group-foreground">
+                              <div class="heading_component heading-style-h5"><h3 class="heading_element is-heading">Privacy by Design</h3></div>
+                              <div class="body-text_component text-size-small"><div class="body-text_element is-rich-text text-size-small">Contact phone numbers stored locally on-device, with clear separation between UI prototypes and live backend/SMS dispatch services.</div></div>
+                            </div>
+                          </div>
+                          <div class="border-highlight_component"><div></div></div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+                <div data-wf--vertical-rail--position="right" class="vertical-rail w-variant-469a3a9d-312a-b01a-ebfb-9aa84aaef3e9"><div class="border-highlight_component"><div></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 · CTA -->
+      <div class="global-section">
+        <div class="section_cta">
+          <div class="section_shell">
+            <div data-wf--horizontal-rail--position="top" class="horizontal-rail"><div class="border-highlight_component"><div></div></div></div>
+            <div data-wf--section_padding--size-padding-section-="large" class="section_padding"></div>
+            <div data-padding-global="True" class="section_subsection">
+              <div data-wf--horizontal-rail--position="top" class="horizontal-rail"><div class="border-highlight_component"><div></div></div></div>
+              <div class="container_component">
+                <div data-wf--vertical-rail--position="left" class="vertical-rail"><div class="border-highlight_component"><div></div></div></div>
+                <div class="container_slot">
+                  <div class="cta_component">
+                    <div class="cta_foreground">
+                      <div data-wf--section-header_copy-group--style-variations-copy-group-alignment="column-center" class="section-header_copy-group w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                        <div class="section-header_header w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                          <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf47">
+                            <div class="container_slot">
+                              <div data-margin-bottom="True" class="heading_component heading-style-h2"><h2 class="heading_element is-heading">Informed, prepared, and connected.</h2></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="section-header_body w-variant-75ef2804-4884-adda-a8bf-ef261a5113fa">
+                          <div class="container_component w-variant-25706840-c517-21e9-0c31-88eefef6cf49">
+                            <div class="container_slot">
+                              <div class="body-text_component text-size-medium"><div class="body-text_element is-rich-text text-size-medium"><p>Explore the interactive 3-screen companion or review every safety module in detail.</p></div></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="section-header_footer">
+                          <div data-padding-top="True" class="copy-group_footer text-size-regular">
+                            <div class="link-group_layout-new w-variant-744ad68a-89b5-e5ba-f9c9-df6181ac3682">
+                              <div class="link_style-wrapper">
+                                <div class="link_style is-button w-variant-bec25622-12f5-74be-70cf-93207310b0e7">
+                                  <a href="#screens" class="button_component is-anchor w-inline-block"><div data-wf--button_inner--style-variations-color="primary" class="button_inner"><div class="text-style-link">Try interactive screens</div></div></a>
+                                </div>
+                              </div>
+                              <div class="link_style-wrapper">
+                                <div class="link_style is-button w-variant-bec25622-12f5-74be-70cf-93207310b0e7">
+                                  <a href="#features" class="button_component is-anchor w-inline-block"><div data-wf--button_inner--style-variations-color="light-outline-hover-primary" class="button_inner w-variant-d48270a8-f2f2-b695-37d3-cb29f491e18d"><div class="text-style-link">Review features</div></div></a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div data-wf--vertical-rail--position="right" class="vertical-rail w-variant-469a3a9d-312a-b01a-ebfb-9aa84aaef3e9"><div class="border-highlight_component"><div></div></div></div>
+              </div>
+              <div data-wf--horizontal-rail--position="bottom" class="horizontal-rail w-variant-653a5056-382c-1922-2593-b261a34ea349"><div class="border-highlight_component"><div></div></div></div>
+            </div>
+            <div data-wf--section_padding--size-padding-section-="large" class="section_padding"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- 11 · Footer -->
+    <footer class="footer_component">
+      <div data-wf--horizontal-rail--position="top" class="horizontal-rail"><div class="border-highlight_component"><div></div></div></div>
+      <div class="footer_upper">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="footer_upper-layout">
+              <div class="footer_upper-group">
+                <a id="footer-logo" aria-label="SEMAN" href="#top" class="footer_logo-link w-inline-block seman-brand-wrap">
+                  <img src="assets/images/seman-logo.jpg" alt="Seman — Women Safety App" class="seman-logo-img">
+                  <div>
+                    <div class="seman-brand-wordmark">Seman</div>
+                    <div class="seman-brand-sub">Women Safety App</div>
+                  </div>
+                </a>
+                <p class="text-size-small" style="color:#566171; margin-top:12px; max-width:300px;">
+                  Personal safety companion combining location awareness, community safety reports, danger-zone alerts, and emergency SOS notifications.
+                </p>
+              </div>
+              <div class="footer_upper-group">
+                <div class="footer_links-grid" style="display:grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 24px;">
+                  <div>
+                    <div class="text-style-badge" style="margin-bottom:10px;">Screens</div>
+                    <div style="display:grid; gap:8px;">
+                      <a href="#screens" class="footer_link">Map — Route Tracker</a>
+                      <a href="#screens" class="footer_link">Report — Area Safety</a>
+                      <a href="#screens" class="footer_link">Config — SOS &amp; Contacts</a>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-style-badge" style="margin-bottom:10px;">Core Features</div>
+                    <div style="display:grid; gap:8px;">
+                      <a href="#features" class="footer_link">Smart Safety Map</a>
+                      <a href="#features" class="footer_link">Danger Zone Awareness</a>
+                      <a href="#features" class="footer_link">Automatic SOS Triggers</a>
+                      <a href="#features" class="footer_link">Trusted Circle</a>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-style-badge" style="margin-bottom:10px;">Safeguards</div>
+                    <div style="display:grid; gap:8px;">
+                      <a href="#safeguards" class="footer_link">Community Reports</a>
+                      <a href="#safeguards" class="footer_link">Nearby Help</a>
+                      <a href="#privacy" class="footer_link">Privacy by Design</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer_lower" style="padding: 24px 0; border-top: 1px solid #e6eaf0;">
+        <div class="padding-global">
+          <div class="container-large" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:#566171;">
+            <span>© 2026 SEMAN — Personal Safety Companion</span>
+            <span>SOS Template Tokens: <code>{Current_Address}</code> · <code>{Battery_Level}</code> · <code>{Map_Link}</code></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
