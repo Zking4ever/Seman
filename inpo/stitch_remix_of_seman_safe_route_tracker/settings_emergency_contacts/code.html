@@ -1,0 +1,291 @@
+<!DOCTYPE html><html class="h-full bg-white" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_tab" name="shell-type">
+<title>SEMAN - Configuration</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            chocolate: {
+              DEFAULT: "#3E2723",
+              dark: "#27130B",
+              light: "#4E342E",
+              accent: "#8D6E63",
+              soft: "#F5EBE6"
+            }
+          },
+          fontFamily: {
+            headline: ["Space Grotesk", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #ffffff;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 16px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-stone-900 antialiased min-h-screen flex flex-col font-body">
+<!-- Fixed Top Header -->
+<header class="fixed top-0 w-full z-50 pt-safe bg-white/95 backdrop-blur-md border-b border-stone-100">
+<div class="h-16 px-5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl overflow-hidden shadow-sm flex items-center justify-center border border-chocolate-accent/20 bg-chocolate-soft/50 flex-shrink-0"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj7e1aq_hTZ5Lcp8obp1HbLZIdqGew1Cjn_0a9bVJ4svgn_-bjW6_EtORkLTkUERQeptNeGxTE2roDxxrCpV2_JKYRFj1InF6p9kRohHM3y6zw194QX3Qxrg_8cqfkNwUSeFeZcCpqJ_IG6HrfPyOSkEPYbRIZfdcrNO-rr657eIbgRVRXh_A99VOCJjGMHXHn-GrtwlLC_jzYjVwVG1pD6mExMOWpIS_3k9SoA6v7cTKd9SjUG_Rr" alt="SEMAN Logo" class="w-full h-full object-contain p-0.5"></div>
+<div>
+<h1 class="font-headline font-bold text-lg leading-tight tracking-tight text-chocolate">SEMAN</h1>
+<p class="font-headline text-[11px] font-semibold text-chocolate-accent uppercase tracking-wider">CONFIG &amp; PROTOCOLS</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-chocolate-soft text-chocolate font-headline text-xs font-bold border border-chocolate-accent/20">
+<span class="w-2 h-2 rounded-full bg-chocolate animate-pulse"></span>
+<span>Active Shield</span>
+</div>
+</div>
+</header>
+<!-- Main Content Scroll Area -->
+<main class="flex-1 w-full bg-white pt-20 pb-36 px-4 space-y-5 max-w-lg mx-auto">
+<!-- Section 1: Priority Emergency Contacts -->
+<section class="bg-white rounded-2xl p-5 border border-stone-100 shadow-[0_4px_24px_-4px_rgba(62,39,35,0.06)] space-y-4">
+<div class="flex items-center justify-between pb-1 border-b border-stone-100/80">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-chocolate-soft flex items-center justify-center text-chocolate">
+<span class="material-symbols-outlined text-[19px]">contact_emergency</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-base text-chocolate leading-snug">Emergency Contacts</h2>
+<p class="text-xs text-stone-500">Alerted automatically in Level 4 SOS</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 font-headline text-xs font-semibold">2 Active</span>
+</div>
+<!-- Contact List -->
+<div class="space-y-3">
+<!-- Contact 1 -->
+<div class="w-full bg-white rounded-xl p-3.5 flex items-center justify-between gap-3 border border-stone-100 hover:border-chocolate-accent/30 shadow-sm transition-all">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-chocolate-soft text-chocolate font-headline font-bold text-xs flex items-center justify-center flex-shrink-0 border border-chocolate-accent/20">
+              1st
+            </div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-sm text-stone-900 truncate">Mom</span>
+<span class="px-2 py-0.5 bg-chocolate-soft text-chocolate font-headline text-[10px] font-bold rounded-full">Primary</span>
+</div>
+<p class="text-xs text-stone-500 font-medium truncate mt-0.5">+1 (555) 914-2201</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 flex-shrink-0">
+<a aria-label="Call Mom" class="w-8 h-8 rounded-full bg-white border border-stone-200 flex items-center justify-center text-chocolate hover:bg-chocolate-soft hover:text-chocolate transition-colors shadow-xs" href="tel:+15559142201">
+<span class="material-symbols-outlined text-[17px]">call</span>
+</a>
+<button aria-label="Remove Mom" class="w-8 h-8 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-400 hover:text-red-600 hover:border-red-200 transition-colors shadow-xs" type="button">
+<span class="material-symbols-outlined text-[17px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Contact 2 -->
+<div class="w-full bg-white rounded-xl p-3.5 flex items-center justify-between gap-3 border border-stone-100 hover:border-chocolate-accent/30 shadow-sm transition-all">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-stone-100 text-stone-700 font-headline font-bold text-xs flex items-center justify-center flex-shrink-0 border border-stone-200">
+              2nd
+            </div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-sm text-stone-900 truncate">Mark (Brother)</span>
+<span class="px-2 py-0.5 bg-stone-100 text-stone-600 font-headline text-[10px] font-semibold rounded-full">Secondary</span>
+</div>
+<p class="text-xs text-stone-500 font-medium truncate mt-0.5">+1 (555) 438-7719</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 flex-shrink-0">
+<a aria-label="Call Mark" class="w-8 h-8 rounded-full bg-white border border-stone-200 flex items-center justify-center text-chocolate hover:bg-chocolate-soft hover:text-chocolate transition-colors shadow-xs" href="tel:+15554387719">
+<span class="material-symbols-outlined text-[17px]">call</span>
+</a>
+<button aria-label="Remove Mark" class="w-8 h-8 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-400 hover:text-red-600 hover:border-red-200 transition-colors shadow-xs" type="button">
+<span class="material-symbols-outlined text-[17px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Add Contact Button -->
+<button class="w-full py-3 px-4 rounded-xl border border-dashed border-chocolate-accent/40 bg-white hover:bg-chocolate-soft/50 flex items-center justify-center gap-2 text-chocolate font-headline text-xs font-bold transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Add Emergency Contact</span>
+</button>
+</div>
+</section>
+<!-- Section 2: Custom SOS Payload Editor -->
+<section class="bg-white rounded-2xl p-5 border border-stone-100 shadow-[0_4px_24px_-4px_rgba(62,39,35,0.06)] space-y-4">
+<div class="flex items-center justify-between pb-1 border-b border-stone-100/80">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-chocolate-soft flex items-center justify-center text-chocolate">
+<span class="material-symbols-outlined text-[19px]">chat_bubble</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-base text-chocolate leading-snug">Custom SOS Payload</h2>
+<p class="text-xs text-stone-500">Dispatched upon distress trigger</p>
+</div>
+</div>
+<button class="font-headline text-xs text-chocolate-accent font-bold hover:text-chocolate hover:underline transition-colors" onclick="resetDefaultSOS()" type="button">
+          Reset Default
+        </button>
+</div>
+<!-- Dynamic Telemetry Tokens -->
+<div class="space-y-2">
+<label class="block font-headline text-[11px] font-bold uppercase tracking-wider text-chocolate-accent">
+          Inject Dynamic Telemetry Tokens
+        </label>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded-full bg-white border border-chocolate-accent/30 text-chocolate hover:bg-chocolate hover:text-white font-headline text-xs font-semibold transition-all flex items-center gap-1 shadow-xs" onclick="insertToken('{Current_Address}')" type="button">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span>
+<span>{Current_Address}</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-white border border-chocolate-accent/30 text-chocolate hover:bg-chocolate hover:text-white font-headline text-xs font-semibold transition-all flex items-center gap-1 shadow-xs" onclick="insertToken('{Battery_Level}')" type="button">
+<span class="material-symbols-outlined text-[14px]">battery_alert</span>
+<span>{Battery_Level}</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-white border border-chocolate-accent/30 text-chocolate hover:bg-chocolate hover:text-white font-headline text-xs font-semibold transition-all flex items-center gap-1 shadow-xs" onclick="insertToken('{Map_Link}')" type="button">
+<span class="material-symbols-outlined text-[14px]">link</span>
+<span>{Map_Link}</span>
+</button>
+</div>
+</div>
+<!-- Textarea Card -->
+<div class="bg-white rounded-xl p-3 border border-stone-200 focus-within:border-chocolate focus-within:ring-1 focus-within:ring-chocolate transition-all space-y-2">
+<textarea class="w-full bg-transparent text-stone-800 text-sm leading-relaxed border-none p-0 focus:ring-0 focus:outline-none resize-none" id="sos-textarea" maxlength="320" oninput="handleInput()" rows="4">EMERGENCY: I need immediate assistance! Here is my live SEMAN GPS location: {Current_Address} | Battery: {Battery_Level}</textarea>
+<div class="flex items-center justify-between pt-2 border-t border-stone-100 text-xs">
+<div class="flex items-center gap-1.5 text-stone-600 font-medium">
+<span class="material-symbols-outlined text-[15px] text-chocolate">verified</span>
+<span>Valid beacon format</span>
+</div>
+<span class="font-headline font-semibold text-stone-500 font-mono text-[11px]" id="char-counter">120 / 320</span>
+</div>
+</div>
+<!-- Live Payload Preview Card -->
+<div class="bg-chocolate-soft/60 rounded-xl p-3.5 border border-chocolate-accent/20 space-y-1.5">
+<div class="flex items-center gap-1.5 text-chocolate font-headline text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[15px]">visibility</span>
+<span>Live Message Preview</span>
+</div>
+<p class="text-xs text-stone-700 leading-relaxed italic bg-white/70 p-2.5 rounded-lg border border-chocolate-accent/15" id="sos-preview">"EMERGENCY: I need immediate assistance! Here is my live SEMAN GPS location: 742 Evergreen Terrace, Springfield | Battery: 84%"</p>
+</div>
+</section>
+<!-- Save Action Button -->
+<div class="pt-2">
+<button class="w-full bg-chocolate hover:bg-chocolate-light active:scale-[0.98] text-white rounded-full py-4 px-6 flex items-center justify-center gap-2.5 shadow-[0_12px_28px_-6px_rgba(62,39,35,0.4)] transition-all" id="save-settings-btn" onclick="handleSave()" type="button">
+<span class="material-symbols-outlined text-[20px] text-chocolate-soft">check_circle</span>
+<span class="font-headline font-bold text-sm tracking-wide">Save Configuration</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Dark Chocolate Bottom Navigation Bar (3 Tabs, Config Active) -->
+<div class="fixed bottom-0 w-full z-50 pointer-events-none pb-safe">
+<div class="px-5 pb-3 pt-1 flex justify-center">
+<nav class="pointer-events-auto w-full max-w-sm bg-chocolate text-stone-300 rounded-full px-4 py-2 shadow-[0_16px_36px_-6px_rgba(39,19,11,0.55)] flex items-center justify-between border border-chocolate-light">
+<!-- Tab 1: Map -->
+<a class="flex flex-col items-center justify-center py-1 px-4 text-stone-300 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">map</span>
+<span class="font-headline text-[11px] mt-0.5 tracking-tight">Map</span>
+</a>
+<!-- Tab 2: Report -->
+<a class="flex flex-col items-center justify-center py-1 px-4 text-stone-300 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">shield</span>
+<span class="font-headline text-[11px] mt-0.5 tracking-tight">Report</span>
+</a>
+<!-- Tab 3: Config (Active) -->
+<a aria-current="page" class="flex flex-col items-center justify-center py-1 px-4 text-chocolate-soft font-bold transition-all relative" href="#">
+<span class="material-symbols-outlined text-[22px] text-chocolate-soft">tune</span>
+<span class="font-headline text-[11px] mt-0.5 font-bold tracking-tight text-white">Config</span>
+<span class="w-1.5 h-1.5 rounded-full bg-chocolate-soft mt-0.5"></span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Interactive Logic -->
+<script>
+    function insertToken(token) {
+      const area = document.getElementById('sos-textarea');
+      if (!area) return;
+      const start = area.selectionStart;
+      const end = area.selectionEnd;
+      const text = area.value;
+      area.value = text.substring(0, start) + " " + token + " " + text.substring(end);
+      area.focus();
+      handleInput();
+    }
+
+    function handleInput() {
+      const area = document.getElementById('sos-textarea');
+      const counter = document.getElementById('char-counter');
+      const preview = document.getElementById('sos-preview');
+      if (!area) return;
+
+      if (counter) {
+        counter.innerText = area.value.length + ' / 320';
+      }
+
+      if (preview) {
+        let simulated = area.value
+          .replace(/{Current_Address}/g, "742 Evergreen Terrace, Springfield")
+          .replace(/{Battery_Level}/g, "84%")
+          .replace(/{Map_Link}/g, "https://seman.live/loc/8492");
+        preview.innerText = '"' + simulated + '"';
+      }
+    }
+
+    function resetDefaultSOS() {
+      const area = document.getElementById('sos-textarea');
+      if (!area) return;
+      area.value = 'EMERGENCY: I need immediate assistance! Here is my live SEMAN GPS location: {Current_Address} | Battery: {Battery_Level}';
+      handleInput();
+    }
+
+    function handleSave() {
+      const btn = document.getElementById('save-settings-btn');
+      if (!btn) return;
+      const prevHtml = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin text-chocolate-soft">sync</span><span class="font-headline font-bold text-sm tracking-wide">Saving Encrypted SOS Beacon...</span>';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[20px] text-chocolate-soft">verified</span><span class="font-headline font-bold text-sm tracking-wide">Configuration Saved &amp; Active!</span>';
+        setTimeout(() => {
+          btn.innerHTML = prevHtml;
+          btn.disabled = false;
+        }, 1800);
+      }, 700);
+    }
+
+    // Initialize preview on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      handleInput();
+    });
+  </script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>
