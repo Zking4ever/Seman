@@ -545,9 +545,7 @@ html, body { scroll-behavior: auto !important; }
       :is(
         [data-content-block],
         [data-tab-content-block]
-      ) .media-sizer_component {
-        visibility: hidden;
-      }
+      )
     }
   }
 
@@ -3140,90 +3138,6 @@ a,
   .link-group_component[data-alignment="5"] .link-group_layout {
   	justify-content: center;
   }
-  
-
-
-
-
-	/* Custom Attributes
-    
-    [data-border-radius] = [0: none, 1: small, 2: medium, 3: large]
-    [data-object-fit] = (1: cover, 2: contain)
-    [data-object-position] = (0: center, 1: top, 2: right, 3: bottom, 4: left)
-  
-  */
-  
-  /* Solves weird border radius subpixel glitch, apparent on videos */
-  .media-sizer_component {
-  	transform: translateZ(0);
-  }
-  
-  /*** [data-background] ***/
-  
-  .media-sizer_component[data-background="False"] {
-  	background: none;
-  }
-  
-  /* [data-border-radius] */
-  
-  .media-sizer_component[data-border-radius] {
-    border-radius: var(--_border-radius);
-    --_border-radius: 0;
-  }
-  .media-sizer_component[data-border-radius="1"] {
-    --_border-radius: var(--_dimensions---border-radius--border-radius-small);
-  }
-  .media-sizer_component[data-border-radius="2"] {
-    --_border-radius: var(--_dimensions---border-radius--border-radius-medium);
-  }
-  .media-sizer_component[data-border-radius="3"] {
-    --_border-radius: var(--_dimensions---border-radius--border-radius-large);
-  }
-
-  /* [data-border-radius-bottom] */
-
-  .media-sizer_component[data-border-radius-bottom="False"] {
-    border-bottom-left-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
-  }
-  
-  /* [data-object-fit] */
-	
-  .media-sizer_component[data-object-fit="1"] :is(img, video) {
-  	object-fit: cover;
-  }
-  
-  .media-sizer_component[data-object-fit="2"] :is(img, video) {
-  	object-fit: contain;
-    /*clip-path: inset(0 round var(--_border-radius));*/
-  }
-  
-  .media-sizer_component[data-object-fit="2"] {
-  	aspect-ratio: auto !important;
-  }
-  
-  
-  /*** [data-object-position] ***/
-  
-  .media-sizer_component[data-object-position] :is(img, video) {
-  	object-position: center center;
-  }
-  .media-sizer_component[data-object-position="1"] :is(img, video) {
-  	object-position: center top;
-  }
-  .media-sizer_component[data-object-position="2"] :is(img, video) {
-  	object-position: center right;
-  }
-  .media-sizer_component[data-object-position="3"] :is(img, video) {
-  	object-position: center bottom;
-  }
-  .media-sizer_component[data-object-position="4"] :is(img, video) {
-  	object-position: center left;
-  }
-  
-
-
-
 
 .grid-system_tabs[data-tabs-header-split="True"] > .grid-system_component[data-wf--grid-system_component--style-variations-flex-direction*="row"] > .grid-system_layout {
 	display: grid;
