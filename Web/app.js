@@ -143,7 +143,7 @@
     map: {
       phoneTitle: 'Route Safety Tracker',
       phoneTag: 'Map',
-      eyebrow: 'Screen 01 · Route Monitoring',
+      eyebrow: 'Route Monitoring',
       title: 'Map – Route Safety Tracker',
       desc: 'Help users monitor their journey and make informed decisions about route safety.',
       items: [
@@ -158,7 +158,7 @@
     report: {
       phoneTitle: 'Area Safety Reporting',
       phoneTag: 'Report',
-      eyebrow: 'Screen 02 · Community Reporting',
+      eyebrow: 'Community Reporting',
       title: 'Report – Area Safety Reporting',
       desc: 'Build a community-driven safety database using reports from users.',
       items: [
@@ -172,7 +172,7 @@
     config: {
       phoneTitle: 'Emergency Contacts & SOS',
       phoneTag: 'Config',
-      eyebrow: 'Screen 03 · Emergency Setup',
+      eyebrow: 'Emergency Setup',
       title: 'Config – Emergency Contacts & SOS Configuration',
       desc: 'Allow users to prepare their emergency communication before an incident occurs.',
       items: [
