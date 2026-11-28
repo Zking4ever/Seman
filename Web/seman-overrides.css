@@ -36,20 +36,29 @@ body,
 .seman-logo-link {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   text-decoration: none;
   background: transparent;
   padding: 0;
 }
 
 .seman-logo-img {
-  height: 44px;
+  height: 40px;
   width: auto;
   display: block;
   object-fit: contain;
   border: 0;
   border-radius: 0;
   background: transparent;
-  mix-blend-mode: multiply;
+}
+
+.seman-logo-text {
+  font-family: "Cera pro", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #3e2723;
 }
 
 .seman-download-btn {
