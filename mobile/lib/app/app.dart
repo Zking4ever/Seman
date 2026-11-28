@@ -1,12 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
-import '../features/home/presentation/home_screen.dart';
-
-final GoRouter appRouter = GoRouter(
-  initialLocation: '/',
-  routes: [GoRoute(path: '/', builder: (context, state) => const HomeScreen())],
-);
+import 'router.dart';
+import 'theme/app_theme.dart';
 
 class SafetyApp extends StatelessWidget {
   const SafetyApp({super.key});
@@ -16,10 +11,7 @@ class SafetyApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'SafeRoute',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF7B4D9B)),
-      ),
+      theme: AppTheme.light,
       routerConfig: appRouter,
     );
   }
