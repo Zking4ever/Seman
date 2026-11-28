@@ -43885,6 +43885,18 @@ html:not([data-wf-domain]) #languageSwitcher {
   }
 }
 
+@media screen and (max-width:379px) {
+  .link-group_layout-new{
+    flex-wrap:nowrap;
+  }
+  .button_inner{
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .copy-eyebrow_text-badge{
+   margin-top: 20px;
+}
+
 footer[class*='color-mode'] {
   transition: background-color 0.25s ease, color 0.25s ease, fill 0.25s ease, stroke 0.25s ease;
 }
