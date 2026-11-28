@@ -633,8 +633,14 @@ body,
 }
 
 /* Hero Video Container */
+.home-hero_media {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .home_hero_media_container {
   width: 60%;
+  margin-left: auto;
   border-radius: 5px;
   overflow: hidden;
   background: #0e1012;
@@ -658,6 +664,11 @@ body,
   .home-hero_media {
     width: 100% !important;
     max-width: 100% !important;
+    justify-content: center;
+  }
+  .home_hero_media_container {
+    width: 100%;
+    margin-left: 0;
   }
   .home_hero_media_container video {
     max-height: 400px;

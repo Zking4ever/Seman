@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Warm Vanguard / Chocolate & Pure White color tokens derived from
 /// `inpo/stitch_remix_of_seman_safe_route_tracker`.
