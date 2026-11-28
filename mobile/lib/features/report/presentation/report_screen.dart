@@ -7,7 +7,6 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/models/safety_report.dart';
 import '../../../core/state/seman_providers.dart';
-import '../../../shared/widgets/app_header.dart';
 
 class ReportScreen extends ConsumerStatefulWidget {
   const ReportScreen({super.key});
@@ -54,6 +53,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     final customController = TextEditingController();
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
@@ -66,7 +66,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
             14,
             20,
             MediaQuery.of(ctx).viewInsets.bottom +
-                MediaQuery.of(ctx).padding.bottom +
+                MediaQuery.of(ctx).viewPadding.bottom +
                 20,
           ),
           child: Column(
@@ -203,13 +203,11 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
   Widget build(BuildContext context) {
     final reportsState = ref.watch(reportsProvider);
 
-    return Column(
-      children: [
-        const AppHeader(
-          subtitle: 'Safety Radar',
-          uppercaseSubtitle: true,
-        ),
-        Expanded(
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        children: [
+          Expanded(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 118),
             child: Center(
@@ -583,6 +581,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
           ),
         ),
       ],
+    ),
     );
   }
 

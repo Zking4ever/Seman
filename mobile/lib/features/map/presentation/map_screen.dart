@@ -8,7 +8,6 @@ import '../../../app/theme/app_theme.dart';
 import '../../../core/models/safe_route.dart';
 import '../../../core/models/seman_state_models.dart';
 import '../../../core/state/seman_providers.dart';
-import '../../../shared/widgets/app_header.dart';
 import 'widgets/sos_dispatch_sheet.dart';
 
 class MapScreen extends ConsumerStatefulWidget {
@@ -79,6 +78,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
   void _openRoutePreferencesSheet(RoutePreferences current) {
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -197,6 +197,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
   void _openSosSheet() {
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
       builder: (_) => const SosDispatchSheet(),
@@ -268,19 +269,14 @@ class _MapScreenState extends ConsumerState<MapScreen>
     // Recenter map when nonce changes (GPS sync or destination selected)
     _maybeRecenter(mapState);
 
+    final topInset = MediaQuery.of(context).padding.top;
+
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          AppHeader(
-            subtitle: 'Route Safety Protocol',
-            badgeText: 'Radar',
-          ),
-          Expanded(
-            child: GestureDetector(
-              onTap: () => _searchFocus.unfocus(),
-              child: Stack(
-                children: [
+      body: GestureDetector(
+        onTap: () => _searchFocus.unfocus(),
+        child: Stack(
+          children: [
                   // ── Real flutter_map ──────────────────────────────────
                   FlutterMap(
                     mapController: _mapController,
@@ -431,86 +427,113 @@ class _MapScreenState extends ConsumerState<MapScreen>
                     ],
                   ),
 
-                  // ── Search bar ───────────────────────────────────────
+                  // ── Top bar: Home logo + Search bar in a Row ─────────
                   Positioned(
-                    top: 12,
+                    top: topInset + 10,
                     left: 12,
                     right: 12,
                     child: Column(
                       children: [
-                        Container(
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(14),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.1),
-                                blurRadius: 16,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          child: Row(
-                            children: [
-                              const SizedBox(width: 12),
-                              Icon(
-                                Icons.search,
-                                size: 20,
-                                color: AppColors.cocoa,
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: TextField(
-                                  controller: _searchController,
-                                  focusNode: _searchFocus,
-                                  style: const TextStyle(
-                                    fontFamily: AppTheme.bodyFont,
-                                    fontSize: 14,
-                                    color: AppColors.primary,
+                        Row(
+                          children: [
+                            Container(
+                              width: 44,
+                              height: 44,
+                              padding: const EdgeInsets.all(4),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(14),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.1),
+                                    blurRadius: 16,
+                                    offset: const Offset(0, 4),
                                   ),
-                                  decoration: InputDecoration(
-                                    hintText: 'Search safe destination...',
-                                    hintStyle: TextStyle(
-                                      fontFamily: AppTheme.bodyFont,
-                                      fontSize: 14,
-                                      color:
-                                          AppColors.cocoa.withValues(alpha: 0.6),
+                                ],
+                              ),
+                              child: Image.asset(
+                                'assets/images/seman_home_logo.png',
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Container(
+                                height: 44,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(14),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.1),
+                                      blurRadius: 16,
+                                      offset: const Offset(0, 4),
                                     ),
-                                    border: InputBorder.none,
-                                    isDense: true,
-                                    contentPadding: EdgeInsets.zero,
-                                  ),
-                                  onChanged: (q) {
-                                    ref
-                                        .read(mapProvider.notifier)
-                                        .setSearchQuery(q);
-                                  },
+                                  ],
                                 ),
-                              ),
-                              if (mapState.searchQuery.isNotEmpty)
-                                GestureDetector(
-                                  onTap: () {
-                                    _searchController.clear();
-                                    ref
-                                        .read(mapProvider.notifier)
-                                        .setSearchQuery('');
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 10,
-                                    ),
-                                    child: Icon(
-                                      Icons.close,
-                                      size: 18,
+                                child: Row(
+                                  children: [
+                                    const SizedBox(width: 12),
+                                    Icon(
+                                      Icons.search,
+                                      size: 20,
                                       color: AppColors.cocoa,
                                     ),
-                                  ),
-                                )
-                              else
-                                const SizedBox(width: 10),
-                            ],
-                          ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: TextField(
+                                        controller: _searchController,
+                                        focusNode: _searchFocus,
+                                        style: const TextStyle(
+                                          fontFamily: AppTheme.bodyFont,
+                                          fontSize: 14,
+                                          color: AppColors.primary,
+                                        ),
+                                        decoration: InputDecoration(
+                                          hintText: 'Search safe destination...',
+                                          hintStyle: TextStyle(
+                                            fontFamily: AppTheme.bodyFont,
+                                            fontSize: 14,
+                                            color: AppColors.cocoa
+                                                .withValues(alpha: 0.6),
+                                          ),
+                                          border: InputBorder.none,
+                                          isDense: true,
+                                          contentPadding: EdgeInsets.zero,
+                                        ),
+                                        onChanged: (q) {
+                                          ref
+                                              .read(mapProvider.notifier)
+                                              .setSearchQuery(q);
+                                        },
+                                      ),
+                                    ),
+                                    if (mapState.searchQuery.isNotEmpty)
+                                      GestureDetector(
+                                        onTap: () {
+                                          _searchController.clear();
+                                          ref
+                                              .read(mapProvider.notifier)
+                                              .setSearchQuery('');
+                                        },
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                          ),
+                                          child: Icon(
+                                            Icons.close,
+                                            size: 18,
+                                            color: AppColors.cocoa,
+                                          ),
+                                        ),
+                                      )
+                                    else
+                                      const SizedBox(width: 10),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
 
                         // Search suggestions dropdown
@@ -594,7 +617,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
 
                   // ── Right rail buttons ───────────────────────────────
                   Positioned(
-                    top: 70,
+                    top: topInset + 66,
                     right: 12,
                     child: Column(
                       children: [
@@ -680,126 +703,53 @@ class _MapScreenState extends ConsumerState<MapScreen>
                     ),
                   ),
 
-                  // ── Route summary card at the bottom ─────────────────
-                  if (mapState.activeRoute.destinationName.isNotEmpty)
-                    Positioned(
-                      left: 12,
-                      right: 12,
-                      bottom: 90,
+                  // ── Standalone SOS button above floating nav bar ──────
+                  Positioned(
+                    right: 12,
+                    bottom: 92,
+                    child: GestureDetector(
+                      onTap: _openSosSheet,
                       child: Container(
-                        padding: const EdgeInsets.all(14),
+                        height: 44,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
+                          color: AppColors.sosRed,
+                          borderRadius: BorderRadius.circular(14),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.1),
-                              blurRadius: 20,
-                              offset: const Offset(0, 6),
+                              color: AppColors.sosRed.withValues(alpha: 0.35),
+                              blurRadius: 14,
+                              offset: const Offset(0, 4),
                             ),
                           ],
                         ),
-                        child: Row(
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Container(
-                              width: 40,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: mapState.activeRoute.isLiveCorridorHealthy
-                                    ? AppColors.safeGreen.withValues(alpha: 0.12)
-                                    : AppColors.sosRed.withValues(alpha: 0.12),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                mapState.activeRoute.isLiveCorridorHealthy
-                                    ? Icons.shield_outlined
-                                    : Icons.warning_amber_outlined,
-                                size: 20,
-                                color:
-                                    mapState.activeRoute.isLiveCorridorHealthy
-                                        ? AppColors.safeGreen
-                                        : AppColors.sosRed,
-                              ),
+                            Icon(
+                              Icons.sos,
+                              color: Colors.white,
+                              size: 18,
                             ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    mapState.activeRoute.title,
-                                    style: const TextStyle(
-                                      fontFamily: AppTheme.headingFont,
-                                      fontSize: 13.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.primary,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    mapState.activeRoute.subtitle,
-                                    style: const TextStyle(
-                                      fontSize: 12,
-                                      color: AppColors.cocoa,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            // SOS button
-                            GestureDetector(
-                              onTap: _openSosSheet,
-                              child: Container(
-                                height: 40,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.sosRed,
-                                  borderRadius: BorderRadius.circular(12),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: AppColors.sosRed
-                                          .withValues(alpha: 0.35),
-                                      blurRadius: 14,
-                                      offset: const Offset(0, 4),
-                                    ),
-                                  ],
-                                ),
-                                child: const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.sos,
-                                      color: Colors.white,
-                                      size: 18,
-                                    ),
-                                    SizedBox(width: 5),
-                                    Text(
-                                      'SOS',
-                                      style: TextStyle(
-                                        fontFamily: AppTheme.headingFont,
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: 0.8,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                            SizedBox(width: 6),
+                            Text(
+                              'SOS',
+                              style: TextStyle(
+                                fontFamily: AppTheme.headingFont,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.8,
+                                color: Colors.white,
                               ),
                             ),
                           ],
                         ),
                       ),
                     ),
+                  ),
                 ],
               ),
             ),
-          ),
-        ],
-      ),
     );
   }
 }

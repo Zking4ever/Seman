@@ -8,7 +8,6 @@ import '../../../app/theme/app_theme.dart';
 import '../../../core/config/backend_config.dart';
 import '../../../core/models/emergency_contact.dart';
 import '../../../core/state/seman_providers.dart';
-import '../../../shared/widgets/app_header.dart';
 
 class ConfigScreen extends ConsumerStatefulWidget {
   const ConfigScreen({super.key});
@@ -81,6 +80,7 @@ class _ConfigScreenState extends ConsumerState<ConfigScreen> {
 
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
@@ -93,7 +93,7 @@ class _ConfigScreenState extends ConsumerState<ConfigScreen> {
             14,
             20,
             MediaQuery.of(ctx).viewInsets.bottom +
-                MediaQuery.of(ctx).padding.bottom +
+                MediaQuery.of(ctx).viewPadding.bottom +
                 20,
           ),
           child: Column(
@@ -187,13 +187,11 @@ class _ConfigScreenState extends ConsumerState<ConfigScreen> {
     final contacts = config.contacts;
     final previewText = config.renderPreview();
 
-    return Column(
-      children: [
-        const AppHeader(
-          subtitle: 'CONFIG & PROTOCOLS',
-          uppercaseSubtitle: true,
-        ),
-        Expanded(
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        children: [
+          Expanded(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 128),
             child: Center(
@@ -767,6 +765,7 @@ class _ConfigScreenState extends ConsumerState<ConfigScreen> {
           ),
         ),
       ],
+    ),
     );
   }
 }

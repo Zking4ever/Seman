@@ -67,6 +67,7 @@ flutter:
 
   assets:
     - assets/images/seman_logo.png
+    - assets/images/seman_home_logo.png
 
   fonts:
     - family: SpaceGrotesk
