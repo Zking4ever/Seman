@@ -824,22 +824,13 @@ body,
    ========================================================= */
 
 .seman-annotated-showcase {
-  background: radial-gradient(circle at 50% 54%, #ffffff 0%, #f5f6fa 65%, #eceff6 100%);
-  border: 1px solid #e3e7f0;
-  border-radius: 20px;
-  padding: 44px 40px 52px;
+  background: #ffffff;
+  padding: 20px 0 36px;
   color: #1d1e22;
-  position: relative;
-  overflow: hidden;
 }
 
 .seman-annotated-topbar {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .seman-annotated-intro {
@@ -884,37 +875,6 @@ body,
   line-height: 1.55;
   color: #5b6270;
   margin: 8px 0 0;
-}
-
-.seman-annotated-tabs {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  background: #ffffff;
-  border: 1px solid #dfe4ee;
-  padding: 5px;
-  border-radius: 999px;
-}
-
-.seman-annotated-tab {
-  border: 0;
-  background: transparent;
-  color: #4f5664;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 8px 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.seman-annotated-tab:hover {
-  color: #16181d;
-}
-
-.seman-annotated-tab.is-active {
-  background: #3e2723;
-  color: #ffffff;
 }
 
 .seman-annotated-stage {
